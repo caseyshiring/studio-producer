@@ -1,0 +1,1000 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Take Room · AI Producer</title>
+<style>
+:root{color-scheme:dark;--bg:#101217;--p:#191c23;--line:#323743;--text:#f3f4f6;--sub:#aeb6c6;--mint:#91f2c1;--warm:#ffb078;--blue:#a7b8ff;--red:#ff807e;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text)}main{max-width:1380px;margin:auto;padding:22px 30px 40px}h1,h2,p{margin:0}h1{font-size:23px;letter-spacing:-.8px}h2{font-size:16px;letter-spacing:-.3px}small,.sub{color:var(--sub);font-size:12px;line-height:1.55}button,select,input{font:inherit;color:inherit;background:#252933;border:1px solid #383e4b;border-radius:8px;padding:9px 12px;min-width:0}button{cursor:pointer;font-weight:550;touch-action:manipulation}button:hover:not(:disabled),select:hover{border-color:var(--mint);filter:brightness(1.12)}button:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus,input:focus{outline:2px solid white;outline-offset:2px}input[type=range]{padding:0;width:100%;accent-color:var(--mint)}input[type=number]{width:66px}select{max-width:100%}button.active,.primary{background:var(--mint);color:#10251b;border-color:var(--mint)}#record{color:var(--red)}#record.active{color:#240a0a;background:var(--red);border-color:var(--red)}.bar,.row,.title{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.title{justify-content:space-between;gap:14px}.gap{flex:1}.bar{margin-top:18px;background:var(--p);border:1px solid var(--line);border-radius:14px;padding:14px}.brand{display:flex;align-items:center;gap:11px}.brand svg{width:36px;height:36px}.label{color:var(--sub);font-size:11px;letter-spacing:1.4px;text-transform:uppercase;font-weight:650}.panel{background:var(--p);border:1px solid var(--line);border-radius:14px;padding:17px;min-width:0}#time{font-variant-numeric:tabular-nums;font-size:20px;color:var(--mint);min-width:56px;text-align:center}.columns{display:grid;grid-template-columns:minmax(365px,1fr) minmax(400px,1.5fr) minmax(230px,.69fr);gap:14px;margin:14px 0}.pads{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}.pad{background:linear-gradient(145deg,color-mix(in srgb,var(--c) 15%,#1a1d24),#222630);min-height:85px;border:1px solid color-mix(in srgb,var(--c) 35%,#252832);border-bottom:3px solid var(--c);border-radius:10px;padding:9px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:5px;touch-action:none;user-select:none;overflow:hidden}.pad strong{font-size:13px;letter-spacing:-.2px;word-break:break-word}.pad span{color:var(--c);font-size:11px;display:flex;justify-content:space-between}.pad small{font-size:11px}.pad.hit,.pad.learn{background:var(--c);color:#14171e}.pad.hit *,.pad.learn *{color:#181820}.pad.sel{outline:2px solid var(--c);outline-offset:1px}.midi{display:grid;gap:8px}#port{width:100%;text-overflow:ellipsis}#mapStatus{min-height:38px}.seq{overflow:auto;margin:12px -3px 9px;max-height:460px;scrollbar-width:thin}.board{position:relative;min-width:100%}.lane{display:flex;align-items:center;height:26px;gap:0}.laneName{position:sticky;left:0;width:88px;flex-shrink:0;z-index:2;background:var(--p);font-size:11px;text-align:left;border:none;padding:5px 3px;color:var(--c);border-radius:0;white-space:nowrap;overflow:hidden}.rail{position:relative;flex:1;height:24px;cursor:crosshair;border-bottom:1px solid #202530;background:repeating-linear-gradient(90deg,#454b5b 0 1px,transparent 1px var(--beat)),repeating-linear-gradient(90deg,#292e39 0 1px,#222630 1px var(--step))}.lane:nth-child(even) .rail{filter:brightness(1.08)}.note{position:absolute;padding:0;top:2px;height:19px;border:none;border-radius:4px;background:var(--c);min-width:6px;overflow:hidden}.note.chosen{outline:2px solid white;outline-offset:1px;z-index:1}.ruler{height:21px;display:flex;margin-left:88px;font-size:11px;color:#aab2c4}.ruler span{flex:1}.cursor{position:absolute;top:19px;bottom:0;width:1px;background:white;pointer-events:none;box-shadow:0 0 6px #fff;z-index:1}.inspector label{display:block;margin:16px 0 8px;color:var(--sub);font-size:12px}.inspector output{float:right;color:var(--text);font-variant-numeric:tabular-nums}.inspector select{width:100%}.inspector button{font-size:12px;padding:8px}.inspector .row{margin-top:11px}.inspector .row>*{flex:1}.inspector .row button{white-space:nowrap}#status{font-size:13px;min-height:21px;line-height:1.5;margin:11px 0 0;color:var(--mint)}#status.warn{color:var(--warm)}details{margin:15px 0;color:var(--sub);line-height:1.55}summary{cursor:pointer;color:var(--text)}.command input{flex:1;min-width:210px}.command{margin-top:10px}#reply{margin-top:10px;line-height:1.5}.export{margin-top:14px}.compact{padding:7px 9px;font-size:12px}#inputKind{font-size:12px;max-width:240px}#port:disabled{opacity:.7}
+@media(max-width:1120px){main{padding:16px}.columns{grid-template-columns:minmax(340px,1fr) minmax(365px,1.4fr)}.inspector{grid-column:1/-1}.controlset{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}}
+@media(max-width:760px){main{padding:12px}.columns{grid-template-columns:minmax(0,1fr)}.panel,.bar{padding:12px}.controlset{grid-template-columns:repeat(2,1fr)}.pad{padding:6px;min-height:78px}.pad strong{font-size:12px}.bar{gap:6px}.pads{gap:6px}button,select{padding:8px}.headerBtns{gap:5px}.command input{width:100%}.seq{max-height:none}}
+</style></head><body><main>
+<header class="title"><div class="brand"><svg viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#91f2c1"/><path d="M8 18h1m4-6v12m5-17v22m5-15v8m5-5v2" stroke="#12261e" stroke-width="3" stroke-linecap="round"/></svg><div><h1>Take Room</h1><div class="label">AI Producer &nbsp; / &nbsp; Drum session</div></div></div><div class="row headerBtns"><span class="sub" id="saveState"></span><button id="demo">Demo</button><button id="clear">New</button><button id="open">Open</button><input type="file" accept=".json" id="file" hidden><button id="save">Save take</button></div></header>
+<div class="bar"><button id="play" class="primary">▶ Play</button><button id="record">● Record</button><button id="stop">■ Stop</button><span id="time">1 . 1</span><span class="gap"></span><label><input id="bpm" type="number" value="96" min="40" max="220"> BPM</label><select id="bars" aria-label="Loop length"></select><button id="click" aria-pressed="false">Click</button><button id="undo">Undo</button></div>
+<p class="sub" style="margin-top:15px">Choose <strong>Save take</strong> to keep your beat. In <a href="../Start Here.html" target="_blank" rel="noopener" style="color:var(--mint)">Studio Producer</a>, choose <strong>Open Take Room file</strong> and select Take.json. Save your work before switching.</p>
+<p id="status" role="status">Try a pad, connect a controller or load the demo. Space starts and stops the loop.</p>
+<div class="columns">
+<section class="panel"><div class="title"><h2>Performance</h2><span class="label" id="inputKind">Keys + touch</span></div><div class="pads" id="pads"></div><div class="midi">
+<div class="row"><button id="connect">Connect MIDI</button><button id="learn" disabled>Learn 16 pads</button></div><select id="port" aria-label="MIDI input" disabled><option>Choose MIDI input</option></select><div id="mapStatus" class="sub">MK3 · Shift + Channel for MIDI mode. Learn bottom left to top right, one row at a time.</div><div class="row"><button class="compact" id="map" disabled>Save pad map</button><span class="sub" id="signal"></span></div></div></section>
+<section class="panel"><div class="title"><h2>Loop <small id="total"></small></h2><div class="row"><select class="compact" id="snap" aria-label="Record quantization"><option value="0">Free timing</option><option value="4">1/16 snap</option><option value="2">1/8 snap</option></select></div></div><div class="seq" id="seq"><div class="board" id="board"></div></div><p class="sub">Click an empty step to add a hit. Select a hit to edit it. Record adds a layer on each pass.</p></section>
+<section class="panel inspector"><div class="title"><h2 id="editTitle">Hit editor</h2><span id="which" class="label"></span></div><div class="row"><button id="prev">← Prev</button><button id="next">Next →</button></div>
+<div class="controlset"><div><label for="sound">Instrument</label><select id="sound"></select></div><div><label for="fx">Effect</label><select id="fx"><option value="dry">Dry</option><option value="room">Room</option><option value="drive">Drive</option><option value="echo">Echo</option><option value="lofi">Lo-fi</option></select></div>
+<div><label for="velocity">Strike <output id="vvelocity"></output></label><input type="range" id="velocity" min="1" max="127"></div><div><label for="volume">Volume <output id="vvolume"></output></label><input type="range" id="volume" min="0" max="1.5" step="0.01"></div><div><label for="pan">Pan <output id="vpan"></output></label><input id="pan" type="range" min="-1" max="1" step="0.01"></div><div><label for="beat">Position in beats <output id="vbeat"></output></label><input id="beat" type="number" min="0" step="any" style="width:100%"></div></div>
+<div class="row"><button id="back">− 1/16</button><button id="ahead">+ 1/16</button></div><div class="row"><button id="audition">Hear hit</button><button id="remove">Remove</button></div><p class="sub" id="hint" style="margin-top:12px"></p></section></div>
+<section class="panel"><div class="title"><h2>Producer</h2><small>Local commands · Preview before keeping</small></div>
+<div class="row command"><input type="text" id="ask" aria-label="Producer request" placeholder="Move the fourth kick later."><button id="send">Ask</button><button id="compare" disabled>Hear A/B</button><button id="keep" disabled>Keep</button><button id="cancel" disabled>Cancel</button></div><p id="reply" class="sub">Try “Make the fourth kick as soft as the second.” Or select a hit and try “Add echo”, “Pan left” or “Use snare”.</p></section>
+<div class="row export"><h2>Take to REAPER</h2><span class="gap"></span><select id="split" aria-label="MIDI track layout"><option value="pads">MIDI by pad</option><option value="single">Single MIDI track</option></select><button id="mid">Export MIDI</button><button id="bundle">Audio items ↓</button><button id="editable" class="primary">Editable kit ↓</button></div>
+<p class="sub" style="margin-top:10px">Editable kit lowers note velocity for volume cuts. Muted hits and levels below velocity 1 stay silent. Use Audio items for exact volume, boosts, pan and effects. Export MIDI keeps original strikes.</p>
+<p id="kitResult" role="status" class="sub"></p>
+<details><summary>Rehearsal guide &amp; shortcuts</summary><p>Use Chrome on your Mac. Click Connect MIDI and allow MIDI access. Pick the controller input, then learn your pads. MASCHINE MK3 uses Shift + Channel. MIKRO MK3 uses Shift + Project. MK2 uses Shift + Control. You can also play with the four keyboard rows shown on the pads.</p><p>Start a new loop, choose tempo and length, and press Record. One bar counts you in. Press Record while playing to overdub immediately. Space stops or restarts. Undo restores the previous recording or edit. Edits apply on the next pass. The click stays out of the export. A pad’s initial sound follows its number. Each recorded hit can have a different instrument, effect, volume, pan and position. Beat 0 is the start. Save take downloads an editable local file. Open restores one. Autosave lives in this browser only.</p><p>For editable notes, unzip Studio.zip and open Studio.RPP with its kit folder beside it. For processed audio, unzip Band.zip and open Band.RPP with its Audio folder beside it. Rendered hits preserve sound and effects. Move them and add processing individually in REAPER. Use Session.json here to change sounds again. MIDI carries note timing and strike, not the audio or effects. No automatic edits to an existing project.</p></details>
+</main>
+<script>
+// Original synthesized one-shots. No playback, device access or sample downloads.
+(() => {
+  'use strict';
+  const rate = 44100, tau = 2 * Math.PI;
+  const frames = seconds => Math.round(seconds * rate);
+  const names = Object.freeze([
+    'Kick', 'Snare', 'Closed hat', 'Open hat', 'Low tom', 'Mid tom', 'High tom', 'Crash',
+    'Clap', 'Rim', 'Tambourine', 'Cowbell', 'Ride', 'Bongo', 'Conga', 'Claves'
+  ]);
+  const lengths = [.68, .42, .14, .68, .78, .67, .58, 1.55, .48, .19, .39, .46, 1.48, .33, .49, .16];
+  const levels = [.59, .55, .29, .27, .52, .51, .48, .31, .51, .43, .28, .34, .28, .43, .45, .36];
+  const cache = [];
+
+  function source(id, shape) {
+    const key = shape === 'original' ? id : shape;
+    if (cache[key]) return cache[key];
+    const out = new Float32Array(frames(lengths[id]));
+    let seed = 44831 + 271 * id;
+    function noise() {
+      seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+      return seed / 2147483648 - 1;
+    }
+
+    // Each membrane mode starts sharp and settles independently.
+    function tone(hz, amp, decay, bend = 0, settle = .012, delay = 0) {
+      let phase = 0;
+      const step = hz * tau / rate;
+      const damp = Math.exp(-1 / (rate * decay));
+      // Fixed cymbal partials only need one trigonometric evaluation per strike.
+      if (!bend) {
+        const a = 2 * Math.cos(step) * damp, b = damp * damp;
+        let prev = -amp * Math.sin(step) / damp, cur = 0;
+        for (let i = frames(delay); i < out.length; i++) {
+          out[i] += cur;
+          const next = a * cur - b * prev;
+          prev = cur;
+          cur = next;
+        }
+        return;
+      }
+      const relax = Math.exp(-1 / (rate * settle));
+      for (let i = frames(delay); i < out.length && amp > .00001; i++) {
+        out[i] += amp * Math.sin(phase);
+        phase += step * (1 + bend);
+        bend *= relax;
+        amp *= damp;
+      }
+    }
+
+    // Damped, band-limited noise for wires, mallets, stick impacts and metal.
+    function band(hz, q, amp, decay, delay = 0, attack = .0003) {
+      const w = tau * hz / rate, a = Math.sin(w) / (2 * q);
+      const k = a / (1 + a), b = 2 * Math.cos(w) / (1 + a), c = (a - 1) / (1 + a);
+      const damp = Math.exp(-1 / (rate * decay)), rise = Math.exp(-1 / (rate * attack));
+      let x1 = 0, x2 = 0, y1 = 0, y2 = 0, start = 1;
+      for (let i = frames(delay); i < out.length && amp > .00001; i++) {
+        const x = noise(), y = k * (x - x2) + b * y1 + c * y2;
+        out[i] += amp * y * (1 - start);
+        x2 = x1; x1 = x; y2 = y1; y1 = y;
+        amp *= damp;
+        start *= rise;
+      }
+    }
+
+    if (id === 0) {
+      // Soundcheck's 12/72 bend ratio, or a gentler onset with less beater noise.
+      const bend = shape === 'steady' ? 2.35 * (12 / 72) : 2.35;
+      const beater = shape === 'soft' ? .025 / .22 : 1;
+      tone(49, 1.12, .122, bend, .015);
+      tone(98, .33, .054, bend, .015);
+      tone(470, .25 * beater, .005, 3.5, .0016);
+      band(3700, .8, .49 * beater, .004);
+      if (shape === 'soft') {
+        for (let i = 0; i < out.length; i++) out[i] *= 1 - Math.exp(-i / (rate * .009));
+      }
+    } else if (id === 1) {
+      tone(181, .78, .054, .36);
+      tone(327, .47, .043, .18);
+      tone(692, .24, .021, .09);
+      band(1300, 1, 1.22, .028);
+      band(4700, .62, 1.45, .066, .001, .003);
+      band(9700, 1.3, .77, .045);
+    } else if ([2, 3, 7, 12].includes(id)) {
+      const crash = id === 7, ride = id === 12;
+      const decay = crash ? .335 : ride ? .296 : id === 3 ? .133 : .022;
+      const swell = crash ? .019 : .003;
+      band(10300, 1.5, 1.1, decay * .73, 0, swell);
+      band(7180, 2, .94, decay, 0, swell);
+      band(4380, 2.7, .65, decay, 0, swell);
+      band(8000, 1.7, 1, .009);
+      if (crash || ride) band(2500, 1.6, .71, decay, 0, swell);
+      // Dense, inharmonic partials above the sizzle.
+      for (let i = 0; i < 23; i++) {
+        const hz = (crash || ride ? 1600 : 4100) + (i + noise() * .42) * 308;
+        tone(hz, .055, decay * (.91 + .24 * noise()), 0, .033, .002 * (1 + noise()));
+      }
+      if (ride) {
+        tone(1939, .29, .18);
+        tone(3125, .22, .122);
+        tone(4988, .18, .075);
+      }
+    } else if ([4, 5, 6, 13, 14].includes(id)) {
+      const hand = id >= 13;
+      const hz = hand ? (id === 13 ? 368 : 220) : [98, 131, 175][id - 4];
+      const decay = lengths[id] * .185;
+      tone(hz, .95, decay, hand ? .19 : .34, .024);
+      tone(hz * 1.594, hand ? .67 : .38, decay * .58, .14);
+      tone(hz * 2.139, .32, decay * .35, .21);
+      tone(hz * 2.65, .22, .014, .11);
+      band(hand ? 1540 : 2920, .75, hand ? 1.1 : .68, .009);
+    } else if (id === 8) {
+      for (const t of [0, .011, .021, .034]) {
+        band(1170, 1.56, 1.52, .0057, t);
+        band(2380, .91, 1.28, .008, t);
+      }
+      band(1710, 1.06, 1.07, .07, .034, .002);
+      band(5830, 1.13, .58, .048, .034);
+    } else if (id === 9) {
+      tone(478, .56, .021, .22);
+      tone(1284, .82, .026);
+      tone(1790, .51, .019);
+      band(2370, 1.13, 1.37, .006);
+    } else if (id === 10) {
+      for (const t of [0, .009, .026, .047]) {
+        band(8990, 1.44, .84, .052, t);
+        band(5430, 3.22, .73, .037, t);
+        for (const hz of [3850, 6047, 7680, 9870]) tone(hz + 181 * noise(), .097, .058, 0, .01, t);
+      }
+      tone(361, .33, .022);
+    } else if (id === 11) {
+      for (const hz of [542, 803]) {
+        tone(hz, .69, .082, .017);
+        tone(hz * 3.01, .22, .038);
+        tone(hz * 4.96, .11, .019);
+      }
+      band(1830, 1.29, 1, .008);
+    } else {
+      tone(2160, .84, .019, .032, .004);
+      tone(3028, .38, .013);
+      tone(1310, .29, .009);
+      band(2700, 1, .94, .005);
+    }
+
+    // Round the peaks, remove DC, then trim to a per-instrument ceiling.
+    let dc = 0, peak = 0;
+    for (let i = 0; i < out.length; i++) {
+      const value = Math.tanh(out[i] * 1.16);
+      dc += .002 * (value - dc);
+      out[i] = (value - dc) * Math.min(1, i / 14, (out.length - i - 1) / 640);
+      peak = Math.max(peak, Math.abs(out[i]));
+    }
+    for (let i = 0; i < out.length; i++) out[i] *= levels[id] / peak;
+    return cache[key] = out;
+  }
+
+  function space(input, fx, right) {
+    if (fx === 'dry' || fx === 'drive' || fx === 'lofi') return input;
+    const echo = fx === 'echo';
+    const output = new Float32Array(input.length + frames(echo ? .82 : .62));
+    output.set(input);
+    if (echo) {
+      let filtered = 0;
+      const interval = frames(.192);
+      const gains = [1, 2, 3, 4].map(n => ((n % 2 === 0) === right ? .37 : .16) * .56 ** (n - 1));
+      for (let i = 0; i < input.length; i++) {
+        filtered += .43 * (input[i] - filtered);
+        for (let n = 1; n <= 4; n++) {
+          output[i + n * interval] += filtered * gains[n - 1];
+        }
+      }
+    } else {
+      // Parallel damped early reflections with short, unequal feedback paths.
+      for (const delay of (right ? [811, 1297, 1451, 1949] : [907, 1151, 1567, 1877])) {
+        const ring = new Float32Array(delay);
+        let low = 0;
+        for (let i = 0; i < output.length; i++) {
+          const j = i % delay;
+          low += .53 * (ring[j] - low);
+          ring[j] = (i < input.length ? input[i] : 0) + low * .62;
+          output[i] += low * .137;
+        }
+      }
+    }
+    for (let i = 0; i < 640; i++) output[output.length - 1 - i] *= i / 640;
+    return output;
+  }
+
+  function render({sound, velocity = 100, volume = 1, pan = 0, fx = 'dry', shape = 'original'}) {
+    if (!Number.isInteger(sound) || sound < 0 || sound >= names.length ||
+        !Number.isFinite(velocity) || velocity < 1 || velocity > 127 ||
+        !Number.isFinite(volume) || volume < 0 || volume > 1.5 ||
+        !Number.isFinite(pan) || Math.abs(pan) > 1 ||
+        !['dry', 'room', 'echo', 'drive', 'lofi'].includes(fx)) throw new RangeError('Invalid hit');
+
+    if (shape !== 'original' && (sound !== 0 || !['steady','soft'].includes(shape))) throw new RangeError('Invalid kick shape');
+    const raw = source(sound, shape), mono = new Float32Array(raw.length);
+    const strength = velocity / 127;
+    let low = 0, held = 0;
+    for (let i = 0; i < raw.length; i++) {
+      low += .22 * (raw[i] - low);
+      let sample = low + (.29 + .71 * strength) * (raw[i] - low);
+      if (fx === 'drive') sample = .59 * Math.tanh(4.15 * sample);
+      if (fx === 'lofi') {
+        if (i % 4 === 0) held = Math.round(sample * 98) / 98;
+        sample = .74 * held + .26 * sample;
+      }
+      mono[i] = sample * Math.min(1, (raw.length - i - 1) / 32);
+    }
+    const left = space(mono, fx, false), right = space(mono, fx, true);
+    const l = new Float32Array(left.length), r = new Float32Array(right.length);
+    let peak = 0;
+    for (let i = 0; i < left.length; i++) peak = Math.max(peak, Math.abs(left[i]), Math.abs(right[i]));
+    const gain = volume * strength ** 1.12 * Math.min(1, .62 / peak);
+    const gl = Math.sqrt((1 - pan) * .5) * gain, gr = Math.sqrt((1 + pan) * .5) * gain;
+    for (let i = 0; i < left.length; i++) {
+      l[i] = left[i] * gl;
+      r[i] = right[i] * gr;
+    }
+    return [l, r];
+  }
+
+  function wav([left, right]) {
+    const size = left.length * 4;
+    if (!Number.isSafeInteger(size) || left.length !== right.length || size + 36 > 0xffffffff)
+      throw new RangeError('Invalid stereo length');
+    const bytes = new Uint8Array(44 + size), view = new DataView(bytes.buffer);
+    const tag = (i, s) => { for (const c of s) bytes[i++] = c.charCodeAt(0); };
+    const u32 = (i, n) => view.setUint32(i, n, true);
+    const u16 = (i, n) => view.setUint16(i, n, true);
+    tag(0, 'RIFF'); u32(4, 36 + size); tag(8, 'WAVEfmt '); u32(16, 16);
+    u16(20, 1); u16(22, 2); u32(24, rate); u32(28, rate * 4);
+    u16(32, 4); u16(34, 16); tag(36, 'data'); u32(40, size);
+    const encode = value => {
+      if (!Number.isFinite(value)) throw new RangeError('Non-finite audio sample');
+      return Math.max(-32768, Math.min(32767, Math.round(value * 32768)));
+    };
+    for (let i = 0; i < left.length; i++) {
+      view.setInt16(44 + 4 * i, encode(left[i]), true);
+      view.setInt16(46 + 4 * i, encode(right[i]), true);
+    }
+    return bytes;
+  }
+
+  globalThis.Kit = Object.freeze({names, render, wav});
+})();
+
+</script><script>
+// Pure byte exporters. Session text and IDs never become paths or RPP commands.
+(() => {
+  "use strict";
+  const gm = [36, 38, 42, 46, 41, 45, 48, 49, 39, 37, 54, 56, 51, 60, 62, 75];
+  const ppq = 960;
+  const utf8 = new TextEncoder();
+  const padNumber = pad => String(pad + 1).padStart(2, "0");
+  const padName = pad => "Pad " + padNumber(pad);
+  const fileName = ({pad, index}) =>
+    "Audio/Pad-" + padNumber(pad) + "-Hit-" + String(index + 1).padStart(5, "0") + ".wav";
+
+  function performance({bpm, beats, hits}) {
+    const tempo = Math.round(60000000 / bpm);
+    const end = Math.round(beats * ppq);
+    if (!Number.isFinite(bpm) || tempo < 1 || tempo > 0xffffff ||
+        !Number.isFinite(beats) || end < 1 || end > 0x0fffffff || !Array.isArray(hits)) {
+      throw new RangeError("Invalid tempo or song length");
+    }
+    const voices = Array.from({length: 16}, () => []);
+    const notes = [];
+    for (const [index, hit] of hits.entries()) {
+      const {pad, sound, beat, velocity} = hit;
+      if (!Number.isInteger(pad) || pad < 0 || pad >= 16 ||
+          !Number.isInteger(sound) || sound < 0 || sound >= 16 ||
+          !Number.isInteger(velocity) || velocity < 1 || velocity > 127 ||
+          !Number.isFinite(beat) || beat < 0 || beat >= beats) {
+        throw new RangeError("Invalid hit " + (index + 1));
+      }
+      const tick = Math.min(end - 1, Math.round(beat * ppq));
+      notes.push({index, pad, beat, tick, key: gm[sound], velocity});
+    }
+    notes.sort((a, b) => a.beat - b.beat || a.index - b.index);
+    // Short drum gates. End a previous note before retriggering the same key.
+    const next = new Map();
+    for (let i = notes.length - 1; i >= 0; i--) {
+      const n = notes[i];
+      const following = next.get(n.key);
+      n.off = Math.min(n.tick + ppq / 8, following?.tick === n.tick ? following.off : following?.tick ?? end);
+      next.set(n.key, n);
+    }
+    for (const n of notes) voices[n.pad].push(n);
+    return {tempo, end, notes, groups: voices.filter(group => group.length)};
+  }
+
+  // Standard MIDI File. Integers are big-endian except delta times, which are VLQs.
+  const be16 = n => [n >>> 8 & 255, n & 255];
+  const be32 = n => [...be16(n >>> 16), ...be16(n)];
+  function vlq(n) {
+    const bytes = [n & 127];
+    while ((n >>>= 7)) bytes.unshift(128 | (n & 127));
+    return bytes;
+  }
+
+  function encodeMidi({tempo, end, notes, groups}, split) {
+    const data = [...utf8.encode("MThd"), ...be32(6), ...be16(split ? 1 : 0),
+      ...be16(split ? groups.length + 1 : 1), ...be16(ppq)];
+    function track(label, rows, conductor) {
+      const name = utf8.encode(label);
+      const body = [0, 255, 3, ...vlq(name.length), ...name];
+      if (conductor) {
+        body.push(0, 255, 81, 3, tempo >>> 16, ...be16(tempo), 0, 255, 88, 4, 4, 2, 24, 8);
+      }
+      const events = [];
+      for (const n of rows) {
+        events.push([n.tick, 0x99, n.key, n.velocity], [n.off, 0x89, n.key, 0]);
+      }
+      events.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+      let previous = 0;
+      for (const [at, status, key, value] of events) {
+        body.push(...vlq(at - previous), status, key, value);
+        previous = at;
+      }
+      body.push(...vlq(end - previous), 255, 47, 0);
+      data.push(...utf8.encode("MTrk"), ...be32(body.length));
+      for (const byte of body) data.push(byte);
+    }
+    track(split ? "Tempo" : "Drums", split ? [] : notes, true);
+    if (split) for (const group of groups) track(padName(group[0].pad), group, false);
+    return Uint8Array.from(data);
+  }
+
+  function midi(song, split = true) {
+    return encodeMidi(performance(song), split);
+  }
+
+  // Read actual sample duration. Never estimate the tail from the next trigger.
+  function seconds(wav) {
+    if (!(wav instanceof Uint8Array) || wav.length < 44) throw Error("Missing WAV");
+    const v = new DataView(wav.buffer, wav.byteOffset, wav.byteLength);
+    const u32 = i => v.getUint32(i, true);
+    const u16 = i => v.getUint16(i, true);
+    const tag = i => String.fromCharCode(...wav.subarray(i, i + 4));
+    if (tag(0) !== "RIFF" || u32(4) + 8 !== wav.length || tag(8) !== "WAVE") {
+      throw Error("Invalid WAV header");
+    }
+    let rate, stride, size;
+    let i = 12;
+    while (i + 8 <= wav.length) {
+      const length = u32(i + 4);
+      const p = i + 8;
+      if (p + length > wav.length) throw Error("Truncated WAV");
+      if (tag(i) === "fmt ") {
+        if (length < 16 || rate !== undefined || ![1, 3].includes(u16(p))) {
+          throw Error("Expected uncompressed WAV");
+        }
+        rate = u32(p + 4);
+        stride = u16(p + 12);
+        if (!stride || stride !== u16(p + 2) * u16(p + 14) / 8 || rate * stride !== u32(p + 8)) {
+          throw Error("Invalid WAV frame size");
+        }
+      } else if (tag(i) === "data") {
+        if (size !== undefined) throw Error("Ambiguous WAV");
+        size = length;
+      }
+      i = p + length + (length & 1);
+    }
+    if (i !== wav.length || !rate || !size || size % stride) throw Error("Invalid WAV data");
+    return size / stride / rate;
+  }
+
+  function project(song, groups, renders) {
+    const duration = song.beats * 60 / song.bpm;
+    const lines = ['<REAPER_PROJECT 0.1 "7.0" 0', '  TEMPO ' + song.bpm + ' 4 4',
+      '  ITEMMIX 1', '  SELECTION 0 ' + duration, '  SELECTION2 0 ' + duration];
+    for (const group of groups) {
+      const label = padName(group[0].pad);
+      lines.push('  <TRACK', '    NAME "' + label + '"', '    MAINSEND 1 0');
+      for (const n of group) {
+        const length = seconds(renders[n.index]);
+        lines.push('    <ITEM', '      POSITION ' + n.beat * 60 / song.bpm,
+          '      LENGTH ' + length, '      LOOP 0', '      MIXFLAG 1',
+          '      FADEIN 1 0 0', '      FADEOUT 1 0 0',
+          '      NAME "' + label + ' - Hit ' + (n.index + 1) + '"',
+          '      VOLPAN 1 0 1 -1', '      SOFFS 0', '      <SOURCE WAVE',
+          '        FILE "' + fileName(n) + '"', '      >', '    >');
+      }
+      lines.push('  >');
+    }
+    return utf8.encode(lines.concat('>', '').join('\r\n'));
+  }
+
+  const table = Uint32Array.from({length: 256}, (_, value) => {
+    for (let i = 0; i < 8; i++) value = (value >>> 1) ^ (value & 1 ? 0xedb88320 : 0);
+    return value;
+  });
+  function crc32(bytes) {
+    let crc = -1;
+    for (let i = 0; i < bytes.length; i++) crc = (crc >>> 8) ^ table[(crc ^ bytes[i]) & 255];
+    return (crc ^ -1) >>> 0;
+  }
+
+  // Stored ZIP32 with ASCII names and a deterministic DOS date of 1980-01-01.
+  function zip(files) {
+    const count = files.length;
+    const entries = files.map(([path, data]) => ({name: utf8.encode(path), data}));
+    const localSize = entries.reduce((n, f) => n + 30 + f.name.length + f.data.length, 0);
+    const directorySize = entries.reduce((n, f) => n + 46 + f.name.length, 0);
+    const size = localSize + directorySize + 22;
+    if (count >= 65535 || size >= 0xffffffff) throw Error("Session exceeds ZIP32 limits");
+    const out = new Uint8Array(size);
+    const v = new DataView(out.buffer);
+    let pos = 0;
+    function word(x) { v.setUint16(pos, x, true); pos += 2; }
+    function dword(x) { v.setUint32(pos, x, true); pos += 4; }
+    function put(bytes) { out.set(bytes, pos); pos += bytes.length; }
+    function info(f) {
+      word(20); word(0); word(0); word(0); word(33);
+      dword(f.crc); dword(f.data.length); dword(f.data.length);
+      word(f.name.length); word(0);
+    }
+    for (const f of entries) {
+      f.offset = pos;
+      f.crc = crc32(f.data);
+      dword(0x04034b50); info(f); put(f.name); put(f.data);
+    }
+    for (const f of entries) {
+      dword(0x02014b50); word(20); info(f);
+      word(0); word(0); word(0); dword(0); dword(f.offset);
+      put(f.name);
+    }
+    dword(0x06054b50); word(0); word(0); word(count); word(count);
+    dword(directorySize); dword(localSize); word(0);
+    return out;
+  }
+
+  function bundle(song, renders) {
+    const score = performance(song);
+    if (!Array.isArray(renders) || renders.length !== song.hits.length) {
+      throw Error("Expected one WAV per hit");
+    }
+    const files = [
+      ["Band.RPP", project(song, score.groups, renders)],
+      ["Performance.mid", encodeMidi(score, true)],
+      ["Session.json", utf8.encode(JSON.stringify(song, null, 2) + "\n")]
+    ];
+    for (const note of score.notes) files.push([fileName(note), renders[note.index]]);
+    return zip(files);
+  }
+
+  // Only the checked Studio project is embedded by build.py. Session strings never enter the RPP.
+  const studio = "<REAPER_PROJECT 0.1 \"7.86/OSX64-clang\" 1797380491 0\n  <NOTES 0 2\n  >\n  RIPPLE 0 0\n  GROUPOVERRIDE 0 0 0 0\n  AUTOXFADE 129\n  ENVATTACH 3\n  POOLEDENVATTACH 0\n  TCPUIFLAGS 0\n  MIXERUIFLAGS 11 48 0\n  ENVFADESZ10 40\n  PEAKGAIN 1\n  FEEDBACK 0\n  PANLAW 1\n  PROJOFFS 0 0 0\n  MAXPROJLEN 0 0\n  GRID 3199 8 1 8 1 0 0 0\n  TIMEMODE 1 5 -1 30 0 0 -1 0\n  VIDEO_CONFIG 0 0 65792\n  PANMODE 3\n  PANLAWFLAGS 3\n  CURSOR 0\n  ZOOM 100 1727 0\n  VZOOMEX 6 0\n  USE_REC_CFG 0\n  RECMODE 1\n  SMPTESYNC 0 30 100 40 1000 300 0 0 1 0 0\n  LOOP 0\n  LOOPGRAN 0 4\n  RECORD_PATH \"\" \"\"\n  <RECORD_CFG\n    ZXZhdxgAAQ==\n  >\n  <APPLYFX_CFG\n  >\n  RENDER_FILE \"\"\n  RENDER_PATTERN \"\"\n  RENDER_FMT 0 2 0\n  RENDER_1X 0 0\n  RENDER_RANGE 1 0 0 0 1000\n  RENDER_RESAMPLE 3 0 1\n  RENDER_ADDTOPROJ 0\n  RENDER_STEMS 0\n  RENDER_DITHER 0\n  RENDER_TRIM 0.000001 0.000001 0 0\n  TIMELOCKMODE 1\n  TEMPOENVLOCKMODE 1\n  ITEMMIX 1\n  DEFPITCHMODE 589824 0\n  TAKELANE 1\n  SAMPLERATE 44100 0 0\n  <RENDER_CFG\n    ZXZhdxgAAQ==\n  >\n  LOCK 1\n  <METRONOME 6 2\n    VOL 0.25 0.125\n    BEATLEN 4\n    FREQ 1760 880 1\n    SAMPLES \"\" \"\" \"\" \"\"\n    SPLIGNORE 0 0\n    SPLDEF 2 660 \"\" 0 \"\"\n    SPLDEF 3 440 \"\" 0 \"\"\n    PATTERN 0 169\n    PATTERNSTR ABBB\n    MULT 1\n  >\n  GLOBAL_AUTO -1\n  TEMPO 96 4 4 0\n  PLAYRATE 1 0 0.25 4\n  SELECTION 0 5\n  SELECTION2 0 5\n  MASTERAUTOMODE 0\n  MASTERTRACKHEIGHT 0 0\n  MASTERPEAKCOL 16576\n  MASTERMUTESOLO 0\n  MASTERTRACKVIEW 0 0.6667 0.5 0.5 0 0 0 0 0 0 0 0 0 0 1\n  MASTERHWOUT 0 0 1 0 0 0 0 -1\n  MASTER_NCH 2 2\n  MASTER_VOLUME 1 0 -1 -1 1\n  MASTER_PANMODE 3\n  MASTER_PANLAWFLAGS 3\n  MASTER_FX 1\n  MASTER_TRACKID {AA6021B2-C386-4B4C-8626-EC104F96646D}\n  MASTER_SEL 0\n  <MASTERPLAYSPEEDENV\n    EGUID {637FD9FD-D7D9-2B4F-A5A4-B43A4C86E874}\n    ACT 0 -1\n    VIS 0 1 1\n    LANEHEIGHT 0 0\n    ARM 0\n    DEFSHAPE 0 -1 -1\n  >\n  <TEMPOENVEX\n    EGUID {80A925B3-1121-3847-B9AB-064332D500D8}\n    ACT 1 -1\n    VIS 1 0 1\n    LANEHEIGHT 0 0\n    ARM 0\n    DEFSHAPE 1 -1 -1\n  >\n  RULERHEIGHT 86 86\n  RULERLANE 1 4 \"\" 0 -1 0\n  RULERLANE 2 8 \"\" 0 -1 0\n  <PROJBAY\n  >\n  <TRACK {BCF0AED8-AA0F-DC4F-BF39-38DBF938CDF9}\n    NAME \"Drums \u2022 General MIDI\"\n    PEAKCOL 16576\n    BEAT -1\n    AUTOMODE 0\n    PANLAWFLAGS 3\n    VOLPAN 1 0 -1 -1 1\n    MUTESOLO 0 0 0\n    IPHASE 0\n    PLAYOFFS 0 1\n    ISBUS 0 0\n    BUSCOMP 0 0 0 0 0\n    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0\n    FIXEDLANES 9 0 0 0 0\n    LANEREC -1 -1 -1 0\n    SEL 0\n    REC 0 5056 1 0 0 0 0 0\n    VU 64\n    TRACKHEIGHT 0 0 0 0 0 0 0\n    INQ 0 0 0 0.5 100 0 0 100\n    NCHAN 2\n    FX 1\n    TRACKID {BCF0AED8-AA0F-DC4F-BF39-38DBF938CDF9}\n    PERF 0\n    MIDIOUT -1 -1\n    MAINSEND 0 0\n    <FXCHAIN\n      SHOW 0\n      LASTSEL 0\n      DOCKED 0\n    >\n    <ITEM\n      POSITION 0\n      SNAPOFFS 0\n      LENGTH 5\n      LOOP 1\n      ALLTAKES 0\n      FADEIN 1 0 0 1 0 0 0 1 0 0 1 0 0\n      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0\n      MUTE 0 0\n      SEL 0\n      IGUID {3928374F-AD34-054D-A1DF-652A18CE3E50}\n      IID 2\n      NAME \"Two bars \u2022 edit any note\"\n      VOLPAN 1 0 1 -1\n      SOFFS 0 0\n      PLAYRATE 1 1 0 -1 0 0.0025\n      CHANMODE 0\n      GUID {7164C0F3-6929-EC49-A637-BCB6A499B2DC}\n      <SOURCE MIDI\n        HASDATA 1 960 QN\n        CCINTERP 32\n        POOLEDEVTS {8A5CC71B-0C9F-FB46-83FD-1569E38360B9}\n        E 0 99 24 6c\n        E 0 99 2a 58\n        E 100 89 24 00\n        E 0 89 2a 00\n        E 380 99 2a 3e\n        E 100 89 2a 00\n        E 140 99 24 31\n        E 100 89 24 00\n        E 140 99 26 69\n        E 0 99 2a 58\n        E 100 89 26 00\n        E 0 89 2a 00\n        E 380 99 2a 3e\n        E 100 89 2a 00\n        E 140 99 24 56\n        E 100 89 24 00\n        E 140 99 2a 58\n        E 100 89 2a 00\n        E 380 99 24 76\n        E 0 99 2a 3e\n        E 100 89 24 00\n        E 0 89 2a 00\n        E 380 99 26 69\n        E 0 99 2a 58\n        E 100 89 26 00\n        E 0 89 2a 00\n        E 380 99 2a 3e\n        E 100 89 2a 00\n        E 380 99 24 65\n        E 0 99 2a 58\n        E 100 89 24 00\n        E 0 89 2a 00\n        E 380 99 2a 3e\n        E 100 89 2a 00\n        E 140 99 24 24\n        E 100 89 24 00\n        E 140 99 26 69\n        E 0 99 2a 58\n        E 100 89 26 00\n        E 0 89 2a 00\n        E 380 99 24 4e\n        E 0 99 2a 3e\n        E 100 89 24 00\n        E 0 89 2a 00\n        E 380 99 2a 58\n        E 100 89 2a 00\n        E 380 99 2a 3e\n        E 100 89 2a 00\n        E 140 99 24 7c\n        E 100 89 24 00\n        E 140 99 26 69\n        E 0 99 2a 58\n        E 100 89 26 00\n        E 0 89 2a 00\n        E 380 99 2e 3e\n        E 100 89 2e 00\n        E 380 b0 7b 00\n        CCINTERP 32\n        CHASE_CC_TAKEOFFS 1\n        GUID {9678B707-1AF8-B242-9229-F184AC8EE43C}\n        IGNTEMPO 0 120 4 4\n        SRCCOLOR 3\n        EVTFILTER 0 -1 -1 -1 -1 0 0 0 0 -1 -1 -1 -1 0 -1 0 -1 -1\n      >\n    >\n  >\n  <TRACK {E33D6792-62D4-F742-BF0F-AB5B6DEB1271}\n    NAME \"01 Kick \u2022 36\"\n    PEAKCOL 16576\n    BEAT -1\n    AUTOMODE 0\n    PANLAWFLAGS 3\n    VOLPAN 0.25 0 -1 -1 1\n    MUTESOLO 0 0 0\n    IPHASE 0\n    PLAYOFFS 0 1\n    ISBUS 0 0\n    BUSCOMP 0 0 0 0 0\n    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0\n    FIXEDLANES 9 0 0 0 0\n    LANEREC -1 -1 -1 0\n    SEL 0\n    REC 0 -1 0 0 0 0 0 0\n    VU 64\n    TRACKHEIGHT 0 0 0 0 0 0 0\n    INQ 0 0 0 0.5 100 0 0 100\n    NCHAN 2\n    FX 1\n    TRACKID {E33D6792-62D4-F742-BF0F-AB5B6DEB1271}\n    PERF 0\n    AUXRECV 0 0 1 0 0 0 0 -1 0 -1:U 0 -1 ''\n    MIDIOUT -1 -1\n    MAINSEND 1 0\n    <FXCHAIN\n      SHOW 0\n      LASTSEL 0\n      DOCKED 0\n      BYPASS 0 0 0\n      <VST \"VSTi: ReaSamplOmatic5000 (Cockos)\" reasamplomatic.vst.dylib 0 \"\" 1920167789<56535472736F6D72656173616D706C6F> \"\"\n        bW9zcu5e7f4AAAAAAgAAAAEAAAAAAAAAAgAAAAAAAAAXAQAAAQAAAAAAEAA=\n        a2l0LzAxLndhdgAAAAAAAADwPwAAAAAAAOA/AAAAAAAAAAAAAACgSCTSPwAAAKBIJNI/AAAAAAAA4D8AAAAAAADgPwAAAAAAAAAAHMdxHMdx3D8AAAAAAAAAAPyp8dJN\n        YkA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8D8AAAAAAADgPwEAAAAAAAAAAAAAAAAAAAAAAPA/QAAAAFVVVVVVVcU//////wgEAoFAIIA/AAAAAAAA8D8A\n        AAAAAADwPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAzqQhIRplkD8AAAAAAADwP/yp8dJNYjA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n        AFByb2dyYW0gMQAQAAAA\n      >\n      MULTIFXLINK 0\n      FLOATPOS 0 0 0 0\n      FXID {49FF95B0-F82A-4142-B7F6-0EB89FEB0EF8}\n      WAK 0 0\n    >\n  >\n  <TRACK {DEE62B95-2A0F-4D4F-9FBF-D6DF47C758F4}\n    NAME \"02 Snare \u2022 38\"\n    PEAKCOL 16576\n    BEAT -1\n    AUTOMODE 0\n    PANLAWFLAGS 3\n    VOLPAN 0.25 0 -1 -1 1\n    MUTESOLO 0 0 0\n    IPHASE 0\n    PLAYOFFS 0 1\n    ISBUS 0 0\n    BUSCOMP 0 0 0 0 0\n    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0\n    FIXEDLANES 9 0 0 0 0\n    LANEREC -1 -1 -1 0\n    SEL 0\n    REC 0 -1 0 0 0 0 0 0\n    VU 64\n    TRACKHEIGHT 0 0 0 0 0 0 0\n    INQ 0 0 0 0.5 100 0 0 100\n    NCHAN 2\n    FX 1\n    TRACKID {DEE62B95-2A0F-4D4F-9FBF-D6DF47C758F4}\n    PERF 0\n    AUXRECV 0 0 1 0 0 0 0 -1 0 -1:U 0 -1 ''\n    MIDIOUT -1 -1\n    MAINSEND 1 0\n    <FXCHAIN\n      SHOW 0\n      LASTSEL 0\n      DOCKED 0\n      BYPASS 0 0 0\n      <VST \"VSTi: ReaSamplOmatic5000 (Cockos)\" reasamplomatic.vst.dylib 0 \"\" 1920167789<56535472736F6D72656173616D706C6F> \"\"\n        bW9zcu5e7f4AAAAAAgAAAAEAAAAAAAAAAgAAAAAAAAAXAQAAAQAAAAAAEAA=\n        a2l0LzAyLndhdgAAAAAAAADwPwAAAAAAAOA/AAAAAAAAAAAAAACgTCbTPwAAAKBMJtM/AAAAAAAA4D8AAAAAAADgPwAAAAAAAAAAHMdxHMdx3D8AAAAAAAAAAPyp8dJN\n        YkA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8D8AAAAAAADgPwEAAAAAAAAAAAAAAAAAAAAAAPA/QAAAAFVVVVVVVcU//////wgEAoFAIIA/AAAAAAAA8D8A\n        AAAAAADwPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAzqQhIRplkD8AAAAAAADwP/yp8dJNYjA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n        AFByb2dyYW0gMQAQAAAA\n      >\n      MULTIFXLINK 0\n      FLOATPOS 0 0 0 0\n      FXID {6AFD2DCB-2A3D-AE40-9014-0287E50E64C8}\n      WAK 0 0\n    >\n  >\n  <TRACK {10891C73-C85F-4940-8F8C-AD2C1C9CB6E0}\n    NAME \"03 Closed hat \u2022 42\"\n    PEAKCOL 16576\n    BEAT -1\n    AUTOMODE 0\n    PANLAWFLAGS 3\n    VOLPAN 0.25 0 -1 -1 1\n    MUTESOLO 0 0 0\n    IPHASE 0\n    PLAYOFFS 0 1\n    ISBUS 0 0\n    BUSCOMP 0 0 0 0 0\n    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0\n    FIXEDLANES 9 0 0 0 0\n    LANEREC -1 -1 -1 0\n    SEL 0\n    REC 0 -1 0 0 0 0 0 0\n    VU 64\n    TRACKHEIGHT 0 0 0 0 0 0 0\n    INQ 0 0 0 0.5 100 0 0 100\n    NCHAN 2\n    FX 1\n    TRACKID {10891C73-C85F-4940-8F8C-AD2C1C9CB6E0}\n    PERF 0\n    AUXRECV 0 0 1 0 0 0 0 -1 0 -1:U 0 -1 ''\n    MIDIOUT -1 -1\n    MAINSEND 1 0\n    <FXCHAIN\n      SHOW 0\n      LASTSEL 0\n      DOCKED 0\n      BYPASS 0 0 0\n      <VST \"VSTi: ReaSamplOmatic5000 (Cockos)\" reasamplomatic.vst.dylib 0 \"\" 1920167789<56535472736F6D72656173616D706C6F> \"\"\n        bW9zcu5e7f4AAAAAAgAAAAEAAAAAAAAAAgAAAAAAAAAXAQAAAQAAAAAAEAA=\n        a2l0LzAzLndhdgAAAAAAAADwPwAAAAAAAOA/AAAAAAAAAAAAAACgVCrVPwAAAKBUKtU/AAAAAAAA4D8AAAAAAADgPwAAAAAAAAAAHMdxHMdx3D8AAAAAAAAAAPyp8dJN\n        YkA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8D8AAAAAAADgPwEAAAAAAAAAAAAAAAAAAAAAAPA/QAAAAFVVVVVVVcU//////wgEAoFAIIA/AAAAAAAA8D8A\n        AAAAAADwPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAzqQhIRplkD8AAAAAAADwP/yp8dJNYjA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n        AFByb2dyYW0gMQAQAAAA\n      >\n      MULTIFXLINK 0\n      FLOATPOS 0 0 0 0\n      FXID {318F4643-2476-644D-936C-FEDBF5DDD274}\n      WAK 0 0\n    >\n  >\n  <TRACK {370D5288-382B-764C-8093-494AA46F74AB}\n    NAME \"04 Open hat \u2022 46\"\n    PEAKCOL 16576\n    BEAT -1\n    AUTOMODE 0\n    PANLAWFLAGS 3\n    VOLPAN 0.25 0 -1 -1 1\n    MUTESOLO 0 0 0\n    IPHASE 0\n    PLAYOFFS 0 1\n    ISBUS 0 0\n    BUSCOMP 0 0 0 0 0\n    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0\n    FIXEDLANES 9 0 0 0 0\n    LANEREC -1 -1 -1 0\n    SEL 0\n    REC 0 -1 0 0 0 0 0 0\n    VU 64\n    TRACKHEIGHT 0 0 0 0 0 0 0\n    INQ 0 0 0 0.5 100 0 0 100\n    NCHAN 2\n    FX 1\n    TRACKID {370D5288-382B-764C-8093-494AA46F74AB}\n    PERF 0\n    AUXRECV 0 0 1 0 0 0 0 -1 0 -1:U 0 -1 ''\n    MIDIOUT -1 -1\n    MAINSEND 1 0\n    <FXCHAIN\n      SHOW 0\n      LASTSEL 0\n      DOCKED 0\n      BYPASS 0 0 0\n      <VST \"VSTi: ReaSamplOmatic5000 (Cockos)\" reasamplomatic.vst.dylib 0 \"\" 1920167789<56535472736F6D72656173616D706C6F> \"\"\n        bW9zcu5e7f4AAAAAAgAAAAEAAAAAAAAAAgAAAAAAAAAXAQAAAQAAAAAAEAA=\n        a2l0LzA0LndhdgAAAAAAAADwPwAAAAAAAOA/AAAAAAAAAAAAAADAXC7XPwAAAMBcLtc/AAAAAAAA4D8AAAAAAADgPwAAAAAAAAAAHMdxHMdx3D8AAAAAAAAAAPyp8dJN\n        YkA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8D8AAAAAAADgPwEAAAAAAAAAAAAAAAAAAAAAAPA/QAAAAFVVVVVVVcU//////wgEAoFAIIA/AAAAAAAA8D8A\n        AAAAAADwPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAzqQhIRplkD8AAAAAAADwP/yp8dJNYjA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n        AFByb2dyYW0gMQAQAAAA\n      >\n      MULTIFXLINK 0\n      FLOATPOS 0 0 0 0\n      FXID {F31A98BB-5009-5D4A-9A55-F12F19AC2FFD}\n      WAK 0 0\n    >\n  >\n  <TRACK {1B475F21-9FAB-434B-B733-56D537A644BB}\n    NAME \"05 Low tom \u2022 41\"\n    PEAKCOL 16576\n    BEAT -1\n    AUTOMODE 0\n    PANLAWFLAGS 3\n    VOLPAN 0.25 0 -1 -1 1\n    MUTESOLO 0 0 0\n    IPHASE 0\n    PLAYOFFS 0 1\n    ISBUS 0 0\n    BUSCOMP 0 0 0 0 0\n    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0\n    FIXEDLANES 9 0 0 0 0\n    LANEREC -1 -1 -1 0\n    SEL 0\n    REC 0 -1 0 0 0 0 0 0\n    VU 64\n    TRACKHEIGHT 0 0 0 0 0 0 0\n    INQ 0 0 0 0.5 100 0 0 100\n    NCHAN 2\n    FX 1\n    TRACKID {1B475F21-9FAB-434B-B733-56D537A644BB}\n    PERF 0\n    AUXRECV 0 0 1 0 0 0 0 -1 0 -1:U 0 -1 ''\n    MIDIOUT -1 -1\n    MAINSEND 1 0\n    <FXCHAIN\n      SHOW 0\n      LASTSEL 0\n      DOCKED 0\n      BYPASS 0 0 0\n      <VST \"VSTi: ReaSamplOmatic5000 (Cockos)\" reasamplomatic.vst.dylib 0 \"\" 1920167789<56535472736F6D72656173616D706C6F> \"\"\n        bW9zcu5e7f4AAAAAAgAAAAEAAAAAAAAAAgAAAAAAAAAXAQAAAQAAAAAAEAA=\n        a2l0LzA1LndhdgAAAAAAAADwPwAAAAAAAOA/AAAAAAAAAAAAAACgUqnUPwAAAKBSqdQ/AAAAAAAA4D8AAAAAAADgPwAAAAAAAAAAHMdxHMdx3D8AAAAAAAAAAPyp8dJN\n        YkA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8D8AAAAAAADgPwEAAAAAAAAAAAAAAAAAAAAAAPA/QAAAAFVVVVVVVcU//////wgEAoFAIIA/AAAAAAAA8D8A\n        AAAAAADwPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAzqQhIRplkD8AAAAAAADwP/yp8dJNYjA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n        AFByb2dyYW0gMQAQAAAA\n      >\n      MULTIFXLINK 0\n      FLOATPOS 0 0 0 0\n      FXID {A8AD6ADF-CF9F-8A40-B40F-0CA910F639CF}\n      WAK 0 0\n    >\n  >\n  <TRACK {40575A47-2DC9-C14C-AB15-713DC22199FD}\n    NAME \"06 Mid tom \u2022 45\"\n    PEAKCOL 16576\n    BEAT -1\n    AUTOMODE 0\n    PANLAWFLAGS 3\n    VOLPAN 0.25 0 -1 -1 1\n    MUTESOLO 0 0 0\n    IPHASE 0\n    PLAYOFFS 0 1\n    ISBUS 0 0\n    BUSCOMP 0 0 0 0 0\n    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0\n    FIXEDLANES 9 0 0 0 0\n    LANEREC -1 -1 -1 0\n    SEL 0\n    REC 0 -1 0 0 0 0 0 0\n    VU 64\n    TRACKHEIGHT 0 0 0 0 0 0 0\n    INQ 0 0 0 0.5 100 0 0 100\n    NCHAN 2\n    FX 1\n    TRACKID {40575A47-2DC9-C14C-AB15-713DC22199FD}\n    PERF 0\n    AUXRECV 0 0 1 0 0 0 0 -1 0 -1:U 0 -1 ''\n    MIDIOUT -1 -1\n    MAINSEND 1 0\n    <FXCHAIN\n      SHOW 0\n      LASTSEL 0\n      DOCKED 0\n      BYPASS 0 0 0\n      <VST \"VSTi: ReaSamplOmatic5000 (Cockos)\" reasamplomatic.vst.dylib 0 \"\" 1920167789<56535472736F6D72656173616D706C6F> \"\"\n        bW9zcu5e7f4AAAAAAgAAAAEAAAAAAAAAAgAAAAAAAAAXAQAAAQAAAAAAEAA=\n        a2l0LzA2LndhdgAAAAAAAADwPwAAAAAAAOA/AAAAAAAAAAAAAADAWq3WPwAAAMBardY/AAAAAAAA4D8AAAAAAADgPwAAAAAAAAAAHMdxHMdx3D8AAAAAAAAAAPyp8dJN\n        YkA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8D8AAAAAAADgPwEAAAAAAAAAAAAAAAAAAAAAAPA/QAAAAFVVVVVVVcU//////wgEAoFAIIA/AAAAAAAA8D8A\n        AAAAAADwPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAzqQhIRplkD8AAAAAAADwP/yp8dJNYjA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n        AFByb2dyYW0gMQAQAAAA\n      >\n      MULTIFXLINK 0\n      FLOATPOS 0 0 0 0\n      FXID {816D2040-82B3-5341-87F9-9C3D8C155E8C}\n      WAK 0 0\n    >\n  >\n  <TRACK {A54DE27E-00DB-F848-8B21-8F6FF211CC3F}\n    NAME \"07 High tom \u2022 48\"\n    PEAKCOL 16576\n    BEAT -1\n    AUTOMODE 0\n    PANLAWFLAGS 3\n    VOLPAN 0.25 0 -1 -1 1\n    MUTESOLO 0 0 0\n    IPHASE 0\n    PLAYOFFS 0 1\n    ISBUS 0 0\n    BUSCOMP 0 0 0 0 0\n    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0\n    FIXEDLANES 9 0 0 0 0\n    LANEREC -1 -1 -1 0\n    SEL 0\n    REC 0 -1 0 0 0 0 0 0\n    VU 64\n    TRACKHEIGHT 0 0 0 0 0 0 0\n    INQ 0 0 0 0.5 100 0 0 100\n    NCHAN 2\n    FX 1\n    TRACKID {A54DE27E-00DB-F848-8B21-8F6FF211CC3F}\n    PERF 0\n    AUXRECV 0 0 1 0 0 0 0 -1 0 -1:U 0 -1 ''\n    MIDIOUT -1 -1\n    MAINSEND 1 0\n    <FXCHAIN\n      SHOW 0\n      LASTSEL 0\n      DOCKED 0\n      BYPASS 0 0 0\n      <VST \"VSTi: ReaSamplOmatic5000 (Cockos)\" reasamplomatic.vst.dylib 0 \"\" 1920167789<56535472736F6D72656173616D706C6F> \"\"\n        bW9zcu5e7f4AAAAAAgAAAAEAAAAAAAAAAgAAAAAAAAAXAQAAAQAAAAAAEAA=\n        a2l0LzA3LndhdgAAAAAAAADwPwAAAAAAAOA/AAAAAAAAAAAAAADAYDDYPwAAAMBgMNg/AAAAAAAA4D8AAAAAAADgPwAAAAAAAAAAHMdxHMdx3D8AAAAAAAAAAPyp8dJN\n        YkA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8D8AAAAAAADgPwEAAAAAAAAAAAAAAAAAAAAAAPA/QAAAAFVVVVVVVcU//////wgEAoFAIIA/AAAAAAAA8D8A\n        AAAAAADwPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAzqQhIRplkD8AAAAAAADwP/yp8dJNYjA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n        AFByb2dyYW0gMQAQAAAA\n      >\n      MULTIFXLINK 0\n      FLOATPOS 0 0 0 0\n      FXID {71995A1A-75DA-554F-A0DE-F292D66CE1BE}\n      WAK 0 0\n    >\n  >\n  <TRACK {64A644E7-338C-6647-B8CE-10071062E38D}\n    NAME \"08 Crash \u2022 49\"\n    PEAKCOL 16576\n    BEAT -1\n    AUTOMODE 0\n    PANLAWFLAGS 3\n    VOLPAN 0.25 0 -1 -1 1\n    MUTESOLO 0 0 0\n    IPHASE 0\n    PLAYOFFS 0 1\n    ISBUS 0 0\n    BUSCOMP 0 0 0 0 0\n    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0\n    FIXEDLANES 9 0 0 0 0\n    LANEREC -1 -1 -1 0\n    SEL 0\n    REC 0 -1 0 0 0 0 0 0\n    VU 64\n    TRACKHEIGHT 0 0 0 0 0 0 0\n    INQ 0 0 0 0.5 100 0 0 100\n    NCHAN 2\n    FX 1\n    TRACKID {64A644E7-338C-6647-B8CE-10071062E38D}\n    PERF 0\n    AUXRECV 0 0 1 0 0 0 0 -1 0 -1:U 0 -1 ''\n    MIDIOUT -1 -1\n    MAINSEND 1 0\n    <FXCHAIN\n      SHOW 0\n      LASTSEL 0\n      DOCKED 0\n      BYPASS 0 0 0\n      <VST \"VSTi: ReaSamplOmatic5000 (Cockos)\" reasamplomatic.vst.dylib 0 \"\" 1920167789<56535472736F6D72656173616D706C6F> \"\"\n        bW9zcu5e7f4AAAAAAgAAAAEAAAAAAAAAAgAAAAAAAAAXAQAAAQAAAAAAEAA=\n        a2l0LzA4LndhdgAAAAAAAADwPwAAAAAAAOA/AAAAAAAAAAAAAADAYrHYPwAAAMBisdg/AAAAAAAA4D8AAAAAAADgPwAAAAAAAAAAHMdxHMdx3D8AAAAAAAAAAPyp8dJN\n        YkA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8D8AAAAAAADgPwEAAAAAAAAAAAAAAAAAAAAAAPA/QAAAAFVVVVVVVcU//////wgEAoFAIIA/AAAAAAAA8D8A\n        AAAAAADwPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAzqQhIRplkD8AAAAAAADwP/yp8dJNYjA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n        AFByb2dyYW0gMQAQAAAA\n      >\n      MULTIFXLINK 0\n      FLOATPOS 0 0 0 0\n      FXID {36730DB9-4633-614B-97A6-A9128EFD7C49}\n      WAK 0 0\n    >\n  >\n  <TRACK {F22EA09A-B7E4-0F46-8F87-9F5F04E5EE72}\n    NAME \"09 Clap \u2022 39\"\n    PEAKCOL 16576\n    BEAT -1\n    AUTOMODE 0\n    PANLAWFLAGS 3\n    VOLPAN 0.25 0 -1 -1 1\n    MUTESOLO 0 0 0\n    IPHASE 0\n    PLAYOFFS 0 1\n    ISBUS 0 0\n    BUSCOMP 0 0 0 0 0\n    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0\n    FIXEDLANES 9 0 0 0 0\n    LANEREC -1 -1 -1 0\n    SEL 0\n    REC 0 -1 0 0 0 0 0 0\n    VU 64\n    TRACKHEIGHT 0 0 0 0 0 0 0\n    INQ 0 0 0 0.5 100 0 0 100\n    NCHAN 2\n    FX 1\n    TRACKID {F22EA09A-B7E4-0F46-8F87-9F5F04E5EE72}\n    PERF 0\n    AUXRECV 0 0 1 0 0 0 0 -1 0 -1:U 0 -1 ''\n    MIDIOUT -1 -1\n    MAINSEND 1 0\n    <FXCHAIN\n      SHOW 0\n      LASTSEL 0\n      DOCKED 0\n      BYPASS 0 0 0\n      <VST \"VSTi: ReaSamplOmatic5000 (Cockos)\" reasamplomatic.vst.dylib 0 \"\" 1920167789<56535472736F6D72656173616D706C6F> \"\"\n        bW9zcu5e7f4AAAAAAgAAAAEAAAAAAAAAAgAAAAAAAAAXAQAAAQAAAAAAEAA=\n        a2l0LzA5LndhdgAAAAAAAADwPwAAAAAAAOA/AAAAAAAAAAAAAACgTqfTPwAAAKBOp9M/AAAAAAAA4D8AAAAAAADgPwAAAAAAAAAAHMdxHMdx3D8AAAAAAAAAAPyp8dJN\n        YkA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8D8AAAAAAADgPwEAAAAAAAAAAAAAAAAAAAAAAPA/QAAAAFVVVVVVVcU//////wgEAoFAIIA/AAAAAAAA8D8A\n        AAAAAADwPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAzqQhIRplkD8AAAAAAADwP/yp8dJNYjA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n        AFByb2dyYW0gMQAQAAAA\n      >\n      MULTIFXLINK 0\n      FLOATPOS 0 0 0 0\n      FXID {D15E3CE9-96E4-3A46-BE60-790C549A8392}\n      WAK 0 0\n    >\n  >\n  <TRACK {FC0ABA5B-8F76-9143-87A0-9BDFE31353EE}\n    NAME \"10 Rim \u2022 37\"\n    PEAKCOL 16576\n    BEAT -1\n    AUTOMODE 0\n    PANLAWFLAGS 3\n    VOLPAN 0.25 0 -1 -1 1\n    MUTESOLO 0 0 0\n    IPHASE 0\n    PLAYOFFS 0 1\n    ISBUS 0 0\n    BUSCOMP 0 0 0 0 0\n    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0\n    FIXEDLANES 9 0 0 0 0\n    LANEREC -1 -1 -1 0\n    SEL 0\n    REC 0 -1 0 0 0 0 0 0\n    VU 64\n    TRACKHEIGHT 0 0 0 0 0 0 0\n    INQ 0 0 0 0.5 100 0 0 100\n    NCHAN 2\n    FX 1\n    TRACKID {FC0ABA5B-8F76-9143-87A0-9BDFE31353EE}\n    PERF 0\n    AUXRECV 0 0 1 0 0 0 0 -1 0 -1:U 0 -1 ''\n    MIDIOUT -1 -1\n    MAINSEND 1 0\n    <FXCHAIN\n      SHOW 0\n      LASTSEL 0\n      DOCKED 0\n      BYPASS 0 0 0\n      <VST \"VSTi: ReaSamplOmatic5000 (Cockos)\" reasamplomatic.vst.dylib 0 \"\" 1920167789<56535472736F6D72656173616D706C6F> \"\"\n        bW9zcu5e7f4AAAAAAgAAAAEAAAAAAAAAAgAAAAAAAAAXAQAAAQAAAAAAEAA=\n        a2l0LzEwLndhdgAAAAAAAADwPwAAAAAAAOA/AAAAAAAAAAAAAACgSqXSPwAAAKBKpdI/AAAAAAAA4D8AAAAAAADgPwAAAAAAAAAAHMdxHMdx3D8AAAAAAAAAAPyp8dJN\n        YkA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8D8AAAAAAADgPwEAAAAAAAAAAAAAAAAAAAAAAPA/QAAAAFVVVVVVVcU//////wgEAoFAIIA/AAAAAAAA8D8A\n        AAAAAADwPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAzqQhIRplkD8AAAAAAADwP/yp8dJNYjA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n        AFByb2dyYW0gMQAQAAAA\n      >\n      MULTIFXLINK 0\n      FLOATPOS 0 0 0 0\n      FXID {2633C35A-AFFF-494F-A0F5-D5375846469D}\n      WAK 0 0\n    >\n  >\n  <TRACK {22DB91D2-4BC7-CC49-A17A-EE4A5ED8DFE1}\n    NAME \"11 Tambourine \u2022 54\"\n    PEAKCOL 16576\n    BEAT -1\n    AUTOMODE 0\n    PANLAWFLAGS 3\n    VOLPAN 0.25 0 -1 -1 1\n    MUTESOLO 0 0 0\n    IPHASE 0\n    PLAYOFFS 0 1\n    ISBUS 0 0\n    BUSCOMP 0 0 0 0 0\n    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0\n    FIXEDLANES 9 0 0 0 0\n    LANEREC -1 -1 -1 0\n    SEL 0\n    REC 0 -1 0 0 0 0 0 0\n    VU 64\n    TRACKHEIGHT 0 0 0 0 0 0 0\n    INQ 0 0 0 0.5 100 0 0 100\n    NCHAN 2\n    FX 1\n    TRACKID {22DB91D2-4BC7-CC49-A17A-EE4A5ED8DFE1}\n    PERF 0\n    AUXRECV 0 0 1 0 0 0 0 -1 0 -1:U 0 -1 ''\n    MIDIOUT -1 -1\n    MAINSEND 1 0\n    <FXCHAIN\n      SHOW 0\n      LASTSEL 0\n      DOCKED 0\n      BYPASS 0 0 0\n      <VST \"VSTi: ReaSamplOmatic5000 (Cockos)\" reasamplomatic.vst.dylib 0 \"\" 1920167789<56535472736F6D72656173616D706C6F> \"\"\n        bW9zcu5e7f4AAAAAAgAAAAEAAAAAAAAAAgAAAAAAAAAXAQAAAQAAAAAAEAA=\n        a2l0LzExLndhdgAAAAAAAADwPwAAAAAAAOA/AAAAAAAAAAAAAADgbDbbPwAAAOBsNts/AAAAAAAA4D8AAAAAAADgPwAAAAAAAAAAHMdxHMdx3D8AAAAAAAAAAPyp8dJN\n        YkA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8D8AAAAAAADgPwEAAAAAAAAAAAAAAAAAAAAAAPA/QAAAAFVVVVVVVcU//////wgEAoFAIIA/AAAAAAAA8D8A\n        AAAAAADwPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAzqQhIRplkD8AAAAAAADwP/yp8dJNYjA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n        AFByb2dyYW0gMQAQAAAA\n      >\n      MULTIFXLINK 0\n      FLOATPOS 0 0 0 0\n      FXID {F3F61870-C343-844F-AB42-2385C527FCD7}\n      WAK 0 0\n    >\n  >\n  <TRACK {C0B1233E-780B-DA42-9D66-D8A4032D69A3}\n    NAME \"12 Cowbell \u2022 56\"\n    PEAKCOL 16576\n    BEAT -1\n    AUTOMODE 0\n    PANLAWFLAGS 3\n    VOLPAN 0.25 0 -1 -1 1\n    MUTESOLO 0 0 0\n    IPHASE 0\n    PLAYOFFS 0 1\n    ISBUS 0 0\n    BUSCOMP 0 0 0 0 0\n    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0\n    FIXEDLANES 9 0 0 0 0\n    LANEREC -1 -1 -1 0\n    SEL 0\n    REC 0 -1 0 0 0 0 0 0\n    VU 64\n    TRACKHEIGHT 0 0 0 0 0 0 0\n    INQ 0 0 0 0.5 100 0 0 100\n    NCHAN 2\n    FX 1\n    TRACKID {C0B1233E-780B-DA42-9D66-D8A4032D69A3}\n    PERF 0\n    AUXRECV 0 0 1 0 0 0 0 -1 0 -1:U 0 -1 ''\n    MIDIOUT -1 -1\n    MAINSEND 1 0\n    <FXCHAIN\n      SHOW 0\n      LASTSEL 0\n      DOCKED 0\n      BYPASS 0 0 0\n      <VST \"VSTi: ReaSamplOmatic5000 (Cockos)\" reasamplomatic.vst.dylib 0 \"\" 1920167789<56535472736F6D72656173616D706C6F> \"\"\n        bW9zcu5e7f4AAAAAAgAAAAEAAAAAAAAAAgAAAAAAAAAXAQAAAQAAAAAAEAA=\n        a2l0LzEyLndhdgAAAAAAAADwPwAAAAAAAOA/AAAAAAAAAAAAAADgcDjcPwAAAOBwONw/AAAAAAAA4D8AAAAAAADgPwAAAAAAAAAAHMdxHMdx3D8AAAAAAAAAAPyp8dJN\n        YkA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8D8AAAAAAADgPwEAAAAAAAAAAAAAAAAAAAAAAPA/QAAAAFVVVVVVVcU//////wgEAoFAIIA/AAAAAAAA8D8A\n        AAAAAADwPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAzqQhIRplkD8AAAAAAADwP/yp8dJNYjA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n        AFByb2dyYW0gMQAQAAAA\n      >\n      MULTIFXLINK 0\n      FLOATPOS 0 0 0 0\n      FXID {15690910-A67D-584C-8DD8-096A797611DD}\n      WAK 0 0\n    >\n  >\n  <TRACK {CC93361A-00C2-3742-85BC-1A7D85956DDA}\n    NAME \"13 Ride \u2022 51\"\n    PEAKCOL 16576\n    BEAT -1\n    AUTOMODE 0\n    PANLAWFLAGS 3\n    VOLPAN 0.25 0 -1 -1 1\n    MUTESOLO 0 0 0\n    IPHASE 0\n    PLAYOFFS 0 1\n    ISBUS 0 0\n    BUSCOMP 0 0 0 0 0\n    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0\n    FIXEDLANES 9 0 0 0 0\n    LANEREC -1 -1 -1 0\n    SEL 0\n    REC 0 -1 0 0 0 0 0 0\n    VU 64\n    TRACKHEIGHT 0 0 0 0 0 0 0\n    INQ 0 0 0 0.5 100 0 0 100\n    NCHAN 2\n    FX 1\n    TRACKID {CC93361A-00C2-3742-85BC-1A7D85956DDA}\n    PERF 0\n    AUXRECV 0 0 1 0 0 0 0 -1 0 -1:U 0 -1 ''\n    MIDIOUT -1 -1\n    MAINSEND 1 0\n    <FXCHAIN\n      SHOW 0\n      LASTSEL 0\n      DOCKED 0\n      BYPASS 0 0 0\n      <VST \"VSTi: ReaSamplOmatic5000 (Cockos)\" reasamplomatic.vst.dylib 0 \"\" 1920167789<56535472736F6D72656173616D706C6F> \"\"\n        bW9zcu5e7f4AAAAAAgAAAAEAAAAAAAAAAgAAAAAAAAAXAQAAAQAAAAAAEAA=\n        a2l0LzEzLndhdgAAAAAAAADwPwAAAAAAAOA/AAAAAAAAAAAAAADAZrPZPwAAAMBms9k/AAAAAAAA4D8AAAAAAADgPwAAAAAAAAAAHMdxHMdx3D8AAAAAAAAAAPyp8dJN\n        YkA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8D8AAAAAAADgPwEAAAAAAAAAAAAAAAAAAAAAAPA/QAAAAFVVVVVVVcU//////wgEAoFAIIA/AAAAAAAA8D8A\n        AAAAAADwPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAzqQhIRplkD8AAAAAAADwP/yp8dJNYjA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n        AFByb2dyYW0gMQAQAAAA\n      >\n      MULTIFXLINK 0\n      FLOATPOS 0 0 0 0\n      FXID {E4507012-6B4A-1F43-87BD-22CACFF1BEFF}\n      WAK 0 0\n    >\n  >\n  <TRACK {EF9B06FE-F408-DE46-A762-C40B2FEFFACA}\n    NAME \"14 Bongo \u2022 60\"\n    PEAKCOL 16576\n    BEAT -1\n    AUTOMODE 0\n    PANLAWFLAGS 3\n    VOLPAN 0.25 0 -1 -1 1\n    MUTESOLO 0 0 0\n    IPHASE 0\n    PLAYOFFS 0 1\n    ISBUS 0 0\n    BUSCOMP 0 0 0 0 0\n    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0\n    FIXEDLANES 9 0 0 0 0\n    LANEREC -1 -1 -1 0\n    SEL 0\n    REC 0 -1 0 0 0 0 0 0\n    VU 64\n    TRACKHEIGHT 0 0 0 0 0 0 0\n    INQ 0 0 0 0.5 100 0 0 100\n    NCHAN 2\n    FX 1\n    TRACKID {EF9B06FE-F408-DE46-A762-C40B2FEFFACA}\n    PERF 0\n    AUXRECV 0 0 1 0 0 0 0 -1 0 -1:U 0 -1 ''\n    MIDIOUT -1 -1\n    MAINSEND 1 0\n    <FXCHAIN\n      SHOW 0\n      LASTSEL 0\n      DOCKED 0\n      BYPASS 0 0 0\n      <VST \"VSTi: ReaSamplOmatic5000 (Cockos)\" reasamplomatic.vst.dylib 0 \"\" 1920167789<56535472736F6D72656173616D706C6F> \"\"\n        bW9zcu5e7f4AAAAAAgAAAAEAAAAAAAAAAgAAAAAAAAAXAQAAAQAAAAAAEAA=\n        a2l0LzE0LndhdgAAAAAAAADwPwAAAAAAAOA/AAAAAAAAAAAAAAAAeTzePwAAAAB5PN4/AAAAAAAA4D8AAAAAAADgPwAAAAAAAAAAHMdxHMdx3D8AAAAAAAAAAPyp8dJN\n        YkA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8D8AAAAAAADgPwEAAAAAAAAAAAAAAAAAAAAAAPA/QAAAAFVVVVVVVcU//////wgEAoFAIIA/AAAAAAAA8D8A\n        AAAAAADwPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAzqQhIRplkD8AAAAAAADwP/yp8dJNYjA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n        AFByb2dyYW0gMQAQAAAA\n      >\n      MULTIFXLINK 0\n      FLOATPOS 0 0 0 0\n      FXID {6E37C929-4AFE-584F-B671-CE9110446E9C}\n      WAK 0 0\n    >\n  >\n  <TRACK {0FD15F6C-DC12-844F-9374-8E4E1AD43BAF}\n    NAME \"15 Conga \u2022 62\"\n    PEAKCOL 16576\n    BEAT -1\n    AUTOMODE 0\n    PANLAWFLAGS 3\n    VOLPAN 0.25 0 -1 -1 1\n    MUTESOLO 0 0 0\n    IPHASE 0\n    PLAYOFFS 0 1\n    ISBUS 0 0\n    BUSCOMP 0 0 0 0 0\n    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0\n    FIXEDLANES 9 0 0 0 0\n    LANEREC -1 -1 -1 0\n    SEL 0\n    REC 0 -1 0 0 0 0 0 0\n    VU 64\n    TRACKHEIGHT 0 0 0 0 0 0 0\n    INQ 0 0 0 0.5 100 0 0 100\n    NCHAN 2\n    FX 1\n    TRACKID {0FD15F6C-DC12-844F-9374-8E4E1AD43BAF}\n    PERF 0\n    AUXRECV 0 0 1 0 0 0 0 -1 0 -1:U 0 -1 ''\n    MIDIOUT -1 -1\n    MAINSEND 1 0\n    <FXCHAIN\n      SHOW 0\n      LASTSEL 0\n      DOCKED 0\n      BYPASS 0 0 0\n      <VST \"VSTi: ReaSamplOmatic5000 (Cockos)\" reasamplomatic.vst.dylib 0 \"\" 1920167789<56535472736F6D72656173616D706C6F> \"\"\n        bW9zcu5e7f4AAAAAAgAAAAEAAAAAAAAAAgAAAAAAAAAXAQAAAQAAAAAAEAA=\n        a2l0LzE1LndhdgAAAAAAAADwPwAAAAAAAOA/AAAAAAAAAAAAAAAAfT7fPwAAAAB9Pt8/AAAAAAAA4D8AAAAAAADgPwAAAAAAAAAAHMdxHMdx3D8AAAAAAAAAAPyp8dJN\n        YkA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8D8AAAAAAADgPwEAAAAAAAAAAAAAAAAAAAAAAPA/QAAAAFVVVVVVVcU//////wgEAoFAIIA/AAAAAAAA8D8A\n        AAAAAADwPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAzqQhIRplkD8AAAAAAADwP/yp8dJNYjA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n        AFByb2dyYW0gMQAQAAAA\n      >\n      MULTIFXLINK 0\n      FLOATPOS 0 0 0 0\n      FXID {127D429C-76C5-3548-9B4A-82B3D7D4C52B}\n      WAK 0 0\n    >\n  >\n  <TRACK {2C2818BB-226A-4A44-9919-FC332A7E3C80}\n    NAME \"16 Claves \u2022 75\"\n    PEAKCOL 16576\n    BEAT -1\n    AUTOMODE 0\n    PANLAWFLAGS 3\n    VOLPAN 0.25 0 -1 -1 1\n    MUTESOLO 0 0 0\n    IPHASE 0\n    PLAYOFFS 0 1\n    ISBUS 0 0\n    BUSCOMP 0 0 0 0 0\n    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0\n    FIXEDLANES 9 0 0 0 0\n    LANEREC -1 -1 -1 0\n    SEL 0\n    REC 0 -1 0 0 0 0 0 0\n    VU 64\n    TRACKHEIGHT 0 0 0 0 0 0 0\n    INQ 0 0 0 0.5 100 0 0 100\n    NCHAN 2\n    FX 1\n    TRACKID {2C2818BB-226A-4A44-9919-FC332A7E3C80}\n    PERF 0\n    AUXRECV 0 0 1 0 0 0 0 -1 0 -1:U 0 -1 ''\n    MIDIOUT -1 -1\n    MAINSEND 1 0\n    <FXCHAIN\n      SHOW 0\n      LASTSEL 0\n      DOCKED 0\n      BYPASS 0 0 0\n      <VST \"VSTi: ReaSamplOmatic5000 (Cockos)\" reasamplomatic.vst.dylib 0 \"\" 1920167789<56535472736F6D72656173616D706C6F> \"\"\n        bW9zcu5e7f4AAAAAAgAAAAEAAAAAAAAAAgAAAAAAAAAXAQAAAQAAAAAAEAA=\n        a2l0LzE2LndhdgAAAAAAAADwPwAAAAAAAOA/AAAAAAAAAAAAAACgy+XiPwAAAKDL5eI/AAAAAAAA4D8AAAAAAADgPwAAAAAAAAAAHMdxHMdx3D8AAAAAAAAAAPyp8dJN\n        YkA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8D8AAAAAAADgPwEAAAAAAAAAAAAAAAAAAAAAAPA/QAAAAFVVVVVVVcU//////wgEAoFAIIA/AAAAAAAA8D8A\n        AAAAAADwPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAzqQhIRplkD8AAAAAAADwP/yp8dJNYjA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n        AFByb2dyYW0gMQAQAAAA\n      >\n      MULTIFXLINK 0\n      FLOATPOS 0 0 0 0\n      FXID {0F498BDF-BB39-0A40-A589-47D861D59471}\n      WAK 0 0\n    >\n  >\n>\n";
+  function editable(song) {
+    if (!studio || !song.hits.length || song.hits.length>4096 ||
+        song.bpm<40 || song.bpm>220 || ![4,8,16,32,64,128,256].includes(song.beats))
+      throw Error("Use a recorded Take Room loop and the bundled app.");
+    // This dry sampler has no independent per-note volume. Round attenuation
+    // down and exclude silence before computing retriggers or collisions.
+    const hits=[];
+    for(const h of song.hits){
+      if(!Number.isFinite(h.volume)||h.volume<0||h.volume>1.5)throw Error("Invalid hit volume.");
+      const velocity=Math.floor(h.velocity*Math.min(1,h.volume));
+      if(velocity>0)hits.push({...h,velocity});
+    }
+    const {end,notes}=performance({...song,hits}), length=song.beats*60/song.bpm;
+    const hex=x=>x.toString(16).padStart(2,'0');
+    const used=new Set(), events=[];
+    for(const n of notes){
+      const slot=n.tick*128+n.key;
+      if(used.has(slot))throw Error("Two hits use the same sound at the same time. Move one slightly or use Audio items.");
+      used.add(slot);
+      events.push([n.tick,0x99,n.key,n.velocity],[n.off,0x89,n.key,0]);
+    }
+    events.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+    events.push([end,0xb0,123,0]);
+    let previous=0;
+    const rows=events.map(([at,status,key,value])=>{
+      const line='        E '+(at-previous)+' '+[status,key,value].map(hex).join(' ');
+      previous=at;
+      return line;
+    });
+    const rpp=studio.replace('  TEMPO 96 4 4 0','  TEMPO '+song.bpm+' 4 4 0')
+      .replace('  SELECTION 0 5\n  SELECTION2 0 5','  SELECTION 0 '+length+'\n  SELECTION2 0 '+length)
+      .replace('      LENGTH 5\n','      LENGTH '+length+'\n')
+      .replace('Two bars • edit any note','Take Room • edit any note')
+      .replace(/^(?:        E [^\n]+\n)+/m,()=>rows.join('\n')+'\n');
+    const files=[['Studio.RPP',utf8.encode(rpp)],['Session.json',utf8.encode(JSON.stringify(song,null,2)+'\n')]];
+    for(let sound=0;sound<16;sound++)
+      files.push(['kit/'+padNumber(sound)+'.wav',Kit.wav(Kit.render({sound,velocity:127}))]);
+    return zip(files);
+  }
+  globalThis.BandExport = Object.freeze({midi, bundle, editable});
+})();
+
+</script><script>
+'use strict';
+const $=id=>document.getElementById(id),keys='zxcvasdfqwer1234',colors=['#ffb078','#9decc7','#9eb5ff','#e2aaff'];
+const storeKey='takeRoom.session.1',fxs=['dry','room','drive','echo','lofi'];
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const statusLine=(msg,warn=false)=>{$('status').textContent=msg;$('status').className=warn?'warn':''};
+const id=()=>crypto.randomUUID();
+const note=(pad,beat,velocity=100)=>({id:id(),pad,sound:pad,beat,velocity,volume:1,pan:0,fx:'dry'});
+const empty=()=>({bpm:96,beats:8,hits:[]});
+const lengths=[4,8,16,32,64,128,256];
+function validate(s){
+  const valid=(n,lo,hi)=>Number.isFinite(n)&&n>=lo&&n<=hi;
+  if(!s||!valid(s.bpm,40,220)||!lengths.includes(s.beats)||!Array.isArray(s.hits)||s.hits.length>4096)throw Error('Unsupported session');
+  const ids=new Set();
+  for(const h of s.hits){
+    if(!h||typeof h.id!=='string'||!h.id||ids.has(h.id)||!Number.isInteger(h.pad)||!valid(h.pad,0,15)||!Number.isInteger(h.sound)||!valid(h.sound,0,15)||!Number.isInteger(h.velocity)||!valid(h.velocity,1,127)||!valid(h.volume,0,1.5)||!valid(h.pan,-1,1)||!fxs.includes(h.fx)||!valid(h.beat,0,s.beats)||h.beat===s.beats)throw Error('Invalid hit in session');
+    ids.add(h.id);
+  }
+  return {beats:s.beats,bpm:s.bpm,hits:s.hits.map(({id,pad,sound,velocity,volume,pan,fx,beat})=>({id,pad,sound,velocity,volume,pan,fx,beat}))};
+}
+function example(){
+  const s=empty();
+  [0,.75,1.75,2.5,4,4.75,5.5,6.75].forEach((b,i)=>s.hits.push(note(0,b,[108,49,86,118,101,36,78,124][i])));
+  for(let n=1;n<8;n+=2)s.hits.push(note(1,n,105));
+  for(let n=0;n<16;n++)s.hits.push(note(n===15?3:2,n/2,n%2?62:88));
+  return s;
+}
+let song=empty(),selected=null,undo=[],rev=0,pending=null,question=null;
+let restoredAutosave=false,autosaveBase;
+try{
+  autosaveBase=localStorage.getItem(storeKey);
+  if(autosaveBase){song=validate(JSON.parse(autosaveBase));restoredAutosave=true}
+}catch{}
+const hit=()=>song.hits.find(h=>h.id===selected);
+const sorted=()=>[...song.hits].sort((a,b)=>a.beat-b.beat);
+function snapshot(){
+  undo.push({song:structuredClone(song),selected});
+  if(undo.length>40)undo.shift();
+}
+function invalidate(){
+  $('kitResult').textContent='';
+  rev++;pending=question=null;
+  $('compare').disabled=$('keep').disabled=$('cancel').disabled=true;
+  $('reply').textContent='Try “Move the fourth kick later.” Select a hit to try “Add echo”, “Pan left” or “Use snare”.';
+}
+// Only local edits and recorded hits need a write. A clean tab may hold an older copy.
+let needsSave=false;
+function persist(){
+  if(!needsSave)return true;
+  try{
+    // Compare the exact copy this tab loaded or last saved, including edits at the same tempo.
+    const next=JSON.stringify(song);
+    if(localStorage.getItem(storeKey)!==autosaveBase){
+      $('saveState').textContent='Browser copy changed. Choose Save take before closing or reloading.';
+      return false;
+    }
+    localStorage.setItem(storeKey,next);
+    autosaveBase=next;
+    needsSave=false;
+    $('saveState').textContent='Saved locally';
+    return true;
+  }
+  catch{$('saveState').textContent='Autosave failed. Choose Save take before closing or reloading.';return false}
+}
+function changed(){needsSave=true;invalidate();const saved=persist();draw();return saved}
+function replace(s){stop();snapshot();song=s;selected=s.hits[0]?.id??null;changed()}
+let ctx,master,playing=false,recording=false,metronome=false,origin,until,clock,ab=false;
+const sources=new Set(),buffers=new Map();
+function audio(){
+  if(!ctx){
+    ctx=new AudioContext({latencyHint:'interactive'});
+    master=ctx.createGain();master.gain.value=.68;
+    const limit=ctx.createDynamicsCompressor();
+    limit.threshold.value=-6;limit.knee.value=5;limit.ratio.value=12;limit.attack.value=.001;limit.release.value=.09;
+    master.connect(limit).connect(ctx.destination);
+  }
+  if(ctx.state==='suspended')ctx.resume().catch(()=>statusLine('Click Play to resume sound.',true));
+  return ctx;
+}
+function sample(h){
+  const key=[h.sound,h.velocity,h.volume,h.pan,h.fx].join(':');
+  if(!buffers.has(key)){
+    const [l,r]=Kit.render(h),buf=ctx.createBuffer(2,l.length,44100);
+    buf.copyToChannel(l,0);buf.copyToChannel(r,1);
+    if(buffers.size>=160)buffers.delete(buffers.keys().next().value);
+    buffers.set(key,buf);
+  }
+  return buffers.get(key);
+}
+function fire(h,at){
+  audio();
+  const n=ctx.createBufferSource();n.buffer=sample(h);n.connect(master);
+  sources.add(n);n.onended=()=>sources.delete(n);n.start(at??ctx.currentTime);
+  const el=$('p'+h.pad);
+  if(el)setTimeout(()=>{el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),95)},Math.max(0,((at||0)-ctx.currentTime)*1000));
+}
+function tick(at,bar){
+  const n=ctx.createOscillator(),g=ctx.createGain();n.frequency.value=bar?1400:950;
+  g.gain.setValueAtTime(.23,at);g.gain.exponentialRampToValueAtTime(.0001,at+.045);
+  n.connect(g).connect(master);sources.add(n);n.onended=()=>sources.delete(n);n.start(at);n.stop(at+.05);
+}
+function seconds(){return 60/song.bpm}
+let exportingAudio=false;
+function transport(){
+  $('record').classList.toggle('active',recording);$('record').textContent=recording?'● End layer':'● Record';
+  for(const key of ['bpm','bars','undo','bundle','mid','learn','connect','port','open','demo','clear','save'])$(key).disabled=playing||ab;
+  $('learn').disabled||=!port;$('port').disabled||=!midiAccess;
+  $('undo').disabled||=!undo.length;
+  $('mid').disabled||=!song.hits.length;$('bundle').disabled||=exportingAudio||!song.hits.length;$('editable').disabled=playing||ab||!song.hits.length;
+  $('send').disabled=recording;
+  $('record').disabled=$('play').disabled=!!learning;
+  $('play').textContent=playing?'■ End loop':'▶ Play';
+}
+let replayFrom=new WeakMap();
+function stop(quiet=false){
+  replayFrom=new WeakMap();
+  if(recording)persist(); // A disconnect may precede the final animation frame.
+  playing=recording=ab=false;clearInterval(clock);
+  for(const source of sources){try{source.stop()}catch{}}
+  sources.clear();
+  $('time').textContent='1 . 1';
+  if($('cursor'))$('cursor').style.left='88px';
+  draw();
+  if(!quiet)statusLine('Stopped. Save take keeps an editable copy.');
+}
+function schedule(){
+  if(!playing)return;
+  const sec=seconds(),now=(ctx.currentTime-origin)/sec,end=now+.095/sec;
+  const from=Math.max(until,now-.01);until=end;
+  for(let b=Math.ceil(from);b<end;b++)if(b<0||metronome)tick(origin+b*sec,b%4===0);
+  for(let k=Math.max(0,Math.floor(from/song.beats));k<=Math.floor(end/song.beats);k++)
+    for(const h of song.hits){
+      const b=k*song.beats+h.beat;
+      if(b>=from&&b<end&&b>=(replayFrom.get(h)??0))fire(h,origin+b*sec);
+    }
+  const local=Math.max(0,now%song.beats);
+  $('time').textContent=now<0?'In '+Math.ceil(-now):(1+Math.floor(local/4))+' . '+(1+Math.floor(local%4));
+  if($('cursor'))$('cursor').style.left='calc(88px + (100% - 88px) * '+local/song.beats+')';
+}
+function start(rec=false){
+  if(learning)return;
+  stop(true);audio();if(rec){snapshot();invalidate()}
+  playing=true;recording=rec;
+  until=rec?-4:0;origin=ctx.currentTime+.06-until*seconds();
+  draw();schedule();clock=setInterval(schedule,22);
+  statusLine(rec?'Four clicks, then play. The loop keeps layering until Stop.':'Looping. Press Record to add a layer.');
+}
+$('play').onclick=()=>playing?stop():start();
+$('stop').onclick=()=>stop();
+$('record').onclick=()=>{
+  if(!playing)return start(true);
+  if(ctx.currentTime<origin)return stop();
+  if(!recording){snapshot();invalidate()}
+  recording=!recording;draw();statusLine(recording?'Recording into the loop.':'Layer captured. Loop playing.');
+};
+$('click').onclick=()=>{metronome=!metronome;$('click').classList.toggle('active',metronome);$('click').setAttribute('aria-pressed',String(metronome))};
+function strike(pad,velocity,stamp=performance.now()){
+  if(ab)stop(true);
+  if(learning)return;
+  const h=note(pad,0,velocity);audio();
+  const at=ctx.currentTime-clamp((performance.now()-stamp)/1000,0,.15);
+  fire(h);
+  if(!recording)return;
+  if(at<origin-.04)return;
+  if(song.hits.length>=4096){stop();return statusLine('Hit limit reached. Save this take before continuing.',true)}
+  const snap=Number($('snap').value),raw=Math.max(0,(at-origin)/seconds());
+  const snapped=snap?Math.round(raw*snap)/snap:raw;
+  h.beat=snapped%song.beats;
+  // Live monitoring already played this strike. Never echo it at its upcoming grid line.
+  replayFrom.set(h,snapped+song.beats-.000001);
+  song.hits.push(h);selected=h.id;
+  needsSave=true;invalidate();queueDraw();
+}
+let queued=false;
+function queueDraw(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;persist();draw()})}}
+function choose(h){if(ab)stop(true);selected=h.id;invalidate();draw()}
+function edit(patch){
+  const h=hit();if(!h||recording)return;
+  if(ab)stop(true);snapshot();Object.assign(h,patch);return changed();
+}
+function remove(){
+  if(!hit()||recording)return;
+  if(ab)stop(true);snapshot();song.hits=song.hits.filter(h=>h.id!==selected);selected=null;changed();
+}
+const padOrder=[12,13,14,15,8,9,10,11,4,5,6,7,0,1,2,3];
+for(const p of padOrder){
+  const el=document.createElement('button');el.className='pad';el.id='p'+p;el.style.setProperty('--c',colors[Math.floor(p/4)]);
+  el.innerHTML='<span>'+String(p+1).padStart(2,'0')+'<b>'+keys[p].toUpperCase()+'</b></span><strong>'+(p===10?'Tamb.':Kit.names[p])+'</strong><small id="n'+p+'">—</small>';
+  el.onpointerdown=e=>{e.preventDefault();strike(p,e.pressure>0&&e.pointerType==='pen'?Math.max(1,Math.round(127*e.pressure)):104,e.timeStamp)};
+  el.onclick=e=>{if(!e.detail)strike(p,104)};
+  $('pads').append(el);
+}
+window.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;
+  if(e.code==='Space'){e.preventDefault();playing?stop():start();return}
+  const p=keys.indexOf(e.key.toLowerCase());
+  if(e.key.length===1&&p>=0){e.preventDefault();strike(p,e.shiftKey?60:104,e.timeStamp)}
+});
+for(const b of lengths)$('bars').add(new Option(b/4+(b===4?' bar':' bars'),b));
+Kit.names.forEach((s,i)=>$('sound').add(new Option(s,i)));
+$('bpm').onchange=()=>{if(playing||ab)return;snapshot();song.bpm=clamp(Math.round(+$('bpm').value||96),40,220);changed()};
+$('bars').onchange=()=>{
+  const length=+$('bars').value;
+  if(song.hits.some(h=>h.beat>=length)){$('bars').value=song.beats;return statusLine('That would cut off hits. Move or remove them first.',true)}
+  snapshot();song.beats=length;changed();
+};
+$('undo').onclick=()=>{if(!undo.length)return;stop(true);({song,selected}=undo.pop());changed();statusLine('Undid the last change.')};
+$('demo').onclick=()=>{replace(example());statusLine('Demo ready. Play the loop, or ask the Producer to change a hit.')};
+$('clear').onclick=()=>{replace(empty());statusLine('Fresh loop. Undo brings back the previous take.')};
+$('remove').onclick=remove;
+$('audition').onclick=()=>{if(hit())fire(hit())};
+for(const name of ['sound','fx','velocity','volume','pan','beat']){
+  const el=$(name);
+  el.onchange=()=>{
+    const h=hit();if(!h)return;
+    const val=name==='fx'?el.value:Number(el.value);
+    if(name==='beat'&&(!(val>=0&&val<song.beats)||el.value==='')){el.value=h.beat;return statusLine('Position must be inside the loop, starting at zero.',true)}
+    edit({[name]:val});if(!playing)fire(hit());
+  };
+  if(el.type==='range')el.oninput=()=>$('v'+name).textContent=display(name,+el.value);
+}
+function display(k,v){return k==='volume'?Math.round(v*100)+'%':k==='pan'?(v===0?'Center':Math.round(100*Math.abs(v))+(v<0?' L':' R')):v}
+for(const [name,d] of [['prev',-1],['next',1]])$(name).onclick=()=>{
+  const list=sorted(),i=list.indexOf(hit());
+  if(list.length)choose(list[i<0?0:(i+d+list.length)%list.length]);
+};
+for(const [name,d] of [['ahead',.25],['back',-.25]])$(name).onclick=()=>{
+  if(hit()){const beat=hit().beat+d;if(beat<0||beat>=song.beats)return statusLine('That would move the hit outside the loop.',true);edit({beat})}
+};
+function draw(){
+  $('bpm').value=song.bpm;$('bars').value=song.beats;
+  $('total').textContent=' · '+song.hits.length+' hits';
+  const board=$('board');board.replaceChildren();
+  board.style.width=Math.max(100,song.beats*44+88)+'px';
+  const ruler=document.createElement('div');ruler.className='ruler';
+  for(let i=0;i<song.beats;i++){const t=document.createElement('span');t.textContent=i%4?String(i%4+1):'Bar '+(1+i/4);ruler.append(t)}
+  board.append(ruler);
+  const rails=[];
+  for(let p=0;p<16;p++){
+    const lane=document.createElement('div');lane.className='lane';lane.style.setProperty('--c',colors[Math.floor(p/4)]);
+    const label=document.createElement('button');label.className='laneName';label.textContent=(p+1)+' '+Kit.names[p];label.onclick=()=>strike(p,100);
+    const rail=document.createElement('div');rails.push(rail);rail.className='rail';
+    rail.style.setProperty('--beat',100/song.beats+'%');rail.style.setProperty('--step',25/song.beats+'%');
+    rail.onclick=e=>{
+      if(recording||e.target!==rail)return;
+      if(song.hits.length>=4096)return statusLine('Loop full.',true);
+      if(ab)stop(true);
+      const step=clamp(Math.floor(e.offsetX/rail.clientWidth*song.beats*4),0,song.beats*4-1);
+      snapshot();const h=note(p,step/4);song.hits.push(h);selected=h.id;changed();fire(h);
+    };
+    lane.append(label,rail);board.append(lane);
+  }
+  for(const h of song.hits){
+    const n=document.createElement('button');n.className='note'+(selected===h.id?' chosen':'');
+    n.style.width='calc('+25/song.beats+'% - 2px)';n.style.left='min('+h.beat/song.beats*100+'%, calc(100% - 7px))';
+    n.style.opacity=.45+.55*h.velocity/127;
+    n.title=Kit.names[h.sound]+' · '+h.beat.toFixed(3)+' beats · '+h.velocity;
+    n.setAttribute('aria-label',n.title);n.onclick=()=>{if(!recording){choose(h);if(!playing)fire(h)}};
+    rails[h.pad].append(n);
+  }
+  const cursor=document.createElement('div');cursor.id='cursor';cursor.className='cursor';cursor.style.left='88px';board.append(cursor);
+  const h=hit();
+  for(let p=0;p<16;p++)$('p'+p).classList.toggle('sel',h?.pad===p);
+  $('editTitle').textContent=h?'Pad '+(h.pad+1)+' · '+Kit.names[h.sound]:'Hit editor';
+  $('which').textContent=h?(sorted().indexOf(h)+1)+' / '+song.hits.length:'';
+  for(const key of ['sound','fx','velocity','volume','pan','beat']){
+    $(key).disabled=!h||recording;
+    if(h)$(key).value=key==='beat'?+h.beat.toFixed(5):h[key];
+    if($('v'+key))$('v'+key).textContent=h?(key==='beat'?'of '+song.beats:display(key,h[key])):'';
+  }
+  for(const k of ['back','ahead','audition','remove'])$(k).disabled=!h||recording;
+  $('prev').disabled=$('next').disabled=!song.hits.length||recording;
+  $('hint').textContent=h?'This hit only. The rest of the pad stays unchanged.':'Select a hit in the loop or use Next.';
+  transport();
+}
+
+</script><script>
+'use strict';
+let midiAccess=null,port=null,mapping=[],learning=null,epoch=0;
+const mapKey=p=>'takeRoom.map.1.'+p.id+'|'+p.name;
+function mappingView(message){
+  for(let p=0;p<16;p++){
+    const entry=(learning||mapping)[p];
+    $('p'+p).classList.toggle('learn',learning?.length===p);
+    $('n'+p).textContent=entry?'Ch '+entry[0]+' · '+entry[1]:'—';
+  }
+  $('map').disabled=!port||mapping.length!==16||!!learning;
+  $('learn').textContent=learning?'Cancel learn':'Learn 16 pads';
+  $('inputKind').textContent=port?'MIDI · '+(learning||mapping).length+'/16':'Keys + touch';
+  $('mapStatus').textContent=message|| (learning?'Tap pad '+(learning.length+1)+' · start at bottom left, go right, then up a row.':port?(mapping.length?'Pad map recalled. Relearn if you switched banks.':'Press Learn 16 pads, then tap the physical pads once each.'):'Select a connected MIDI input.');
+  transport();
+}
+function disconnect(){
+  epoch++;
+  if(port){port.onmidimessage=null;if(recording)stop(true)}
+  port=null;mapping=[];learning=null;$('signal').textContent='';
+}
+const selectNotice='Select your Maschine MIDI input below the pads.';
+const openError='Could not open this port. Check MIDI mode and try again.';
+const disconnectNotice='MIDI disconnected. Save take now, then reconnect and reselect the input.';
+function ports(){
+  if(port&&(midiAccess.inputs.get(port.id)!==port||port.state!=='connected')){
+    disconnect();statusLine(disconnectNotice,true);
+  }
+  $('port').replaceChildren(new Option('Choose MIDI input',''));
+  for(const p of midiAccess.inputs.values())if(p.state==='connected')$('port').add(new Option(p.name||'Unnamed input',p.id));
+  $('port').value=port?.id||'';
+  mappingView();
+}
+async function selectPort(){
+  const p=midiAccess.inputs.get($('port').value);
+  disconnect();const version=epoch;
+  mappingView();
+  if(!p)return;
+  try{
+    await p.open();
+    if(version!==epoch||p.state!=='connected'||p.connection!=='open'||midiAccess.inputs.get(p.id)!==p)return;
+    port=p;$('port').value=p.id;
+    try{
+      const saved=JSON.parse(localStorage.getItem(mapKey(p)));
+      if(Array.isArray(saved)&&saved.length===16&&new Set(saved.map(x=>x.join(':'))).size===16&&
+         saved.every(x=>Array.isArray(x)&&x.length===2&&x.every(Number.isInteger)&&x[0]>0&&x[0]<=16&&x[1]>=0&&x[1]<128))mapping=saved;
+    }catch{}
+    p.onmidimessage=e=>{
+      if(version!==epoch||p!==port||midiAccess.inputs.get(p.id)!==p||p.state!=='connected'||p.connection!=='open')return;
+      const [type,num,v]=e.data;
+      if(e.data.length!==3||(type&240)!==144||!v||num>127||v>127)return;
+      const channel=1+(type&15);
+      $('signal').textContent='Ch '+channel+' · Note '+num+' · Strike '+v;
+      const idx=(learning||mapping).findIndex(x=>x[0]===channel&&x[1]===num);
+      if(learning){
+        if(idx>=0)return mappingView('Already used for pad '+(idx+1)+'. Tap pad '+(learning.length+1)+' or cancel.');
+        const pad=learning.length;learning.push([channel,num]);fire(note(pad,0,v));
+        if(learning.length===16){
+          mapping=learning;learning=null;let saved=true;
+          try{localStorage.setItem(mapKey(p),JSON.stringify(mapping))}catch{saved=false}
+          return mappingView(saved?'All 16 pads mapped. Saved for this input.':'All pads mapped for this session only.');
+        }
+        mappingView();
+      }else if(idx>=0)strike(idx,v,e.timeStamp);
+      else mappingView('Unmapped note. Learn the current bank before recording.');
+    };
+    mappingView();
+    if($('status').textContent===disconnectNotice)statusLine('MIDI reconnected. Check the pad map before recording.');
+    else if([selectNotice,openError].includes($('status').textContent))statusLine('MIDI connected. Check the pad map before recording.');
+  }catch{
+    if(version!==epoch)return;
+    $('port').value='';
+    statusLine(openError,true);
+  }
+}
+$('connect').onclick=async()=>{
+  audio();
+  if(!navigator.requestMIDIAccess)return statusLine('Web MIDI unavailable. Open the local page in desktop Chrome. Keys still work.',true);
+  try{
+    if(!midiAccess)midiAccess=await navigator.requestMIDIAccess({sysex:false});
+    midiAccess.onstatechange=ports;ports();
+    statusLine($('port').options.length>1?selectNotice:'No MIDI input yet. Use MIDI mode, then reconnect.');
+  }catch{statusLine('MIDI unavailable or permission declined. Keyboard and touch still work.',true)}
+};
+$('port').onchange=selectPort;
+$('learn').onclick=()=>{if(!port||playing)return;audio();learning=learning?null:[];mappingView()};
+function download(name,bytes,type){
+  const url=URL.createObjectURL(new Blob([bytes],{type})),a=document.createElement('a');
+  a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+$('map').onclick=()=>{if(mapping.length===16)download('Pad-map.csv','pad,channel,note\n'+mapping.map((v,p)=>[p+1,...v].join(',')).join('\n')+'\n','text/csv')};
+$('save').onclick=()=>download('Take.json',JSON.stringify(song,null,2),'application/json');
+$('open').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+  const f=$('file').files[0];$('file').value='';if(!f)return;
+  try{
+    if(f.size>3000000)throw Error('File too large');
+    const prior=rev,loaded=validate(JSON.parse(await f.text()));
+    if(playing||prior!==rev)throw Error('Take changed');
+    replace(loaded);statusLine('Loaded '+song.hits.length+' hits.');
+  }catch{statusLine('Could not load this take. The current loop is unchanged.',true)}
+};
+$('mid').onclick=()=>download('Performance.mid',BandExport.midi(song,$('split').value==='pads'),'audio/midi');
+$('editable').onclick=()=>{
+  const result=$('kitResult');
+  try{
+    const bytes=BandExport.editable(validate(song));
+    download('Studio.zip',bytes,'application/zip');
+    const silent=song.hits.filter(h=>h.velocity*h.volume<1).length;
+    result.className=silent?'warn':'sub';
+    const skipped=silent?(silent===song.hits.length?'All hits are silent in Studio. ':silent+(silent===1?' silent hit':' silent hits')+' kept only in Session.json. '):'';
+    result.textContent=skipped+'Unzip Studio.zip and open Studio.RPP beside kit. Session.json keeps every original hit.';
+  }catch(e){result.className='warn';result.textContent=e.message}
+};
+$('bundle').onclick=async()=>{
+  if(exportingAudio)return;
+  exportingAudio=true;
+  transport();
+  const warn=message=>{
+    const result=$('kitResult');
+    result.className='warn';result.textContent=message;
+    statusLine(message,true);
+  };
+  try{
+    const copy=structuredClone(song),renders=[];let size=0;
+    for(let i=0;i<copy.hits.length;i++){
+      if(i%16===0){statusLine('Rendering hit '+(i+1)+' of '+copy.hits.length+'…');await new Promise(resolve=>setTimeout(resolve,0))}
+      const data=Kit.wav(Kit.render(copy.hits[i]));size+=data.length;
+      if(size>220000000)throw Error('Audio exceeds 220 MB. Choose Save take to keep all edits. Editable kit preserves notes with dry sounds. For the full mix, export a shorter copy.');
+      renders.push(data);
+    }
+    download('Band.zip',BandExport.bundle(copy,renders),'application/zip');
+    if(JSON.stringify(copy)!==JSON.stringify(song)){
+      warn('Band.zip contains the earlier take. Choose Audio items again to export the current take.');
+    }else{
+      $('kitResult').textContent='';
+      statusLine('Unzip Band.zip and open Band.RPP. Keep the Audio folder beside it.');
+    }
+  }catch(e){warn('Export stopped. '+e.message)}finally{exportingAudio=false;transport()}
+};
+function reply(message){$('reply').textContent=message}
+function offer(h,patch,text){
+  if(!h)return reply('Select a hit first.');
+  if('beat' in patch&&(patch.beat<0||patch.beat>=song.beats))return reply('That would leave the loop. No change.');
+  if(Object.keys(patch).every(k=>h[k]===patch[k]))return reply('That hit already matches. No change.');
+  pending={id:h.id,patch,rev};$('keep').disabled=$('compare').disabled=$('cancel').disabled=false;
+  reply(text+' Hear the original loop, then the change. Keep commits it to this take only.');
+}
+function ask(){
+  if(recording)return statusLine('Stop recording first.',true);
+  const phrase=$('ask').value.trim().toLowerCase().replace(/[.!]$/,'').replace(/\s+/g,' ');
+  $('ask').value='';$('ask').blur();
+  const follow=question?.rev===rev&&/^(one[ -]sixteenth|1\/16)( note)?( later)?$/.test(phrase);
+  stop(true);invalidate();
+  const ks=sorted().filter(h=>h.sound===0),four=ks[3],target=hit();
+  const delay=phrase==='move the fourth kick later';
+  const later=phrase==='move the fourth kick one sixteenth note later';
+  const soft=phrase==='make the fourth kick as soft as the second';
+  if(delay||follow||later||soft){
+    if(!four)return reply('I need four kicks in this take. Try Demo.');
+    if(delay){question={rev};$('cancel').disabled=false;return reply('How far later should I move the fourth kick?')}
+    if(soft){
+      if(ks[1].velocity>=four.velocity)return reply('The second kick is not softer. No change.');
+      return offer(four,{velocity:ks[1].velocity},'Fourth kick · strike '+four.velocity+' → '+ks[1].velocity+'.');
+    }
+    return offer(four,{beat:four.beat+.25},'Fourth kick · one sixteenth later ('+Math.round(15000/song.bpm)+' ms).');
+  }
+  if(!target)return reply('Select a hit in the loop, or load Demo to try the kick commands.');
+  const cmd={'add echo':{fx:'echo'},'add drive':{fx:'drive'},'add room':{fx:'room'},'remove effects':{fx:'dry'},'pan left':{pan:-.65},'pan right':{pan:.65},'center':{pan:0},'quieter':{volume:Math.max(0,target.volume-.2)},'louder':{volume:Math.min(1.5,target.volume+.2)}};
+  const instrument=Kit.names.findIndex(x=>phrase==='use '+x.toLowerCase());
+  const patch=instrument>=0?{sound:instrument}:Object.hasOwn(cmd,phrase)?cmd[phrase]:null;
+  if(patch)return offer(target,patch,'Selected '+Kit.names[target.sound]+' · '+phrase+'.');
+  reply('No change. Try “Add room”, “Louder”, “Pan right”, “Use kick” or “Move the fourth kick later.”');
+}
+$('send').onclick=ask;$('ask').onkeydown=e=>{if(e.key==='Enter')ask()};
+$('cancel').onclick=()=>{stop(true);invalidate();reply('Cancelled. Take unchanged.')};
+$('keep').onclick=()=>{
+  if(!pending||pending.rev!==rev)return;
+  stop(true);selected=pending.id;const saved=edit(pending.patch);
+  if(saved===undefined)return reply('Select a hit and try again.');
+  reply(saved?'Saved in this browser. Undo restores the previous take.':'Applied to this take. Autosave unavailable. Choose Save take before leaving.');
+};
+$('compare').onclick=()=>{
+  if(!pending||pending.rev!==rev)return;
+  stop(true);audio();ab=true;transport();
+  const sec=seconds(),length=song.beats,after=song.hits.map(h=>h.id===pending.id?{...h,...pending.patch}:h);
+  const queue=[...song.hits,...after.map(h=>({...h,beat:h.beat+length}))].sort((a,b)=>a.beat-b.beat);
+  const t=ctx.currentTime+.08;let i=0;
+  function pump(){
+    const beat=(ctx.currentTime-t)/sec;
+    $('time').textContent=beat<length?'A':'B';
+    while(i<queue.length&&queue[i].beat<beat+.12/sec){
+      const h=queue[i++];fire(h,t+h.beat*sec);
+    }
+    if(beat>=length*2){stop(true);reply('Compared original and proposed loop. Keep or cancel.')}
+  }
+  reply('A · original, then B · proposed. Stop ends playback.');clock=setInterval(pump,20);pump();
+};
+window.addEventListener('pagehide',()=>{stop(true);persist()});
+window.addEventListener('error',e=>statusLine('Could not complete that action. Save the take before reloading. '+e.message,true));
+draw();
+if(restoredAutosave)statusLine('Loaded browser autosave ('+song.bpm+' BPM, '+song.hits.length+(song.hits.length===1?' hit':' hits')+'). This copy may be older. Use Open for a newer take.');
+let warm=0;
+function warmKit(){if(!playing&&!ab)Kit.render({sound:warm++});if(warm<16)setTimeout(warmKit,playing?500:35)}
+setTimeout(warmKit,100);
+
+</script></body></html>

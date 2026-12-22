@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src 'self' file: blob:; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Studio Producer • Listening room</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101316;color:#f2f4ed;font:16px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;--green:#abefcf;--line:#364046;--muted:#b1bbc5}main{max-width:1160px;margin:auto;padding:28px 36px}header,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding-bottom:22px;border-bottom:1px solid var(--line)}b.brand{font-size:21px;letter-spacing:-.6px}.mark{display:flex;align-items:center;gap:3px;padding:7px;background:var(--green);border-radius:10px}.mark i{width:3px;height:9px;background:#11251d;border-radius:5px}.mark i:nth-child(2){height:21px}.mark i:nth-child(3){height:15px}.end{margin-left:auto}small,.sub,p{color:var(--muted)}small,.sub{font-size:14px}h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,42px);letter-spacing:-1.6px;line-height:1.1}h2{overflow-wrap:anywhere;font-size:18px;letter-spacing:-.4px}p{margin:10px 0 16px}button,input,textarea,.load{font:inherit;color:inherit;border:1px solid #465059;background:#252d34;border-radius:9px;padding:10px 15px;min-width:0}button,.load{font-weight:600;cursor:pointer;font-size:15px}button:hover:enabled,.load:hover{border-color:white}button:disabled{opacity:.46;cursor:default}button.main,.main{background:var(--green);color:#13271f;border-color:transparent}button.alt{background:none}button.active{border-color:#ffc58e;color:#ffc58e}nav{padding:28px 0 22px}.desk{display:grid;grid-template-columns:1.28fr 1fr;gap:18px;align-items:start}section{border:1px solid var(--line);border-radius:17px;background:#191f24;padding:22px;min-width:0}input,textarea{width:100%;background:#101419}textarea{resize:vertical}label{display:block}#tracks{margin:18px 0}.track{display:grid;grid-template-columns:108px 1fr;align-items:center;gap:12px;border-top:1px solid var(--line);padding:13px 0}.track:last-child{border-bottom:1px solid var(--line)}.name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lane{height:49px;background:repeating-linear-gradient(90deg,#374047 0 1px,#14181d 1px 12.5%);position:relative;border-radius:6px}.clip{position:absolute;top:0;height:100%;padding:0;border-radius:4px;border:0;min-width:5px;background:var(--t);color:#13181c;overflow:hidden}.clip canvas{width:100%;height:100%;display:block}.clip[aria-pressed=true]{box-shadow:0 0 0 2px #fff;z-index:1}.clip:hover{filter:brightness(1.15)}.kicker{font-size:13px;text-transform:uppercase;letter-spacing:1.4px;color:var(--green);font-weight:650}#status{color:var(--green);margin:14px 0 0}summary{cursor:pointer;font-weight:600}details{border-top:1px solid var(--line);padding:16px 0;margin-top:16px}details p{font-size:15px}#plan{display:block;color:#ffd4ad;margin:12px 0}a{color:var(--green)}#notice{color:#ffcfac}#brief{margin-top:10px}#prompt{margin-bottom:10px}footer{padding:8px 0}strong{color:white}.row+ .row{margin-top:12px}#result{margin-top:12px}#result button{flex:1}#feedback{overflow-wrap:anywhere}button:focus-visible,.load:focus-within{outline:3px solid white}#log{padding-left:22px;color:#c2cbd1}
+@media(max-width:840px){.desk{grid-template-columns:1fr}main{padding:18px}section{padding:16px}.track{grid-template-columns:88px 1fr}nav .end{margin-left:0}.row,nav{gap:8px}header .end{display:none}button{padding:10px 12px}}
+.suite{display:flex;gap:15px;align-items:center;flex-wrap:wrap}.suite a{text-decoration:none;font-weight:600}.suite a:hover{text-decoration:underline}.intro{margin:0 0 18px}.intro a{white-space:nowrap}.desk section{overflow-wrap:anywhere}#take{border-color:#91d6b9;color:#b5f6dc}#title{font-size:clamp(28px,3.5vw,40px)}
+</style>
+<main>
+<header><span class="mark"><i></i><i></i><i></i><i></i></span><b class="brand">Studio Producer</b><div class="suite end"><a href="band/Take Room.html" target="_blank" rel="noopener">Take Room drums</a><a href="Soundcheck/soundcheck.html" target="_blank" rel="noopener">Pad lab</a><a href="Studio Guide.txt" target="_blank" rel="noopener">Studio guide</a></div></header>
+<nav><h1 id="title">The soundcheck</h1><div class="end row"><button id="demo" class="alt">Reset demo</button><button id="take">Open Take Room file</button><input hidden type="file" id="takeFile" accept=".json"><button id="load">Open WAV tracks</button><input hidden type="file" id="files" accept=".wav" multiple></div></nav>
+<p class="intro" id="tip">Press <strong>Play take</strong> to hear the band demo. To make your own beat, open <a href="band/Take Room.html" target="_blank" rel="noopener">Take Room drums</a>, choose <strong>Save take</strong>, then open the JSON file here.</p>
+<div class="desk">
+<section><div class="row"><h2 id="count">Session</h2><small id="length" class="end"></small></div><div id="tracks"></div>
+<div class="row"><button id="play">▶ Play take</button><button id="stop" class="alt">Stop</button><button id="undo" class="alt end">Undo</button></div>
+<p id="status" role="status"></p>
+<p class="sub" id="stats"></p>
+<div class="row"><button id="export">Save REAPER project</button></div>
+<div class="sub" id="feedback" role="status"></div>
+<ol id="log"></ol>
+</section>
+<section><div class="kicker">Producer desk</div><h2 id="focus"></h2>
+<select id="pick" aria-label="Choose hit on pad" hidden style="margin-top:12px;max-width:100%;background:#252d34;color:white;border-radius:7px;padding:8px;font:inherit"></select><p id="hint">Hear the same performance with one change. Keep it only if it feels better.</p>
+<div class="row"><button class="main" id="late">Try 35 ms later</button><button id="soft">Try 3 dB softer</button></div>
+<div id="tonePanel" hidden>
+<button id="flatter" style="margin-top:12px">Make this kick flatter</button>
+<div id="clarify" hidden>
+<p id="quality" style="margin-bottom:9px">What do you mean by “flatter”?</p>
+<div class="row"><button id="steady">Steadier pitch</button><button id="gentle">Softer attack</button></div>
+<p class="sub" id="contrast">Compare each with your current kick. Timing, strike and gain stay the same.</p>
+</div></div>
+<button id="lessEcho" style="margin-top:12px" hidden>Less of that echo</button>
+<output id="plan"></output>
+<div class="row" id="result"><button id="compare">Hear A / B</button><button id="keep">Keep</button><button id="cancel" class="alt">Discard</button></div>
+<details open><summary>Producer chat</summary>
+<p>Open the included <strong>Chat</strong> folder in Codex. Link that same folder here, then type or dictate in Codex. You choose which changes to keep.</p>
+<button id="link">Link Codex chat</button>
+<p id="linkState" class="sub" role="status">Shares the selected clip’s numbers and kit settings. No audio or file names. Choose only the Chat folder.</p>
+<details><summary>Use ChatGPT or a second Mac</summary>
+<p>Type or dictate below. Copy the brief to your chat, discuss the sound and paste its JSON proposal here. The agent gets your request and clip settings. The sound buttons also work offline.</p>
+<label for="prompt" class="sub">Request</label><textarea rows="2" id="prompt" maxlength="800">Tuck this hit 35 milliseconds later. Keep the punch.</textarea>
+<button id="copy">Copy AI brief</button>
+<textarea id="brief" hidden readonly rows="6" aria-label="Brief to copy"></textarea>
+<div class="row" style="margin-top:12px"><input placeholder="Paste proposal" aria-label="AI proposal" id="code" style="flex:1"><button id="preview">Preview</button></div>
+</details></details><p id="notice" role="status"></p>
+</section></div>
+<footer><details><summary>Listen to the differences</summary>
+<p>Kick &nbsp; · &nbsp; Original, steadier pitch, softer attack</p><audio controls preload="none" src="Listen/Three kicks.wav"></audio>
+<p>Snare &nbsp; · &nbsp; Dry, short room, distinct echo</p><audio controls preload="none" src="Listen/Snare comparison.wav"></audio>
+<p>Echo &nbsp; · &nbsp; Full and quieter in the mix, then isolated</p><audio controls preload="none" src="Listen/Echo comparison.wav"></audio></details>
+<details><summary>In the studio with REAPER and Codex</summary>
+<p>Use the downloaded Studio Producer folder on the studio Mac. Open <strong>band / demo / Band.RPP</strong> in REAPER 7. Stop playback. Select just the fourth clip on the first track. Open the <strong>Assistant</strong> subfolder in Codex.</p>
+<p>In REAPER choose <strong>Actions / Show action list</strong>. In Main, choose <strong>New action / Load ReaScript</strong> and select <strong>Studio Producer.lua</strong> inside Assistant. Run the action once per request. Leave REAPER stopped. Ask Codex “Move the selected item 35 ms later.” Review the exact change in REAPER. Play to check it. Use Undo to restore it.</p>
+<p>This experimental action shares numbers and selection with Codex through local text files. The AI can see what you provide and the numerical summary. It does not hear audio. No automatic recording or saving. Use a disposable copy. See the included guide for limits.</p>
+</details>
+<details><summary>Using your own tracks or a second Mac</summary>
+<p>Choose up to six mono or stereo PCM WAV exports that start together, at most 48 MB combined and 60 seconds each. Each file is a single clip. Timing moves that whole clip. Keep your original recording. The demo instead has separate clips for each hit.</p>
+<p>The studio Mac owns playback. Copy a brief to the other Mac for AI review and bring back its JSON proposal. There is no live sync. Kick and snare choices work locally on dry kit hits. Timing and level work on every clip. ChatGPT or Codex handles conversation separately.</p>
+<p>Save the kept version to a new ZIP with a REAPER project and the audio files. Unzip together. The project includes the mix settings and clip placement. Check playback levels first. Nothing is saved here after closing the tab.</p>
+</details>
+</footer></main>
+<script>
+/*LIBRARY*/
+</script><script>
+/*ENGINE*/
+</script>
+</html>

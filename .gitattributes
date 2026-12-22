@@ -1,0 +1,4 @@
+*.RPP -text
+*.wav binary
+*.zip binary
+*.mid binary

@@ -1,0 +1,24 @@
+{
+  "id": "424f6e6c-0012-4849-bfa1-be7f18f235a6",
+  "request": "Make the fourth kick as soft as the second.",
+  "session": "scratch",
+  "revision": 1,
+  "selection": "single-kick-clip",
+  "transport": "stopped",
+  "sha256": "a589641e9a6547515477af973bddd603e8b1e788fe5b3e47304642ef7ce30cda",
+  "action": "match MIDI velocity on a new copy",
+  "channel": 10,
+  "pitch": 36,
+  "ppq": 480,
+  "target": {
+    "ordinal": 4,
+    "tick": 1200,
+    "velocity": 118
+  },
+  "reference": {
+    "ordinal": 2,
+    "tick": 360,
+    "velocity": 49
+  },
+  "newVelocity": 49
+}

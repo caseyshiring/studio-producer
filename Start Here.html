@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src 'self' file: blob:; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Studio Producer • Listening room</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101316;color:#f2f4ed;font:16px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;--green:#abefcf;--line:#364046;--muted:#b1bbc5}main{max-width:1160px;margin:auto;padding:28px 36px}header,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding-bottom:22px;border-bottom:1px solid var(--line)}b.brand{font-size:21px;letter-spacing:-.6px}.mark{display:flex;align-items:center;gap:3px;padding:7px;background:var(--green);border-radius:10px}.mark i{width:3px;height:9px;background:#11251d;border-radius:5px}.mark i:nth-child(2){height:21px}.mark i:nth-child(3){height:15px}.end{margin-left:auto}small,.sub,p{color:var(--muted)}small,.sub{font-size:14px}h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,42px);letter-spacing:-1.6px;line-height:1.1}h2{overflow-wrap:anywhere;font-size:18px;letter-spacing:-.4px}p{margin:10px 0 16px}button,input,textarea,.load{font:inherit;color:inherit;border:1px solid #465059;background:#252d34;border-radius:9px;padding:10px 15px;min-width:0}button,.load{font-weight:600;cursor:pointer;font-size:15px}button:hover:enabled,.load:hover{border-color:white}button:disabled{opacity:.46;cursor:default}button.main,.main{background:var(--green);color:#13271f;border-color:transparent}button.alt{background:none}button.active{border-color:#ffc58e;color:#ffc58e}nav{padding:28px 0 22px}.desk{display:grid;grid-template-columns:1.28fr 1fr;gap:18px;align-items:start}section{border:1px solid var(--line);border-radius:17px;background:#191f24;padding:22px;min-width:0}input,textarea{width:100%;background:#101419}textarea{resize:vertical}label{display:block}#tracks{margin:18px 0}.track{display:grid;grid-template-columns:108px 1fr;align-items:center;gap:12px;border-top:1px solid var(--line);padding:13px 0}.track:last-child{border-bottom:1px solid var(--line)}.name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lane{height:49px;background:repeating-linear-gradient(90deg,#374047 0 1px,#14181d 1px 12.5%);position:relative;border-radius:6px}.clip{position:absolute;top:0;height:100%;padding:0;border-radius:4px;border:0;min-width:5px;background:var(--t);color:#13181c;overflow:hidden}.clip canvas{width:100%;height:100%;display:block}.clip[aria-pressed=true]{box-shadow:0 0 0 2px #fff;z-index:1}.clip:hover{filter:brightness(1.15)}.kicker{font-size:13px;text-transform:uppercase;letter-spacing:1.4px;color:var(--green);font-weight:650}#status{color:var(--green);margin:14px 0 0}summary{cursor:pointer;font-weight:600}details{border-top:1px solid var(--line);padding:16px 0;margin-top:16px}details p{font-size:15px}#plan{display:block;color:#ffd4ad;margin:12px 0}a{color:var(--green)}#notice{color:#ffcfac}#brief{margin-top:10px}#prompt{margin-bottom:10px}footer{padding:8px 0}strong{color:white}.row+ .row{margin-top:12px}#result{margin-top:12px}#result button{flex:1}#feedback{overflow-wrap:anywhere}button:focus-visible,.load:focus-within{outline:3px solid white}#log{padding-left:22px;color:#c2cbd1}
+@media(max-width:840px){.desk{grid-template-columns:1fr}main{padding:18px}section{padding:16px}.track{grid-template-columns:88px 1fr}nav .end{margin-left:0}.row,nav{gap:8px}header .end{display:none}button{padding:10px 12px}}
+.suite{display:flex;gap:15px;align-items:center;flex-wrap:wrap}.suite a{text-decoration:none;font-weight:600}.suite a:hover{text-decoration:underline}.intro{margin:0 0 18px}.intro a{white-space:nowrap}.desk section{overflow-wrap:anywhere}#take{border-color:#91d6b9;color:#b5f6dc}#title{font-size:clamp(28px,3.5vw,40px)}
+</style>
+<main>
+<header><span class="mark"><i></i><i></i><i></i><i></i></span><b class="brand">Studio Producer</b><div class="suite end"><a href="band/Take Room.html" target="_blank" rel="noopener">Take Room drums</a><a href="Soundcheck/soundcheck.html" target="_blank" rel="noopener">Pad lab</a><a href="Studio Guide.txt" target="_blank" rel="noopener">Studio guide</a></div></header>
+<nav><h1 id="title">The soundcheck</h1><div class="end row"><button id="demo" class="alt">Reset demo</button><button id="take">Open Take Room file</button><input hidden type="file" id="takeFile" accept=".json"><button id="load">Open WAV tracks</button><input hidden type="file" id="files" accept=".wav" multiple></div></nav>
+<p class="intro" id="tip">Press <strong>Play take</strong> to hear the band demo. To make your own beat, open <a href="band/Take Room.html" target="_blank" rel="noopener">Take Room drums</a>, choose <strong>Save take</strong>, then open the JSON file here.</p>
+<div class="desk">
+<section><div class="row"><h2 id="count">Session</h2><small id="length" class="end"></small></div><div id="tracks"></div>
+<div class="row"><button id="play">▶ Play take</button><button id="stop" class="alt">Stop</button><button id="undo" class="alt end">Undo</button></div>
+<p id="status" role="status"></p>
+<p class="sub" id="stats"></p>
+<div class="row"><button id="export">Save REAPER project</button></div>
+<div class="sub" id="feedback" role="status"></div>
+<ol id="log"></ol>
+</section>
+<section><div class="kicker">Producer desk</div><h2 id="focus"></h2>
+<select id="pick" aria-label="Choose hit on pad" hidden style="margin-top:12px;max-width:100%;background:#252d34;color:white;border-radius:7px;padding:8px;font:inherit"></select><p id="hint">Hear the same performance with one change. Keep it only if it feels better.</p>
+<div class="row"><button class="main" id="late">Try 35 ms later</button><button id="soft">Try 3 dB softer</button></div>
+<div id="tonePanel" hidden>
+<button id="flatter" style="margin-top:12px">Make this kick flatter</button>
+<div id="clarify" hidden>
+<p id="quality" style="margin-bottom:9px">What do you mean by “flatter”?</p>
+<div class="row"><button id="steady">Steadier pitch</button><button id="gentle">Softer attack</button></div>
+<p class="sub" id="contrast">Compare each with your current kick. Timing, strike and gain stay the same.</p>
+</div></div>
+<button id="lessEcho" style="margin-top:12px" hidden>Less of that echo</button>
+<output id="plan"></output>
+<div class="row" id="result"><button id="compare">Hear A / B</button><button id="keep">Keep</button><button id="cancel" class="alt">Discard</button></div>
+<details open><summary>Producer chat</summary>
+<p>Open the included <strong>Chat</strong> folder in Codex. Link that same folder here, then type or dictate in Codex. You choose which changes to keep.</p>
+<button id="link">Link Codex chat</button>
+<p id="linkState" class="sub" role="status">Shares the selected clip’s numbers and kit settings. No audio or file names. Choose only the Chat folder.</p>
+<details><summary>Use ChatGPT or a second Mac</summary>
+<p>Type or dictate below. Copy the brief to your chat, discuss the sound and paste its JSON proposal here. The agent gets your request and clip settings. The sound buttons also work offline.</p>
+<label for="prompt" class="sub">Request</label><textarea rows="2" id="prompt" maxlength="800">Tuck this hit 35 milliseconds later. Keep the punch.</textarea>
+<button id="copy">Copy AI brief</button>
+<textarea id="brief" hidden readonly rows="6" aria-label="Brief to copy"></textarea>
+<div class="row" style="margin-top:12px"><input placeholder="Paste proposal" aria-label="AI proposal" id="code" style="flex:1"><button id="preview">Preview</button></div>
+</details></details><p id="notice" role="status"></p>
+</section></div>
+<footer><details><summary>Listen to the differences</summary>
+<p>Kick &nbsp; · &nbsp; Original, steadier pitch, softer attack</p><audio controls preload="none" src="Listen/Three kicks.wav"></audio>
+<p>Snare &nbsp; · &nbsp; Dry, short room, distinct echo</p><audio controls preload="none" src="Listen/Snare comparison.wav"></audio>
+<p>Echo &nbsp; · &nbsp; Full and quieter in the mix, then isolated</p><audio controls preload="none" src="Listen/Echo comparison.wav"></audio></details>
+<details><summary>In the studio with REAPER and Codex</summary>
+<p>Use the downloaded Studio Producer folder on the studio Mac. Open <strong>band / demo / Band.RPP</strong> in REAPER 7. Stop playback. Select just the fourth clip on the first track. Open the <strong>Assistant</strong> subfolder in Codex.</p>
+<p>In REAPER choose <strong>Actions / Show action list</strong>. In Main, choose <strong>New action / Load ReaScript</strong> and select <strong>Studio Producer.lua</strong> inside Assistant. Run the action once per request. Leave REAPER stopped. Ask Codex “Move the selected item 35 ms later.” Review the exact change in REAPER. Play to check it. Use Undo to restore it.</p>
+<p>This experimental action shares numbers and selection with Codex through local text files. The AI can see what you provide and the numerical summary. It does not hear audio. No automatic recording or saving. Use a disposable copy. See the included guide for limits.</p>
+</details>
+<details><summary>Using your own tracks or a second Mac</summary>
+<p>Choose up to six mono or stereo PCM WAV exports that start together, at most 48 MB combined and 60 seconds each. Each file is a single clip. Timing moves that whole clip. Keep your original recording. The demo instead has separate clips for each hit.</p>
+<p>The studio Mac owns playback. Copy a brief to the other Mac for AI review and bring back its JSON proposal. There is no live sync. Kick and snare choices work locally on dry kit hits. Timing and level work on every clip. ChatGPT or Codex handles conversation separately.</p>
+<p>Save the kept version to a new ZIP with a REAPER project and the audio files. Unzip together. The project includes the mix settings and clip placement. Check playback levels first. Nothing is saved here after closing the tab.</p>
+</details>
+</footer></main>
+<script>
+// Original synthesized one-shots. No playback, device access or sample downloads.
+(() => {
+  'use strict';
+  const rate = 44100, tau = 2 * Math.PI;
+  const frames = seconds => Math.round(seconds * rate);
+  const names = Object.freeze([
+    'Kick', 'Snare', 'Closed hat', 'Open hat', 'Low tom', 'Mid tom', 'High tom', 'Crash',
+    'Clap', 'Rim', 'Tambourine', 'Cowbell', 'Ride', 'Bongo', 'Conga', 'Claves'
+  ]);
+  const lengths = [.68, .42, .14, .68, .78, .67, .58, 1.55, .48, .19, .39, .46, 1.48, .33, .49, .16];
+  const levels = [.59, .55, .29, .27, .52, .51, .48, .31, .51, .43, .28, .34, .28, .43, .45, .36];
+  const cache = [];
+
+  function source(id, shape) {
+    const key = shape === 'original' ? id : shape;
+    if (cache[key]) return cache[key];
+    const out = new Float32Array(frames(lengths[id]));
+    let seed = 44831 + 271 * id;
+    function noise() {
+      seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+      return seed / 2147483648 - 1;
+    }
+
+    // Each membrane mode starts sharp and settles independently.
+    function tone(hz, amp, decay, bend = 0, settle = .012, delay = 0) {
+      let phase = 0;
+      const step = hz * tau / rate;
+      const damp = Math.exp(-1 / (rate * decay));
+      // Fixed cymbal partials only need one trigonometric evaluation per strike.
+      if (!bend) {
+        const a = 2 * Math.cos(step) * damp, b = damp * damp;
+        let prev = -amp * Math.sin(step) / damp, cur = 0;
+        for (let i = frames(delay); i < out.length; i++) {
+          out[i] += cur;
+          const next = a * cur - b * prev;
+          prev = cur;
+          cur = next;
+        }
+        return;
+      }
+      const relax = Math.exp(-1 / (rate * settle));
+      for (let i = frames(delay); i < out.length && amp > .00001; i++) {
+        out[i] += amp * Math.sin(phase);
+        phase += step * (1 + bend);
+        bend *= relax;
+        amp *= damp;
+      }
+    }
+
+    // Damped, band-limited noise for wires, mallets, stick impacts and metal.
+    function band(hz, q, amp, decay, delay = 0, attack = .0003) {
+      const w = tau * hz / rate, a = Math.sin(w) / (2 * q);
+      const k = a / (1 + a), b = 2 * Math.cos(w) / (1 + a), c = (a - 1) / (1 + a);
+      const damp = Math.exp(-1 / (rate * decay)), rise = Math.exp(-1 / (rate * attack));
+      let x1 = 0, x2 = 0, y1 = 0, y2 = 0, start = 1;
+      for (let i = frames(delay); i < out.length && amp > .00001; i++) {
+        const x = noise(), y = k * (x - x2) + b * y1 + c * y2;
+        out[i] += amp * y * (1 - start);
+        x2 = x1; x1 = x; y2 = y1; y1 = y;
+        amp *= damp;
+        start *= rise;
+      }
+    }
+
+    if (id === 0) {
+      // Soundcheck's 12/72 bend ratio, or a gentler onset with less beater noise.
+      const bend = shape === 'steady' ? 2.35 * (12 / 72) : 2.35;
+      const beater = shape === 'soft' ? .025 / .22 : 1;
+      tone(49, 1.12, .122, bend, .015);
+      tone(98, .33, .054, bend, .015);
+      tone(470, .25 * beater, .005, 3.5, .0016);
+      band(3700, .8, .49 * beater, .004);
+      if (shape === 'soft') {
+        for (let i = 0; i < out.length; i++) out[i] *= 1 - Math.exp(-i / (rate * .009));
+      }
+    } else if (id === 1) {
+      tone(181, .78, .054, .36);
+      tone(327, .47, .043, .18);
+      tone(692, .24, .021, .09);
+      band(1300, 1, 1.22, .028);
+      band(4700, .62, 1.45, .066, .001, .003);
+      band(9700, 1.3, .77, .045);
+    } else if ([2, 3, 7, 12].includes(id)) {
+      const crash = id === 7, ride = id === 12;
+      const decay = crash ? .335 : ride ? .296 : id === 3 ? .133 : .022;
+      const swell = crash ? .019 : .003;
+      band(10300, 1.5, 1.1, decay * .73, 0, swell);
+      band(7180, 2, .94, decay, 0, swell);
+      band(4380, 2.7, .65, decay, 0, swell);
+      band(8000, 1.7, 1, .009);
+      if (crash || ride) band(2500, 1.6, .71, decay, 0, swell);
+      // Dense, inharmonic partials above the sizzle.
+      for (let i = 0; i < 23; i++) {
+        const hz = (crash || ride ? 1600 : 4100) + (i + noise() * .42) * 308;
+        tone(hz, .055, decay * (.91 + .24 * noise()), 0, .033, .002 * (1 + noise()));
+      }
+      if (ride) {
+        tone(1939, .29, .18);
+        tone(3125, .22, .122);
+        tone(4988, .18, .075);
+      }
+    } else if ([4, 5, 6, 13, 14].includes(id)) {
+      const hand = id >= 13;
+      const hz = hand ? (id === 13 ? 368 : 220) : [98, 131, 175][id - 4];
+      const decay = lengths[id] * .185;
+      tone(hz, .95, decay, hand ? .19 : .34, .024);
+      tone(hz * 1.594, hand ? .67 : .38, decay * .58, .14);
+      tone(hz * 2.139, .32, decay * .35, .21);
+      tone(hz * 2.65, .22, .014, .11);
+      band(hand ? 1540 : 2920, .75, hand ? 1.1 : .68, .009);
+    } else if (id === 8) {
+      for (const t of [0, .011, .021, .034]) {
+        band(1170, 1.56, 1.52, .0057, t);
+        band(2380, .91, 1.28, .008, t);
+      }
+      band(1710, 1.06, 1.07, .07, .034, .002);
+      band(5830, 1.13, .58, .048, .034);
+    } else if (id === 9) {
+      tone(478, .56, .021, .22);
+      tone(1284, .82, .026);
+      tone(1790, .51, .019);
+      band(2370, 1.13, 1.37, .006);
+    } else if (id === 10) {
+      for (const t of [0, .009, .026, .047]) {
+        band(8990, 1.44, .84, .052, t);
+        band(5430, 3.22, .73, .037, t);
+        for (const hz of [3850, 6047, 7680, 9870]) tone(hz + 181 * noise(), .097, .058, 0, .01, t);
+      }
+      tone(361, .33, .022);
+    } else if (id === 11) {
+      for (const hz of [542, 803]) {
+        tone(hz, .69, .082, .017);
+        tone(hz * 3.01, .22, .038);
+        tone(hz * 4.96, .11, .019);
+      }
+      band(1830, 1.29, 1, .008);
+    } else {
+      tone(2160, .84, .019, .032, .004);
+      tone(3028, .38, .013);
+      tone(1310, .29, .009);
+      band(2700, 1, .94, .005);
+    }
+
+    // Round the peaks, remove DC, then trim to a per-instrument ceiling.
+    let dc = 0, peak = 0;
+    for (let i = 0; i < out.length; i++) {
+      const value = Math.tanh(out[i] * 1.16);
+      dc += .002 * (value - dc);
+      out[i] = (value - dc) * Math.min(1, i / 14, (out.length - i - 1) / 640);
+      peak = Math.max(peak, Math.abs(out[i]));
+    }
+    for (let i = 0; i < out.length; i++) out[i] *= levels[id] / peak;
+    return cache[key] = out;
+  }
+
+  function space(input, fx, right) {
+    if (fx === 'dry' || fx === 'drive' || fx === 'lofi') return input;
+    const echo = fx === 'echo';
+    const output = new Float32Array(input.length + frames(echo ? .82 : .62));
+    output.set(input);
+    if (echo) {
+      let filtered = 0;
+      const interval = frames(.192);
+      const gains = [1, 2, 3, 4].map(n => ((n % 2 === 0) === right ? .37 : .16) * .56 ** (n - 1));
+      for (let i = 0; i < input.length; i++) {
+        filtered += .43 * (input[i] - filtered);
+        for (let n = 1; n <= 4; n++) {
+          output[i + n * interval] += filtered * gains[n - 1];
+        }
+      }
+    } else {
+      // Parallel damped early reflections with short, unequal feedback paths.
+      for (const delay of (right ? [811, 1297, 1451, 1949] : [907, 1151, 1567, 1877])) {
+        const ring = new Float32Array(delay);
+        let low = 0;
+        for (let i = 0; i < output.length; i++) {
+          const j = i % delay;
+          low += .53 * (ring[j] - low);
+          ring[j] = (i < input.length ? input[i] : 0) + low * .62;
+          output[i] += low * .137;
+        }
+      }
+    }
+    for (let i = 0; i < 640; i++) output[output.length - 1 - i] *= i / 640;
+    return output;
+  }
+
+  function render({sound, velocity = 100, volume = 1, pan = 0, fx = 'dry', shape = 'original'}) {
+    if (!Number.isInteger(sound) || sound < 0 || sound >= names.length ||
+        !Number.isFinite(velocity) || velocity < 1 || velocity > 127 ||
+        !Number.isFinite(volume) || volume < 0 || volume > 1.5 ||
+        !Number.isFinite(pan) || Math.abs(pan) > 1 ||
+        !['dry', 'room', 'echo', 'drive', 'lofi'].includes(fx)) throw new RangeError('Invalid hit');
+
+    if (shape !== 'original' && (sound !== 0 || !['steady','soft'].includes(shape))) throw new RangeError('Invalid kick shape');
+    const raw = source(sound, shape), mono = new Float32Array(raw.length);
+    const strength = velocity / 127;
+    let low = 0, held = 0;
+    for (let i = 0; i < raw.length; i++) {
+      low += .22 * (raw[i] - low);
+      let sample = low + (.29 + .71 * strength) * (raw[i] - low);
+      if (fx === 'drive') sample = .59 * Math.tanh(4.15 * sample);
+      if (fx === 'lofi') {
+        if (i % 4 === 0) held = Math.round(sample * 98) / 98;
+        sample = .74 * held + .26 * sample;
+      }
+      mono[i] = sample * Math.min(1, (raw.length - i - 1) / 32);
+    }
+    const left = space(mono, fx, false), right = space(mono, fx, true);
+    const l = new Float32Array(left.length), r = new Float32Array(right.length);
+    let peak = 0;
+    for (let i = 0; i < left.length; i++) peak = Math.max(peak, Math.abs(left[i]), Math.abs(right[i]));
+    const gain = volume * strength ** 1.12 * Math.min(1, .62 / peak);
+    const gl = Math.sqrt((1 - pan) * .5) * gain, gr = Math.sqrt((1 + pan) * .5) * gain;
+    for (let i = 0; i < left.length; i++) {
+      l[i] = left[i] * gl;
+      r[i] = right[i] * gr;
+    }
+    return [l, r];
+  }
+
+  function wav([left, right]) {
+    const size = left.length * 4;
+    if (!Number.isSafeInteger(size) || left.length !== right.length || size + 36 > 0xffffffff)
+      throw new RangeError('Invalid stereo length');
+    const bytes = new Uint8Array(44 + size), view = new DataView(bytes.buffer);
+    const tag = (i, s) => { for (const c of s) bytes[i++] = c.charCodeAt(0); };
+    const u32 = (i, n) => view.setUint32(i, n, true);
+    const u16 = (i, n) => view.setUint16(i, n, true);
+    tag(0, 'RIFF'); u32(4, 36 + size); tag(8, 'WAVEfmt '); u32(16, 16);
+    u16(20, 1); u16(22, 2); u32(24, rate); u32(28, rate * 4);
+    u16(32, 4); u16(34, 16); tag(36, 'data'); u32(40, size);
+    const encode = value => {
+      if (!Number.isFinite(value)) throw new RangeError('Non-finite audio sample');
+      return Math.max(-32768, Math.min(32767, Math.round(value * 32768)));
+    };
+    for (let i = 0; i < left.length; i++) {
+      view.setInt16(44 + 4 * i, encode(left[i]), true);
+      view.setInt16(46 + 4 * i, encode(right[i]), true);
+    }
+    return bytes;
+  }
+
+  globalThis.Kit = Object.freeze({names, render, wav});
+})();
+
+const utf8=new TextEncoder();
+  const table = Uint32Array.from({length: 256}, (_, value) => {
+    for (let i = 0; i < 8; i++) value = (value >>> 1) ^ (value & 1 ? 0xedb88320 : 0);
+    return value;
+  });
+  function crc32(bytes) {
+    let crc = -1;
+    for (let i = 0; i < bytes.length; i++) crc = (crc >>> 8) ^ table[(crc ^ bytes[i]) & 255];
+    return (crc ^ -1) >>> 0;
+  }
+
+  // Stored ZIP32 with ASCII names and a deterministic DOS date of 1980-01-01.
+  function zip(files) {
+    const count = files.length;
+    const entries = files.map(([path, data]) => ({name: utf8.encode(path), data}));
+    const localSize = entries.reduce((n, f) => n + 30 + f.name.length + f.data.length, 0);
+    const directorySize = entries.reduce((n, f) => n + 46 + f.name.length, 0);
+    const size = localSize + directorySize + 22;
+    if (count >= 65535 || size >= 0xffffffff) throw Error("Session exceeds ZIP32 limits");
+    const out = new Uint8Array(size);
+    const v = new DataView(out.buffer);
+    let pos = 0;
+    function word(x) { v.setUint16(pos, x, true); pos += 2; }
+    function dword(x) { v.setUint32(pos, x, true); pos += 4; }
+    function put(bytes) { out.set(bytes, pos); pos += bytes.length; }
+    function info(f) {
+      word(20); word(0); word(0); word(0); word(33);
+      dword(f.crc); dword(f.data.length); dword(f.data.length);
+      word(f.name.length); word(0);
+    }
+    for (const f of entries) {
+      f.offset = pos;
+      f.crc = crc32(f.data);
+      dword(0x04034b50); info(f); put(f.name); put(f.data);
+    }
+    for (const f of entries) {
+      dword(0x02014b50); word(20); info(f);
+      word(0); word(0); word(0); dword(0); dword(f.offset);
+      put(f.name);
+    }
+    dword(0x06054b50); word(0); word(0); word(count); word(count);
+    dword(directorySize); dword(localSize); word(0);
+    return out;
+  }
+
+
+const fxs=['dry','room','drive','echo','lofi'];
+const lengths=[4,8,16,32,64,128,256];
+function validate(s){
+  const valid=(n,lo,hi)=>Number.isFinite(n)&&n>=lo&&n<=hi;
+  if(!s||!valid(s.bpm,40,220)||!lengths.includes(s.beats)||!Array.isArray(s.hits)||s.hits.length>4096)throw Error('Unsupported session');
+  const ids=new Set();
+  for(const h of s.hits){
+    if(!h||typeof h.id!=='string'||!h.id||ids.has(h.id)||!Number.isInteger(h.pad)||!valid(h.pad,0,15)||!Number.isInteger(h.sound)||!valid(h.sound,0,15)||!Number.isInteger(h.velocity)||!valid(h.velocity,1,127)||!valid(h.volume,0,1.5)||!valid(h.pan,-1,1)||!fxs.includes(h.fx)||!valid(h.beat,0,s.beats)||h.beat===s.beats)throw Error('Invalid hit in session');
+    ids.add(h.id);
+  }
+  return {beats:s.beats,bpm:s.bpm,hits:s.hits.map(({id,pad,sound,velocity,volume,pan,fx,beat})=>({id,pad,sound,velocity,volume,pan,fx,beat}))};
+}
+
+</script><script>
+'use strict';
+const $=id=>document.getElementById(id);
+let tempo=96;
+const colors=['#95dfbc','#f6b178','#aab6fd','#dfaeed','#9cdbe5','#ffc3c0'];
+const demoHits=[{"pad": 0, "sound": 0, "beat": 0, "velocity": 108, "volume": 1, "pan": 0, "fx": "dry"}, {"pad": 0, "sound": 0, "beat": 0.75, "velocity": 49, "volume": 1, "pan": 0, "fx": "dry"}, {"pad": 0, "sound": 0, "beat": 1.75, "velocity": 86, "volume": 1, "pan": 0, "fx": "dry"}, {"pad": 0, "sound": 0, "beat": 2.5, "velocity": 118, "volume": 1, "pan": 0, "fx": "dry"}, {"pad": 0, "sound": 0, "beat": 4, "velocity": 101, "volume": 1, "pan": 0, "fx": "dry"}, {"pad": 0, "sound": 0, "beat": 4.75, "velocity": 36, "volume": 1, "pan": 0, "fx": "dry"}, {"pad": 0, "sound": 0, "beat": 5.5, "velocity": 78, "volume": 1, "pan": 0, "fx": "dry"}, {"pad": 0, "sound": 0, "beat": 6.75, "velocity": 124, "volume": 1, "pan": 0, "fx": "dry"}, {"pad": 1, "sound": 1, "beat": 1, "velocity": 105, "volume": 1, "pan": 0, "fx": "dry"}, {"pad": 1, "sound": 1, "beat": 3, "velocity": 105, "volume": 1, "pan": 0, "fx": "dry"}, {"pad": 1, "sound": 1, "beat": 5, "velocity": 105, "volume": 1, "pan": 0, "fx": "dry"}, {"pad": 1, "sound": 1, "beat": 7, "velocity": 105, "volume": 1, "pan": 0, "fx": "dry"}, {"pad": 2, "sound": 2, "beat": 0, "velocity": 88, "volume": 1, "pan": 0, "fx": "dry"}, {"pad": 2, "sound": 2, "beat": 0.5, "velocity": 62, "volume": 1, "pan": 0, "fx": "dry"}, {"pad": 2, "sound": 2, "beat": 1, "velocity": 88, "volume": 1, "pan": 0, "fx": "dry"}, {"pad": 2, "sound": 2, "beat": 1.5, "velocity": 62, "volume": 1, "pan": 0, "fx": "dry"}, {"pad": 2, "sound": 2, "beat": 2, "velocity": 88, "volume": 1, "pan": 0, "fx": "dry"}, {"pad": 2, "sound": 2, "beat": 2.5, "velocity": 62, "volume": 1, "pan": 0, "fx": "dry"}, {"pad": 2, "sound": 2, "beat": 3, "velocity": 88, "volume": 1, "pan": 0, "fx": "dry"}, {"pad": 2, "sound": 2, "beat": 3.5, "velocity": 62, "volume": 1, "pan": 0, "fx": "dry"}, {"pad": 2, "sound": 2, "beat": 4, "velocity": 88, "volume": 1, "pan": 0, "fx": "dry"}, {"pad": 2, "sound": 2, "beat": 4.5, "velocity": 62, "volume": 1, "pan": 0, "fx": "dry"}, {"pad": 2, "sound": 2, "beat": 5, "velocity": 88, "volume": 1, "pan": 0, "fx": "dry"}, {"pad": 2, "sound": 2, "beat": 5.5, "velocity": 62, "volume": 1, "pan": 0, "fx": "dry"}, {"pad": 2, "sound": 2, "beat": 6, "velocity": 88, "volume": 1, "pan": 0, "fx": "dry"}, {"pad": 2, "sound": 2, "beat": 6.5, "velocity": 62, "volume": 1, "pan": 0, "fx": "dry"}, {"pad": 2, "sound": 2, "beat": 7, "velocity": 88, "volume": 1, "pan": 0, "fx": "dry"}, {"pad": 3, "sound": 3, "beat": 7.5, "velocity": 62, "volume": 1, "pan": 0, "fx": "dry"}];
+let tracks,selected,before=[],pending,session,voices=[],ctx,timer,generation=0,importId=0,loading=false,previewed=false;
+const fmt=x=>Number(x.toFixed(5)),db=x=>x>0?(20*Math.log10(x)).toFixed(1):'silent';
+const nowClip=()=>tracks[selected[0]].clips[selected[1]];
+const headroom=()=>.75/tracks.length;
+const duration=()=>Math.max(...tracks.flatMap(t=>t.clips.map(c=>c.at+c.audio.duration)));
+function stop(){
+ generation++;clearTimeout(timer);
+ for(const v of voices){v.onended=null;try{v.stop()}catch{}}
+ voices=[];$('play').classList.remove('active');$('compare').classList.remove('active');
+ $('status').textContent='Stopped. Select a clip to work on it.';
+}
+let heardEcho=null;
+function rememberEcho(clip,patch){
+ heardEcho={clip,patch};
+ $('lessEcho').hidden=false;
+}
+function clear(){
+ heardEcho=null;$('lessEcho').hidden=true;
+ stop();$('clarify').hidden=true;pending=null;previewed=false;session=crypto.randomUUID().slice(0,12);
+ $('code').value='';$('notice').textContent=$('feedback').textContent=$('plan').textContent='';
+ $('brief').value='';$('brief').hidden=true;
+ $('compare').disabled=$('keep').disabled=$('cancel').disabled=true;
+ $('export').disabled=loading;
+ if(bridge)queueMicrotask(shareSelection);
+}
+function prepare(audio,bytes,at){
+ let peak=0,sum=0;
+ const wave=Array(150).fill(0);
+ for(let i=0;i<audio.numberOfChannels;i++){
+  const data=audio.getChannelData(i);
+  for(let j=0;j<data.length;j++){
+   const v=Math.abs(data[j]),bin=Math.floor(150*j/data.length);
+   peak=Math.max(v,peak);sum+=v*v;wave[bin]=Math.max(wave[bin],v);
+  }
+ }
+ return {audio,bytes,at,gain:0,wave,peak,rms:Math.sqrt(sum/(audio.length*audio.numberOfChannels))};
+}
+function loadDemo(){
+ const channels=Kit.names.slice(0,4).map(name=>({name,clips:[]}));
+ for(const hit of demoHits){
+  const data=Kit.render(hit),audio=new AudioBuffer({length:data[0].length,numberOfChannels:2,sampleRate:44100});
+  data.forEach((c,i)=>audio.copyToChannel(c,i));
+  const clip=prepare(audio,Kit.wav(data),hit.beat*60/96);
+  if(hit.sound===0||hit.sound===1){
+   clip.sound=hit.sound;clip.velocity=hit.velocity;
+   clip.shape=hit.sound===1?'dry':'original';clip.referenceRms=clip.rms;
+  }
+  channels[hit.pad].clips.push(clip);
+ }
+ install(channels,true);
+}
+function install(ch,demo,bpm=96){
+ tempo=bpm;
+ $('tip').hidden=!demo;
+ importId++;tracks=ch;before=[];selected=[0,demo?3:0];loading=false;
+ $('title').textContent=demo?'The soundcheck':'Studio takes';$('log').replaceChildren();
+ $('prompt').value=demo?'Tuck this hit 35 milliseconds later. Keep the punch.':'Bring this clip down 3 dB without moving it.';
+ draw();
+}
+function draw(){
+ audition=null;clear();const root=$('tracks'),span=duration();root.replaceChildren();
+ $('count').textContent=tracks.length+' tracks  /  '+tracks.reduce((n,t)=>n+t.clips.length,0)+' clips';
+ $('length').textContent=span.toFixed(2)+' seconds';
+ $('undo').disabled=!before.length;
+ tracks.forEach(({name,clips},i)=>{
+  const row=document.createElement('div'),label=document.createElement('div'),lane=document.createElement('div');
+  row.className='track';label.className='name';label.title=label.textContent=name;lane.className='lane';
+  row.append(label,lane);root.append(row);
+  clips.forEach((c,j)=>{
+   const b=document.createElement('button'),can=document.createElement('canvas');
+   b.className='clip';b.style.setProperty('--t',colors[i%colors.length]);
+   b.title=name+' · Clip '+(j+1)+' at '+fmt(c.at)+' s';b.setAttribute('aria-label',b.title);
+   b.setAttribute('aria-pressed',String(selected[0]===i&&selected[1]===j));
+   b.style.left=(100*c.at/span)+'%';
+   const w=Math.min(c.audio.duration,(clips[j+1]?.at??span)-c.at);
+   b.style.width='max(5px, calc('+(100*w/span)+'% - 2px))';
+   b.onclick=()=>{if(!loading){selected=[i,j];draw()}};
+   can.width=300;can.height=64;
+   const g=can.getContext('2d');g.fillStyle='#172428';
+   c.wave.forEach((v,k)=>{const h=1+27*v/Math.max(.00001,c.peak)*10**(c.gain/20);g.fillRect(2*k,32-h,1,2*h)});
+   b.append(can);lane.append(b);
+  });
+ });
+ const c=nowClip();
+ $('tonePanel').hidden=!c.velocity;
+ $('pick').hidden=!tracks[selected[0]].imported;
+ $('pick').replaceChildren(...tracks[selected[0]].clips.map((item,index)=>new Option('Hit '+(index+1)+' · '+(item.instrument||'Audio')+' · '+fmt(item.at)+' s',index)));
+ $('pick').value=selected[1];
+ if(c.velocity){
+  const choice=qualities[c.sound];
+  $('flatter').textContent=choice.request;
+  $('quality').textContent=choice.question;
+  $('contrast').textContent=choice.description;
+  $('steady').textContent=shapeNames[choice.first];
+  $('gentle').textContent=shapeNames[choice.second];
+ }
+ updateRequest();
+ $('focus').textContent='Track '+(selected[0]+1)+' · '+tracks[selected[0]].name+' · Clip '+(selected[1]+1);
+ $('stats').textContent='Start '+fmt(c.at)+' s   /   Gain '+c.gain+' dB   /   Source peak '+db(c.peak)+' dBFS';
+ if(c.velocity)$('stats').textContent+=' / Strike '+c.velocity+' / '+shapeNames[c.shape]+(Number.isFinite(c.wet)?' '+c.wet+'%':'');
+ $('status').textContent='Ready. Try a change or play the whole take.';
+}
+function change(op,d){
+ clear();
+ if(loading)return;
+ const c=nowClip(),i=selected[1],clips=tracks[selected[0]].clips;
+ if(!Number.isInteger(d)||!d||!['MOVE','ITEM'].includes(op))return refuse('Use a whole, nonzero change.');
+ const move=op==='MOVE',next=move?fmt(c.at+d/1000):c.gain+d;
+ if(move&&(Math.abs(d)>250||next<0||next<=(clips[i-1]?.at??-1)||next>=(clips[i+1]?.at??Infinity)))return refuse('Keep the clip after zero or at zero, in order and within 250 ms.');
+ if(!move&&(Math.abs(d)>6||next>0||next< -60))return refuse('Use a change within 6 dB, ending between −60 and 0 dB.');
+ const text=move?fmt(c.at)+' s to '+next+' s. Gain unchanged.':c.gain+' dB to '+next+' dB. Timing unchanged.';
+ pending={clip:c,patch:{[move?'at':'gain']:next},text};$('plan').textContent=text;
+ $('compare').disabled=$('cancel').disabled=false;$('export').disabled=true;
+ $('status').textContent='Preview ready. Your take is unchanged.';
+}
+const shapeNames={original:'Original kick',steady:'Steadier pitch',soft:'Softer attack',dry:'Dry snare',room:'Short room',echo:'Distinct echo',quietEcho:'Quieter echo'};
+const qualities=[
+ {request:'Make this kick flatter',question:'What do you mean by “flatter”?',first:'steady',second:'soft',
+  description:'Compare each with your current kick. Timing, strike and gain stay the same.'},
+ {request:'Give this snare some space',question:'Do you want a short room or a distinct echo?',first:'room',second:'echo',
+  description:'A room adds early reflections. Echo repeats the hit every 192 ms. The original strike stays in place.'}
+];
+function localSound(){
+ const phrase=$('prompt').value.trim().toLowerCase().replace(/[.!?]$/,'').replace(/\s+/g,' ');
+ if(phrase==='less of that echo')return 'lessEcho';
+ if(/^(?:make (?:this|the) kick flatter|flatter kick)$/.test(phrase))return 0;
+ if(/^give (?:this|the) snare some space$/.test(phrase))return 1;
+}
+function updateRequest(){
+ $('copy').textContent=localSound()===undefined?'Copy AI brief':'Ask locally';
+}
+function askTone(){
+ clear();
+ const c=nowClip();
+ if(!c.velocity||loading)return;
+ const choice=qualities[c.sound];
+ $('clarify').hidden=false;
+ $('steady').disabled=c.shape===choice.first;
+ $('gentle').disabled=c.shape===choice.second;
+ $('cancel').disabled=false;
+ $('status').textContent='Choose a quality to hear it in the whole take.';
+}
+function proposeTone(which){
+ const c=nowClip();
+ if(loading||!c.velocity||$('clarify').hidden)return;
+ const shape=qualities[c.sound][which];
+ if(c.shape===shape)return;
+ askTone();
+ let patch;
+ try{patch=renderTone(c,shape,100)}catch(e){return refuse(e.message)}
+ const text=shapeNames[shape]+' · Strike '+c.velocity+' at '+fmt(c.at)+' s.';
+ pending={clip:c,patch,text};
+ $('plan').textContent=text;
+ $('compare').disabled=$('cancel').disabled=false;$('export').disabled=true;
+ $('status').textContent='A is the current take. B changes only this '+(c.sound===1?'snare.':'kick.');
+}
+$('flatter').onclick=askTone;
+$('steady').onclick=()=>proposeTone('first');
+$('gentle').onclick=()=>proposeTone('second');
+function lessEcho(){
+ const heard=heardEcho;
+ clear();
+ if(loading||!heard||heard.clip!==nowClip()||heard.clip.sound!==1)
+  return refuse('Listen to Distinct echo on this snare first. No change.');
+ const clip=heard.clip,reference=heard.patch;
+ const wet=(reference.wet??100)*.5;
+ const patch=renderTone(clip,'echo',wet);
+ patch.shape='quietEcho';
+ const text='Echo return −6 dB · Four repeats, 192 ms apart. Dry snare unchanged.';
+ pending={clip,patch,reference,text};
+ $('plan').textContent=text;
+ $('compare').disabled=$('cancel').disabled=false;$('export').disabled=true;
+ $('status').textContent='A plays the echo you heard. B halves the return amplitude.';
+}
+$('lessEcho').onclick=lessEcho;
+function refuse(msg){$('notice').textContent=msg}
+async function play(ab){
+ if(loading||ab&&!pending)return;
+ stop();const id=generation;
+ try{
+  ctx??=new AudioContext();await ctx.resume();if(id!==generation)return;
+  const proposed=ab?{...pending.clip,...pending.patch}:null;
+  const reference=ab?pending.reference:null;
+  const span=Math.max(duration(),proposed?proposed.at+proposed.audio.duration:0);
+  const gap=span+.35,base=ctx.currentTime+.1;
+  const master=ctx.createGain();master.gain.value=headroom();master.connect(ctx.destination);
+  for(let pass=0;pass<=(ab?1:0);pass++)for(const track of tracks)for(const c of track.clips){
+   const src=ctx.createBufferSource(),gain=ctx.createGain();
+   const p=ab&&c===pending.clip?(pass?proposed:reference??c):c;
+   src.buffer=p.audio;gain.gain.value=10**(p.gain/20);src.connect(gain).connect(master);voices.push(src);
+   src.start(base+gap*pass+p.at);
+  }
+  $(ab?'compare':'play').classList.add('active');
+  function update(){
+   if(id!==generation)return;
+   const sec=ctx.currentTime-base;
+   if(sec>=span+(ab?gap:0)){
+    stop();
+    if(ab){
+     previewed=true;$('keep').disabled=false;
+     $('status').textContent='Comparison finished. Keep or discard the edit.';
+     audition={clip:pending.clip,description:pending.text};
+     if(pending.patch.shape==='echo'&&pending.patch.gain===pending.clip.gain&&pending.patch.at===pending.clip.at)rememberEcho(pending.clip,pending.patch);
+     if(bridge)shareSelection();
+    }
+    return;
+   }
+   $('status').textContent=(reference?(sec>=gap?'B · Quieter echo':'A · Full echo'):(sec>=gap?'B · Proposed':'A · Current'))+'   '+Math.max(0,sec%gap).toFixed(1)+' s';
+   timer=setTimeout(update,60);
+  }update();
+ }catch(e){stop();refuse('Audio playback was unavailable. Try Chrome on your Mac.')}
+}
+$('play').onclick=()=>play(false);$('stop').onclick=stop;$('compare').onclick=()=>play(true);
+$('late').onclick=()=>change('MOVE',35);$('soft').onclick=()=>change('ITEM',-3);
+$('cancel').onclick=()=>{audition=null;clear();$('status').textContent='Discarded. Nothing changed.'};
+$('keep').onclick=()=>{
+ if(!pending||!previewed||pending.clip!==nowClip())return;
+ const {clip,patch,text}=pending;before.push({clip,old:{wet:undefined,...clip},selected});
+ Object.assign(clip,patch);
+ const li=document.createElement('li');li.textContent=$('focus').textContent+'   '+text;$('log').prepend(li);
+ draw();
+ if(patch.shape==='echo')rememberEcho(clip,patch);
+ $('status').textContent='Kept in this tab. Save a project before closing.';
+};
+$('undo').onclick=()=>{
+ if(!before.length||loading)return;
+ const x=before.pop();selected=x.selected;Object.assign(x.clip,x.old);$('log').firstChild.remove();draw();$('status').textContent='Last kept edit restored to its previous value.';
+};
+$('demo').onclick=()=>{if(!before.length||confirm('Replace the kept edits with the demo?'))loadDemo()};
+$('prompt').oninput=()=>{
+ const previous=heardEcho;
+ clear();
+ if(previous)rememberEcho(previous.clip,previous.patch);
+ updateRequest();
+};
+$('code').oninput=()=>{if(pending){let v=$('code').value;clear();$('code').value=v}};
+$('copy').onclick=async()=>{
+ if(loading)return;
+ const requested=localSound();
+ if(requested==='lessEcho')return lessEcho();
+ if(requested!==undefined){
+  clear();
+  if(requested!==nowClip().sound)return refuse('Select a dry kit '+(requested?'snare':'kick')+' first. No change.');
+  askTone();$('quality').scrollIntoView({block:'nearest'});return;
+ }
+ clear();const c=nowClip(),id=session;
+ const text=brief();
+ $('brief').value=text;$('brief').hidden=false;
+ try{await navigator.clipboard.writeText(text);if(id===session)refuse('Brief copied. Paste into your AI chat.')}catch{if(id===session){$('brief').select();refuse('Press Command-C to copy the selected brief.')}}
+};
+$('preview').onclick=()=>{
+ const raw=$('code').value.trim();
+ if(raw.startsWith('{')){
+  try{agentPlan(JSON.parse(raw))}catch(e){refuse(e instanceof SyntaxError?'Paste the JSON reply without formatting.':e.message)}
+  return;
+ }
+ const m=/^([a-f0-9-]{12}) (MOVE|ITEM) ([+-]?\d{1,3})$/.exec($('code').value.trim());
+ if(!m||m[1]!==session){clear();return refuse('That reply does not match. Copy a fresh brief for this clip.')}
+ change(m[2],Number(m[3]));
+};
+$('export').onclick=()=>{
+ if(pending||loading)return;
+ const lines=['<REAPER_PROJECT 0.1 "7.0" 0','  TEMPO '+tempo+' 4 4','  ITEMMIX 1'],files=[];
+ tracks.forEach(({clips,pad},i)=>{
+  lines.push('  <TRACK','    NAME "'+(pad===undefined?'Track '+(i+1):'Pad '+(pad+1))+'"','    VOLPAN '+headroom()+' 0 -1 -1 1','    MAINSEND 1 0');
+  clips.forEach((c,j)=>{
+   const path='Audio/Track-'+(i+1)+'-Clip-'+(j+1)+'.wav';
+   files.push([path,c.bytes]);
+   lines.push('    <ITEM','      POSITION '+c.at,'      LENGTH '+c.audio.duration,'      LOOP 0','      MIXFLAG 1','      FADEIN 1 0 0','      FADEOUT 1 0 0','      VOLPAN '+10**(c.gain/20)+' 0 1 -1','      <SOURCE WAVE','        FILE "'+path+'"','      >','    >');
+  });
+  lines.push('  >');
+ });
+ files.push(['Review.RPP',new TextEncoder().encode(lines.concat('>','').join('\r\n'))]);
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([zip(files)],{type:'application/zip'}));a.download='Studio Review.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ $('feedback').textContent='Unzip and open Review.RPP. Keep Audio beside it. Track faders include preview trim. Start at low volume.';
+};
+$('load').onclick=()=>$('files').click();
+$('files').onchange=async()=>{
+ const files=[...$('files').files];$('files').value='';
+ if(!files.length||before.length&&!confirm('Replace the kept edits with these tracks?'))return;
+ const ticket=++importId;loading=true;clear();$('status').textContent='Opening local audio…';
+ try{
+  if(files.length>6||files.reduce((s,f)=>s+f.size,0)>48000000)throw Error();
+  const ch=[];
+  for(const f of files){
+   const bytes=new Uint8Array(await f.arrayBuffer()),v=new DataView(bytes.buffer);
+   const tag=i=>String.fromCharCode(...bytes.slice(i,i+4));
+   if(tag(0)!=='RIFF'||tag(8)!=='WAVE'||tag(12)!=='fmt '||v.getUint16(20,true)!==1||![1,2].includes(v.getUint16(22,true))||![16,24].includes(v.getUint16(34,true)))throw Error();
+   const rate=v.getUint32(24,true);
+   if(rate<22050||rate>96000)throw Error();
+   const audio=await new OfflineAudioContext(2,1,rate).decodeAudioData(bytes.buffer.slice(0));
+   if(audio.duration>60||!audio.length||audio.numberOfChannels>2)throw Error();
+   if(ticket!==importId)return;
+   ch.push({name:f.name.replace(/\.wav$/i,'').slice(0,80),clips:[prepare(audio,bytes,0)]});
+  }
+  if(ticket===importId)install(ch,false);
+ }catch{if(ticket===importId){loading=false;draw();refuse('Choose 1–6 standard PCM WAV files, 16 or 24 bit, 22.05–96 kHz, up to 60 seconds each and 48 MB total.')}}
+};
+
+$('pick').onchange=()=>{if(!loading){selected=[selected[0],Number($('pick').value)];draw()}};
+$('take').onclick=()=>$('takeFile').click();
+$('takeFile').onchange=async()=>{
+ const file=$('takeFile').files[0];$('takeFile').value='';
+ if(!file||before.length&&!confirm('Replace your kept edits with this take?'))return;
+ const ticket=++importId;loading=true;clear();
+ let message='Choose a Take Room JSON saved with Save take. Your previous tracks are still here.';
+ try{
+  if(file.size>4000000)throw Error();
+  const take=validate(JSON.parse(await file.text()));
+  if(ticket!==importId)return;
+  if(!take.hits.length){message='This take has no hits. Save a recorded take in Take Room first.';throw Error()}
+  const groups=new Map();let size=0;
+  for(const h of take.hits.sort((a,b)=>a.beat-b.beat)){
+   const data=Kit.render(h),bytes=Kit.wav(data);
+   size+=bytes.length;
+   if(size>96000000){message='That take exceeds 96 MB of rendered audio. Use Take Room to export it directly to REAPER.';throw Error()}
+   const audio=new AudioBuffer({length:data[0].length,numberOfChannels:2,sampleRate:44100});
+   data.forEach((samples,j)=>audio.copyToChannel(samples,j));
+   const clip=prepare(audio,bytes,h.beat*60/take.bpm);
+   clip.instrument=Kit.names[h.sound];
+   if(h.sound<=1&&h.fx==='dry'&&h.volume>0){
+    Object.assign(clip,{velocity:h.velocity,sound:h.sound,volume:h.volume,pan:h.pan,
+     shape:h.sound===0?'original':'dry',referenceRms:clip.rms});
+   }
+   if(!groups.has(h.pad))groups.set(h.pad,{name:'Pad '+(h.pad+1),pad:h.pad,imported:true,clips:[]});
+   groups.get(h.pad).clips.push(clip);
+  }
+  install([...groups.values()].sort((a,b)=>a.pad-b.pad),false,take.bpm);
+  $('title').textContent='Take Room · '+take.bpm+' BPM';
+  $('status').textContent='Loaded '+take.hits.length+' hits. Select a pad clip to try a change.';
+ }catch{
+  if(ticket===importId){loading=false;draw();refuse(message);$('status').textContent=message}
+ }
+};
+// The agent chooses musical intent. The desk owns state, parameter limits and playback.
+let bridge=null,watch=null,lastShared='',writing=Promise.resolve(),audition=null;
+function controls(){
+ const c=nowClip(),i=selected[1],list=tracks[selected[0]].clips;
+ const limits={moveMs:'relative integer -250 to 250, stay within neighbors and at or after zero',gainDb:'relative -6 to 6, ending between -60 and 0 dB'};
+ if(c.sound===0)limits.tone=['original','steady','soft'];
+ if(c.sound===1){
+  limits.tone=['dry','room','echo'];
+  limits.returnPercent='absolute 0 to 100, only with room or echo';
+ }
+ const state={session,track:selected[0]+1,clip:i+1,tempoGrid:tempo,atSec:c.at,lengthSec:c.audio.duration,
+  gainDb:c.gain,sourcePeakDb:db(c.peak),sourceRmsDb:db(c.rms),previousSec:list[i-1]?.at,nextSec:list[i+1]?.at,
+  kitSound:c.instrument||[ 'Kick','Snare' ][c.sound],strike:c.velocity,tone:c.shape==='quietEcho'?'echo':c.shape,
+  returnPercent:c.wet??(c.shape==='quietEcho'?50:['room','echo'].includes(c.shape)?100:undefined),
+  controls:limits,lastAudition:audition?.clip===c?audition.description:undefined};
+ return state;
+}
+function renderTone(c,tone,wet){
+ const snare=c.sound===1;
+ const params={sound:c.sound,velocity:c.velocity,volume:c.volume,pan:c.pan};
+ const data=Kit.render({...params,...(snare?{fx:tone}:{shape:tone})});
+ if(snare&&tone!=='dry'&&wet!==100){
+  const dry=Kit.render(params);
+  data.forEach((samples,j)=>{
+   for(let i=0;i<samples.length;i++){
+    const direct=dry[j][i]??0;
+    samples[i]=direct+(samples[i]-direct)*wet/100;
+   }
+  });
+ }
+ if(!snare){
+  let sum=0;
+  for(const ch of data)for(const x of ch)sum+=x*x;
+  const ratio=c.referenceRms/Math.sqrt(sum/(2*data[0].length));
+  for(const ch of data)for(let i=0;i<ch.length;i++)ch[i]*=ratio;
+ }
+ const audio=new AudioBuffer({length:data[0].length,numberOfChannels:2,sampleRate:44100});
+ data.forEach((ch,i)=>audio.copyToChannel(ch,i));
+ const result=prepare(audio,Kit.wav(data),c.at);
+ if(!Number.isFinite(result.peak)||result.peak>=1)throw Error('Not enough headroom for that sound.');
+ return {...result,gain:c.gain,shape:tone,wet:snare&&tone!=='dry'?wet:undefined};
+}
+function agentPlan(reply){
+ if(loading||!reply||reply.session!==session)throw Error('The selection changed. Ask again for the current clip.');
+ const e=reply.edit,c=nowClip(),s=controls(),patch={},summary=[];
+ if(!e||typeof e!=='object'||Array.isArray(e)||Object.keys(e).some(k=>!Object.hasOwn(s.controls,k)))throw Error('Unsupported edit for this clip.');
+ if('tone' in e||'returnPercent' in e){
+  const tone='tone' in e?e.tone:s.tone;
+  if(!s.controls.tone?.includes(tone))throw Error('Unsupported sound.');
+  if('returnPercent' in e&&!['room','echo'].includes(tone))throw Error('Choose room or echo for a return level.');
+  const wet='returnPercent' in e?e.returnPercent:(tone===s.tone?s.returnPercent:undefined)??100;
+  if(!Number.isFinite(wet)||wet<0||wet>100)throw Error('Return must be 0 to 100%.');
+  if(tone!==s.tone||(['room','echo'].includes(tone)&&wet!==s.returnPercent)){
+   Object.assign(patch,renderTone(c,tone,wet));
+   summary.push(shapeNames[tone]+(['room','echo'].includes(tone)?' at '+wet+'%':''));
+  }
+ }
+ if('moveMs' in e){
+  if(!Number.isInteger(e.moveMs)||Math.abs(e.moveMs)>250)throw Error('Move must be within 250 ms.');
+  if(e.moveMs){
+   const at=c.at+e.moveMs/1000;
+   if(at<0||at<=(s.previousSec??-1)||at>=(s.nextSec??Infinity))throw Error('That would move the hit out of order.');
+   patch.at=at;summary.push(Math.abs(e.moveMs)+' ms '+(e.moveMs>0?'later':'earlier'));
+  }
+ }
+ if('gainDb' in e){
+  if(!Number.isFinite(e.gainDb)||Math.abs(e.gainDb)>6||c.gain+e.gainDb>0||c.gain+e.gainDb< -60)throw Error('That level is outside the allowed range.');
+  if(e.gainDb){patch.gain=c.gain+e.gainDb;summary.push('Gain '+fmt(patch.gain)+' dB')}
+ }
+ if(!summary.length)throw Error('No change to preview.');
+ const explanation=typeof reply.message==='string'?reply.message.slice(0,300):'';
+ clear();pending={clip:c,patch,text:summary.join(' · ')};
+ $('plan').textContent=pending.text;
+ $('notice').textContent=explanation;
+ $('compare').disabled=$('cancel').disabled=false;$('export').disabled=true;
+ $('status').textContent='Press Hear A / B to compare. The take is unchanged.';
+}
+function brief(){
+ return 'Act as my producer. Discuss the musical goal. You have numbers only, no audio. For a requested edit, propose the smallest useful combination of available controls. Ask if ambiguous. For unsupported tasks explain the limit. Return just JSON with session copied exactly, message (short listening advice), and edit (object with only changed controls, using the names and units below). Base the proposal on the kept clip, not on an audition. The player will compare before keeping. Selection: '+JSON.stringify(controls())+'\nMusician: '+$('prompt').value.slice(0,800);
+}
+function unLink(text){
+ bridge=null;clearInterval(watch);watch=null;lastShared='';
+ $('link').textContent='Link Codex chat';$('linkState').textContent=text;
+}
+function shareSelection(){
+ const dir=bridge;
+ if(!dir||loading||!tracks?.length)return;
+ const data=JSON.stringify(controls(),null,2);
+ if(lastShared===data)return;
+ lastShared=data;
+ writing=writing.then(async()=>{
+  if(dir!==bridge||lastShared!==data)return;
+  const handle=await dir.getFileHandle('Selection.json',{create:true});
+  const file=await handle.createWritable();
+  await file.write(data);await file.close();
+  if(dir===bridge)$('linkState').textContent='Linked. Type or dictate in Codex with the Chat folder open. Return here to compare.';
+ }).catch(()=>{if(dir===bridge)unLink('Could not write the selection. Relink the Chat folder or use copy and paste.')});
+}
+async function receive(){
+ const dir=bridge;
+ if(!dir||loading)return;
+ try{
+  const file=await (await dir.getFileHandle('Proposal.json')).getFile();
+  if(file.size>4096)return;
+  const reply=JSON.parse(await file.text());
+  if(bridge===dir&&reply?.session===session)agentPlan(reply);
+ }catch(e){
+  if(e.name==='NotFoundError'||e.name==='SyntaxError')return;
+  if(e.name==='NotAllowedError')unLink('Access ended. Link again to continue.');
+  else refuse(e.message);
+ }
+}
+$('link').onclick=async()=>{
+ if(bridge)return unLink('Disconnected. Files stay in the Chat folder.');
+ if(!window.showDirectoryPicker)return unLink('Folder linking needs desktop Chrome. You can still copy a brief.');
+ try{
+  const dir=await window.showDirectoryPicker({mode:'readwrite'});
+  const flag=await (await dir.getFileHandle('Studio.link')).getFile();
+  if(flag.size>64||(await flag.text()).trim()!=='STUDIO-PRODUCER-CHAT-1')throw Error();
+  bridge=dir;$('link').textContent='Disconnect';shareSelection();watch=setInterval(receive,900);
+ }catch(e){unLink(e.name==='AbortError'?'Link cancelled.':'Choose only the Chat folder included in this package.')}
+};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)receive()});
+
+window.addEventListener('pagehide',()=>{stop();if(bridge)unLink('Disconnected.')});loadDemo();
+
+</script>
+</html>

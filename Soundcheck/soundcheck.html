@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soundcheck · B4</title>
+<style>
+*{box-sizing:border-box}body{background:#16191c;color:#f3f1e7;margin:0;font:16px/1.5 system-ui,sans-serif}main{width:min(940px,94%);margin:3vh auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small,label,.label{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:1.4px;text-transform:uppercase;color:#bbc3c7}
+header{padding-bottom:16px;border-bottom:1px solid #41474c}header b{letter-spacing:2px}h1{font-size:clamp(28px,5vw,44px);letter-spacing:-1.6px;line-height:1.15;margin:26px 0 9px}p{margin:6px 0 20px;color:#c2cbce}
+button,input{font:inherit;border:1px solid #555d62;border-radius:9px;background:#262b30;color:inherit;padding:11px 16px}button{cursor:pointer;font-weight:600}button:hover{border-color:#ffe1ab}button:focus-visible,input:focus-visible{outline:3px solid #88cefd}button:disabled{opacity:.42;cursor:default}
+.deck{background:#21262a;border-radius:18px;padding:22px;margin-top:18px;border:1px solid #3a4046}.hot,button[aria-pressed=true]{background:#ffbe7a;color:#1e1e1e;border-color:#ffbe7a}
+#play{min-width:152px}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.choices button{text-align:left;padding:14px}.choices span{display:block;font-size:14px;font-weight:400;opacity:.85;margin-top:3px}
+canvas{width:100%;height:132px;display:block;margin:12px 0 8px}.mint{color:#8fdfc7}#meter{font:14px ui-monospace,monospace}form{display:flex;gap:8px;margin:6px 0}input{flex:1;min-width:0;background:#181b1e}.actions{display:flex;gap:8px;flex-wrap:wrap}#status{font-size:15px;min-height:24px;margin:10px 0 16px}footer{font-size:14px;color:#b3bdc4;padding:15px 2px}.hit{color:#8fdfc7;border-color:#52766d}#strip{font-size:14px;color:#d7dad6}
+@media(max-width:610px){.deck{padding:13px}.choices{gap:5px}.choices button{font-size:14px;padding:10px 7px}.choices span{font-size:12px}.row{gap:8px}button,input{padding:10px;font-size:15px}small,label{font-size:11px}canvas{height:96px}header b{font-size:14px}}
+nav{margin-top:18px}nav button{flex:1}summary{cursor:pointer}
+#chain,#sides{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:20px 0}
+#sides{grid-template-columns:1fr 1fr;margin:0}
+#chain div,#sides div{padding:15px;background:#171b1e;border:1px solid #3b474a;border-radius:10px}
+#chain b{color:#8fdfc7;font-size:22px}
+#route strong{display:block;font-size:clamp(16px,2.2vw,24px);line-height:1.3;margin-top:6px}
+#settings{color:#c2cbce;font-size:15px}
+#sides .active{border-color:#ffbe7a;background:#352b22;color:#ffcf9f}
+.track{margin:14px 0 20px;background:#41474c;height:5px}
+#progress{height:100%;background:#ffbe7a;width:0}
+#scenario{font:inherit;display:block;padding:12px;width:100%;color:inherit;background:#171b1e;margin:4px 0 12px;border:1px solid #788487;border-radius:8px}
+#phase{max-width:100%}
+@media(max-width:580px){#chain,#sides{gap:6px}#chain div,#sides div{padding:10px 8px}#chain b{font-size:16px}nav button{font-size:14px;padding:10px 4px}#settings{display:grid;gap:4px}#route h1{font-size:27px}#route .deck{margin-top:12px}#route p{margin-bottom:12px}#route small{letter-spacing:0.5px}}
+#ask{margin:16px 0 6px}#offers:not(:empty){margin-top:8px}#answer{font-size:15px}</style></head>
+<body><main><header><b>◒ &nbsp; SOUNDCHECK</b><small>Local preview</small></header><nav class="actions" aria-label="Exercises"><button id="beats" aria-pressed="true">01 · Learn B4</button><button id="guitar" aria-pressed="false">02 · Record guitar</button></nav><form id="ask"><input id="request" aria-label="Type a preview request" placeholder="Record guitar with a click" autocomplete="off"><button>Review</button></form>
+<div id="answer" class="mint" role="status"></div>
+<div class="actions" id="offers"></div>
+
+<section id="route" hidden>
+<h1>“Record guitar with a click.”</h1>
+<p>Hear the click in your headphones. Keep it out of the recording.</p>
+<div class="deck">
+<div class="row"><small class="mint" id="sessionTitle">Preview</small><small id="tempo"></small></div>
+<div id="chain"><div><small>Source</small><strong id="inputName"></strong></div><b>→</b><div><small>Destination</small><strong id="takeName"></strong></div></div>
+<div class="row" id="settings"></div>
+<hr style="border:0;border-top:1px solid #44494c;margin:20px 0">
+<div id="sides">
+<div id="phones"><small>01 / Headphones</small><strong>Guitar + click</strong></div>
+<div id="recorded"><small>02 / Take</small><strong>Guitar only</strong></div>
+</div>
+<div class="track"><div id="progress"></div></div>
+<div class="row"><button class="hot" id="compare">▶ &nbsp; Compare both</button><span id="phase" class="mint" role="status">2.5 seconds each</span></div>
+</div>
+<details class="deck" id="safety"><summary>Try a session change</summary>
+<p>Changing the input or session cancels the preview.</p>
+<label for="scenario">Simulated change</label>
+<select id="scenario"><option value="ready">Original session</option><option value="double">Two guitar inputs</option><option value="missing">Input disconnected</option><option value="project">Different project</option><option value="selection">Different track selected</option><option value="revision">Session edited</option><option value="record">Already recording</option></select>
+<button id="recheck">Check again</button></details>
+<footer>Offline preview · Synthesized guitar and click. No microphone or DAW access. No track armed or recorded.</footer>
+</section>
+<section id="pads">
+
+<h1>“Give B4 a flatter kick.”</h1><p>Less pitch movement, or a softer attack? Switch sounds while the same two bars play.</p>
+<div class="deck"><div class="row"><button id="play" class="hot">▶ &nbsp; Play loop</button><small id="strip">96 BPM · 2 bars · B4</small><span id="meter" class="mint">8 kick hits</span></div>
+<canvas id="wave" aria-label="Kick waveform, with eight different strike strengths"></canvas>
+<div class="row"><small>Soft to hard · Try a hit</small><div class="actions" id="hits"><button class="hit" data-v="32">32</button><button class="hit" data-v="78">78</button><button class="hit" data-v="120">120</button></div></div>
+<hr style="border:0;border-top:1px solid #44494c;margin:20px 0">
+<div class="choices"><button data-k="0" aria-pressed="true">A · Original<span>Deep pitch drop</span></button><button data-k="1" aria-pressed="false">B · Steadier<span>Less pitch bend</span></button><button data-k="2" aria-pressed="false">C · Softer<span>Rounder attack</span></button></div>
+<div id="status" role="status">B4 uses A. Preview another sound before keeping it.</div>
+<div class="row"><div class="actions"><button id="keep" class="hot" disabled>Keep on B4</button><button id="undo" disabled>Undo</button></div><button id="export">Save MIDI ↓</button></div></div>
+<details id="lesson" class="deck"><summary style="cursor:pointer">Learn B4 · Simulated controller</summary>
+<p>Start a check, then follow the prompts. No device access. After learning, tap soft and hard to hear the current preview.</p>
+<div class="actions"><button class="hot" id="learn">Learn B4</button><button id="replug">Reconnect</button><button id="conflict">Simulate shared note</button></div>
+<p class="mint" id="feedback" role="status" style="margin:14px 0"></p>
+<div class="actions"><button class="hit" id="soft">B4 · Soft</button><button class="hit" id="hard">B4 · Hard</button><button id="other">B3 · Neighbor</button></div>
+</details>
+<footer>Try “less bend on B4”. Keep and undo use buttons only. This local sketch uses synthesized sounds and your device’s text input. MIDI saves the notes and dynamics only. No live controller, microphone or DAW connection.</footer></section></main>
+<script src="kick.js"></script><script src="pad-input.js"></script>
+<script>
+const $=s=>document.querySelector(s), rate=44100, period=5, grid=period/32;
+const notes=[[0,108],[3,49],[7,86],[10,118],[16,101],[19,36],[22,78],[27,124]];
+const labels=['A','B','C'];
+let selected=0, saved=0, historyStack=[], context,source,startAt=0, render=[], playing=false;
+function loop(kind){
+ const data=new Float32Array(period*rate);
+ for(const [step,v] of notes){
+  const hit=kick(kind,v),offset=Math.round(step*grid*rate);
+  hit.forEach((x,i)=>data[offset+i]+=x)
+ }
+ return data;
+}
+render=labels.map((_,i)=>loop(i));
+async function init(){
+ context ||= new AudioContext({sampleRate:rate});await context.resume();
+}
+function playBuffer(data,cycle,offset=0,when=context.currentTime){
+ const b=context.createBuffer(1,data.length,rate);b.copyToChannel(data,0);
+ const s=context.createBufferSource(),g=context.createGain();
+ s.buffer=b;s.loop=cycle;s.connect(g).connect(context.destination);s.start(when,offset);return {s,g,offset,when};
+}
+function silence(when=context.currentTime){
+ if(!source)return;
+ source.g.gain.setTargetAtTime(0,when,.003);source.s.stop(when+.02);source=null;
+}
+function swap(){
+ const when=context.currentTime+.025;silence(when);source=playBuffer(render[selected],true,(when-startAt)%period,when);
+ source.g.gain.setValueAtTime(0,when);source.g.gain.setTargetAtTime(1,when,.003);
+}
+function status(msg){$('#status').textContent=msg}
+function choose(k,msg){
+ if(selected!==k){selected=k;if(playing)swap()}
+ document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));
+ $('#keep').disabled=k===saved;$('#undo').disabled=!historyStack.length;
+ status(msg||('B4 uses '+labels[saved]+'. '+(k===saved?'Selected: '+labels[k]+'.':'Previewing '+labels[k]+'. Keep it or try another.')));draw()
+}
+$('#play').onclick=async()=>{
+ await init();if($("#pads").hidden)return;playing=!playing;
+ if(playing){startAt=context.currentTime+.025;source=playBuffer(render[selected],true,0,startAt);frame()}else{silence();draw();$('#meter').textContent='8 kick hits'}
+ $('#play').textContent=playing?'Ⅱ   Stop':'▶   Play loop'
+};
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>choose(+b.dataset.k));
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=async()=>{await init();playBuffer(kick(selected,+b.dataset.v),false);$('#meter').textContent='Velocity '+b.dataset.v});
+$('#keep').onclick=()=>{if(selected!==saved){historyStack.push(saved);saved=selected;choose(saved,'B4 now uses '+labels[saved]+' for this session. Timing and velocity unchanged.')}};
+$('#undo').onclick=()=>{if(historyStack.length)choose(saved=historyStack.pop(),'Restored '+labels[saved]+' on B4.')};
+
+
+const canvas=$('#wave'),ctx=canvas.getContext('2d');
+function draw(){
+ let w=canvas.width=canvas.clientWidth*2,h=canvas.height=canvas.clientHeight*2;
+ const data=render[selected], step=Math.ceil(data.length/w);
+ for(let i=0;i<32;i++){ctx.fillStyle=i%4?'#2b3337':'#4c555a';ctx.fillRect(w*i/32,0,2,h)}
+ ctx.fillStyle='#8fdfc7';
+ for(let x=0;x<w;x++){
+  let peak=0;let n=Math.floor(x*data.length/w);
+  for(let i=n;i<Math.min(n+step,data.length);i++)peak=Math.max(peak,Math.abs(data[i]));
+  ctx.fillRect(x,h/2-peak*h*.8,1,1+peak*h*1.6)
+ }
+ if(playing){
+  let pos=Math.max(0,context.currentTime-startAt)%period;
+  ctx.fillStyle='#ffbe7a';ctx.fillRect(pos*w/period,0,4,h);
+  let hit=notes.filter(n=>n[0]*grid<=pos).pop();if(hit)$('#meter').textContent='Velocity '+hit[1]
+ }
+}
+function frame(){if(playing){draw();requestAnimationFrame(frame)}}
+window.addEventListener('resize',draw);draw();
+function midi(){
+ const vl=n=>n<128?[n]:[128|(n>>7),n&127];
+ const events=[0,255,81,3,9,137,104,0,255,88,4,4,2,24,8]; // 625000 µs per quarter
+ let tick=0;
+ for(let [step,v] of notes){
+  events.push(...vl(step*120-tick),153,36,v,60,137,36,0);tick=step*120+60;
+ }
+ events.push(...vl(3840-tick),255,47,0);
+ return new Uint8Array([77,84,104,100,0,0,0,6,0,0,0,1,1,224,77,84,114,107,0,0,0,events.length,...events])
+}
+$('#export').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([midi()],{type:'audio/midi'}));a.download='B4-performance.mid';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ status('MIDI: 8 notes on drum channel 10, note 36. B4 is a pad label, not a pitch.')
+}
+// Local fixture only. The port never requests MIDI access.
+let fixturePort, routed = 0;
+function makeLearner(){return observePad({onHit:({velocity})=>{
+ routed++;
+ playBuffer(kick(selected,velocity),false);
+ $('#meter').textContent='Velocity '+velocity
+}})}
+let learner=makeLearner();
+function feed(extra=''){
+ const state=learner.snapshot();
+ $('#feedback').textContent=(state.mapped?'Mapped':'Unmapped')+' · '+(extra||state.reason);
+}
+function connectFixture(){
+ fixturePort=Object.assign(new EventTarget(),{id:'sim-1',type:'input',state:'connected',connection:'open'});
+ learner.attach(fixturePort);
+ feed();
+}
+function tapFixture(note,v){
+ for(const velocity of [v,0]){
+   fixturePort.dispatchEvent(Object.assign(new Event('midimessage'),{data:new Uint8Array([145,note,velocity])}))
+ }
+}
+connectFixture();
+$('#learn').onclick=()=>{learner.detach();learner=makeLearner();connectFixture();learner.begin();feed()};
+$('#replug').onclick=()=>{
+ fixturePort.state='disconnected';fixturePort.dispatchEvent(new Event('statechange'));
+ connectFixture();feed('Reconnected. Learn B4 again.')
+};
+$('#conflict').onclick=()=>{
+ learner.begin();
+ for(const v of [20,120,55])tapFixture(61,v);
+ feed(learner.snapshot().reason+'. Learn again with a fresh simulated map.')
+};
+for(const [id,n,v] of [['soft',61,26],['hard',61,115],['other',62,71]]){
+ $('#'+id).onclick=async()=>{
+   const port=fixturePort;
+   await init();
+   if(port!==fixturePort)return;
+   const before=routed, wasMapped=learner.snapshot().mapped;
+   tapFixture(n,v);
+   feed(routed>before?'B4 · Velocity '+v:wasMapped&&learner.snapshot().mapped?'B3 left unchanged':'')
+ }
+}
+</script><script src="route-plan.js"></script><script src="routing-ui.js"></script><script src="intent.js"></script><script src="propose.js"></script></body></html>

@@ -1,0 +1,135 @@
+{
+  "midi_sha256": "a589641e9a6547515477af973bddd603e8b1e788fe5b3e47304642ef7ce30cda",
+  "rate": 44100,
+  "frames": 220500,
+  "nominal_start_samples": [
+    0,
+    20672,
+    48234,
+    68906,
+    110250,
+    130922,
+    151594,
+    186047
+  ],
+  "velocities": [
+    108,
+    49,
+    86,
+    118,
+    101,
+    36,
+    78,
+    124
+  ],
+  "variants": {
+    "A-original": {
+      "first_nonzero_offsets": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "first_100ms_rms": [
+        7296.28,
+        3683.16,
+        5958.96,
+        7915.46,
+        6867.56,
+        2841.47,
+        5475.66,
+        8290.05
+      ],
+      "attack_5ms_rms": [
+        7340.67,
+        4206.05,
+        6278.59,
+        7814.56,
+        7008.18,
+        3350.21,
+        5868.94,
+        8095.8
+      ],
+      "end_silence_frames": 14167,
+      "peak": 18494,
+      "wav_sha256": "840f5772f77bd80cb91fad13d2005fa25d624d1426736cb6a6bc08b246748863",
+      "negative_control": "hit 4 onset differs by 442 samples"
+    },
+    "B-steadier": {
+      "first_nonzero_offsets": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "first_100ms_rms": [
+        7314.15,
+        3687.44,
+        5978.65,
+        7920.19,
+        6889.87,
+        2847.13,
+        5490.29,
+        8284.13
+      ],
+      "attack_5ms_rms": [
+        10782.45,
+        5525.87,
+        8869.9,
+        11639.55,
+        10178.25,
+        4281.98,
+        8163.3,
+        12150.58
+      ],
+      "end_silence_frames": 14167,
+      "peak": 18143,
+      "wav_sha256": "c1928215335ad6cfa088ad0c296ff0aa08e7a237dccf69ec14dcbd329ec07189",
+      "negative_control": "hit 4 onset differs by 442 samples"
+    },
+    "C-softer": {
+      "first_nonzero_offsets": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "first_100ms_rms": [
+        6465.56,
+        3232.61,
+        5261.92,
+        7027.2,
+        6078.27,
+        2486.37,
+        4829.66,
+        7367.94
+      ],
+      "attack_5ms_rms": [
+        2026.37,
+        1226.75,
+        1764.68,
+        2137.58,
+        1946.01,
+        991.51,
+        1660.99,
+        2202.46
+      ],
+      "end_silence_frames": 14167,
+      "peak": 13693,
+      "wav_sha256": "04662ff3d17f7ddae6425c5b3e31a52d6908e0224596280114fc5ff039477d68",
+      "negative_control": "hit 4 onset differs by 442 samples"
+    }
+  }
+}

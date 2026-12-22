@@ -1,0 +1,32 @@
+{
+  "detector_sha256": "163d1ed21f8414e6241970d3ca72cd46e78872f9373a5c5cd033f4de3d33ba9d",
+  "pairs": {
+    "14c4070b4673e3d56f6d63bb9086b119de39138cfcfe5b5d09239d06afa62bc7": {
+      "pass_length": 220500,
+      "prediction": {
+        "end_exclusive": 96082,
+        "first_active_a": 68907,
+        "first_active_b": 75798,
+        "first_difference": 68907,
+        "frames": 6891,
+        "ms": 156.258503,
+        "removal_ratios": [
+          1.00326,
+          1.00179
+        ],
+        "verdict": "shift"
+      },
+      "rate": 44100
+    },
+    "de2c14d9d46520ae477c9d5ddad64866ed62d57b427b04825629a4cfaa3c6b8e": {
+      "pass_length": 220500,
+      "prediction": {
+        "end_exclusive": 89191,
+        "first_difference": 68907,
+        "reason": "nonzero total residual",
+        "verdict": "no_exact_shift"
+      },
+      "rate": 44100
+    }
+  }
+}

@@ -1,0 +1,166 @@
+-- Run with texlua mock.lua.test from this directory. No REAPER or device access.
+assert(not reaper,"For offline tests only")
+local source=assert(loadfile("Wednesday.lua"))
+local function noop() end
+local function zero() return 0 end
+local function yes() return true end
+local function no() return false end
+local function csv()
+  local text="pad,channel,note\r\n"
+  for i=1,16 do text=text..i..","..(1+(i-1)//8)..","..(36+(i-1)%8).."\r\n" end
+  return text
+end
+local labels={[2]="Min vol",[3]="Note range start",[4]="Note range end",[5]="Pitch start",[6]="Pitch end",[9]="Attack",[11]="Obey note-offs",[12]="Loop"}
+local function run(opts)
+  opts=opts or {}
+  local history,tracks,cb,clock,revision,port,active,undo={}, {}, nil, 0, 0, 4, 1, ""
+  local device="Maschine MK3 Virtual Input"
+  local stats={tracks=tracks,insertions=0,blocks=0,ends=0,prompts=0}
+  local function push(status,n,v,dev,age)
+    table.insert(history,1,{#history+1,string.char(status,n,v),age or -23,dev or port})
+  end
+  push(144,75,127)
+  local function step()
+    if cb then local next=cb cb=nil clock=clock+0.05 next() end
+  end
+  gfx={init=noop,update=noop,quit=noop,set=noop,setfont=noop,drawstr=noop,rect=noop,
+       getchar=function() return opts.cancel and 27 or 0 end}
+  local realopen=io.open
+  io.open=function(path,mode)
+    assert(mode=="rb")
+    if path=="map.csv" then return {read=function() return opts.csv end,close=noop} end
+    assert(path:match("^/demo/kit/%d%d%.wav$"),path)
+    if opts.missing and path:match('11.wav') then return nil end
+    if opts.real then return realopen(path:gsub("^/demo/","../"),"rb") end
+    local header="RIFF"..string.pack("<I4",40).."WAVEfmt "..string.pack("<I4I2I2I4I4I2I2",16,1,2,44100,176400,4,16).."data"..string.pack("<I4",4)
+    return {read=function() return header end,close=noop,seek=function() return opts.truncated and 47 or 48 end}
+  end
+  reaper={
+    defer=function(fn) assert(not cb) cb=fn end,
+    EnumProjects=function() return active,opts.saved and "original.rpp" or "" end,
+    GetProjectStateChangeCount=function() return revision end,
+    GetPlayStateEx=function() return opts.play and 1 or 0 end,
+    CountTracks=function() return #tracks+(opts.full and 1 or 0) end,
+    IsProjectDirty=zero,CountProjectMarkers=zero,CountTempoTimeSigMarkers=zero,
+    GetMasterTrack=function() return {I_MIDIHWOUT=-1} end,
+    GetMediaTrackInfo_Value=function(t,k) return t[k] end,
+    SetMediaTrackInfo_Value=function(t,k,v) t[k]=v return true end,
+    TrackFX_GetCount=zero,TrackFX_GetRecCount=zero,
+    get_action_context=function() return false,"/demo/native/Wednesday.lua" end,
+    ShowMessageBox=function(text,title,kind)
+      if kind==3 then return opts.csv and 7 or 6 end
+      if kind==4 then
+        stats.prompts=stats.prompts+1
+        if opts.switched then active=2 end
+        if opts.expired then clock=clock+62 end
+        return opts.no and 7 or 6
+      end
+      stats.msg=text
+      return 1
+    end,
+    GetUserFileNameForRead=function() return true,"map.csv" end,
+    GetAudioDeviceInfo=function() return true,"48000" end,
+    time_precise=function() return clock end,
+    MIDI_GetRecentInputEvent=function(i)
+      if not history[i+1] then return 0,"",0,0 end
+      return table.unpack(history[i+1])
+    end,
+    GetNumMIDIInputs=function() return 6 end,
+    GetMIDIInputNameNoAlias=function(i) return i==port,device end,
+    Undo_BeginBlock2=function() stats.blocks=stats.blocks+1 end,
+    Undo_EndBlock2=function(_,label) stats.ends=stats.ends+1 undo=label end,
+    Undo_CanUndo2=function() return undo end,
+    InsertTrackInProject=function(p,i,flags)
+      assert(p==1 and i==#tracks and flags==0)
+      stats.insertions=stats.insertions+1
+      table.insert(tracks,{I_MIDIHWOUT=-1,sends={},params={}})
+    end,
+    GetTrack=function(p,i) return tracks[i+1] end,
+    ValidatePtr2=function(_,t) return t==tracks[#tracks] end,
+    DeleteTrack=function(t) assert(t==table.remove(tracks)) end,
+    GetTrackNumSends=function(t,cat) if cat==1 then return 0 end return #t.sends end,
+    GetSetMediaTrackInfo_String=function(t,_,name) t.name=name return true end,
+    TrackFX_AddByName=function() if opts.noFX and #tracks==5 then return -1 end return 0 end,
+    TrackFX_GetFXName=function() return true,"VSTi: ReaSamplOmatic5000 (Cockos)" end,
+    TrackFX_GetEnabled=yes,TrackFX_GetOffline=no,
+    TrackFX_SetNamedConfigParm=function(t,_,k,v) t[k]=v return true end,
+    TrackFX_GetNamedConfigParm=function(t,_,k) return t[k]~=nil,t[k] end,
+    TrackFX_GetParamName=function(t,_,i) return true,labels[i] end,
+    TrackFX_SetParamNormalized=function(t,_,i,v) t.params[i]=v return true end,
+    TrackFX_GetParamNormalized=function(t,_,i) return t.params[i] end,
+    CreateTrackSend=function(src,dest) table.insert(src.sends,{dest=dest}) return #src.sends-1 end,
+    SetTrackSendInfo_Value=function(t,cat,i,k,v) t.sends[i+1][k]=v return true end,
+    GetTrackSendInfo_Value=function(t,cat,i,k) return t.sends[i+1][k] end,
+    TrackList_AdjustWindows=noop,UpdateArrange=noop
+  }
+  source()
+  step()
+  step() -- pre-existing note must not be learned
+  push(144,35,0)
+  push(128,35,20)
+  step()
+  for i=1,16 do
+    if i==2 then
+      if opts.stale then revision=1 end
+      if opts.unplug then device="Other device" end
+      if opts.multi then push(144,78,90) end
+      if opts.gap then history={} end
+    end
+    push(144+(i-1)//8,opts.real and 48 or opts.duplicate and 36 or 36+(i-1)%8,
+         i==1 and 1 or 127,(i==2 and opts.other) or port,opts.old and -25000 or -1)
+    step()
+  end
+  io.open=realopen
+  assert(not cb,"Unexpected learning still active")
+  return stats
+end
+local n=0
+local function pass(name)
+  print("PASS "..name)
+  n=n+1
+end
+for _,via in ipairs({"learn","csv"}) do
+  local s=run(via=="csv" and {csv=csv()} or {})
+  assert(#s.tracks==17 and s.blocks==1 and s.ends==1 and s.prompts==1 and s.msg:match("Undo once"),s.msg)
+  local input=s.tracks[1]
+  assert(input.I_RECINPUT==4096+4*32 and input.I_RECARM==1 and input.I_RECMON==1 and input.B_MAINSEND==0)
+  for i=1,16 do
+    local t,link=s.tracks[i+1],input.sends[i]
+    assert(link.dest==t and link.I_SRCCHAN==-1 and link.I_MIDIFLAGS==1+(i-1)//8)
+    assert(t.I_RECARM==0 and t.I_RECINPUT==-1 and t.B_MAINSEND==1 and t.I_MIDIHWOUT==-1)
+    assert(t.FILE0==string.format("/demo/kit/%02d.wav",i) and t.DONE=="")
+    assert(t.params[3]==(36+(i-1)%8)/127 and t.params[4]==t.params[3] and t.params[2]==0)
+  end
+  pass(via.." • 16 verified note/file/send pairs, 1 armed input, 1 undo block")
+end
+local cases={
+  {"saved",true,"empty"},{"play",true,"empty"},{"full",true,"empty"},{"missing",true,"WAV"},{"truncated",true,"WAV"},
+  {"duplicate",true,"already learned"},{"multi",true,"together"},{"old",true,"Stale"},
+  {"other",5,"Wrong input"},{"other",65540,"Wrong input"},{"stale",true,"empty"},
+  {"unplug",true,"Expected a present"},{"gap",true,"history changed"},
+  {"switched",true,"empty"},{"expired",true,"expired"},{"no",true},{"cancel",true},
+  {"csv",csv():gsub("1,1,36","1,1,31"),"differs"},
+  {"csv",csv():gsub("2,1,37","2,1,36"),"unique"},
+  {"csv",csv():gsub("2,1,37","2,17,37"),"unique"},
+  {"csv",csv().."17,1,44","unique"}
+}
+for _,c in ipairs(cases) do
+  local s=run({[c[1]]=c[2]})
+  assert(s.insertions==0 and s.blocks==0 and (not c[3] or s.msg:find(c[3],1,true)),s.msg)
+  pass(c[1].." • "..(c[3] or "cancelled").." • zero writes")
+end
+local s=run{noFX=true}
+assert(s.insertions==5 and #s.tracks==0 and s.blocks==1 and s.ends==1 and s.msg:find("unavailable"),s.msg)
+pass("missing sampler at track 5 • rolled back owned tracks")
+if arg[1]=="--kit" then
+  local f=assert(io.open("../checks/Pad-map.csv","rb"))
+  local payload=f:read("*a")
+  f:close()
+  s=run{real=true,csv=payload}
+  assert(#s.tracks==17 and s.msg:match("Undo once"),s.msg)
+  for i=1,16 do
+    assert(s.tracks[i+1].params[3]==(47+i)/127 and s.tracks[1].sends[i].I_MIDIFLAGS==1)
+  end
+  pass("actual browser fixture CSV (channel 1, 48 to 63) and all 16 supplied WAV headers")
+end
+print(n.." tests passed in ".._VERSION.." with simulated REAPER and MIDI")

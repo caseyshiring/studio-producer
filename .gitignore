@@ -1,0 +1,11 @@
+.DS_Store
+.agents/
+__pycache__/
+node_modules/
+Assistant/Session.txt
+Assistant/Proposal.txt
+*.rpp-bak
+*.RPP-bak
+*.reapeaks
+Chat/Selection.json
+Chat/Proposal.json

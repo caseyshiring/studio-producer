@@ -1,0 +1,84 @@
+STUDIO PRODUCER   /   Mac preview 0.2
+
+Start with the speakers low. Unzip and move this whole folder to Documents.
+Open Start Here.html in Chrome. No account or installation needed for the two
+example edits. The browser does not send audio anywhere.
+
+1   HEAR THE DIFFERENCE
+
+Try 35 ms later, then Hear A / B. Listen to the fourth kick. A plays the
+current take, B shifts just that clip. Keep or discard. Undo reverses a keep.
+Save REAPER project exports the kept mix. A new ZIP contains Review.RPP and
+Audio. Keep them together. Exported track faders include the preview trim. Turn down
+before playing a project in REAPER.
+
+To use your own tracks, export aligned, standard 16 or 24 bit PCM WAV files
+with the same start. Up to six tracks, one minute each, 48 MB combined.
+Each imported file is one clip. Moving it shifts the entire recording.
+Audio stays local. A saved ZIP includes the original WAVs and their metadata.
+Treat a ZIP containing your band recordings as private. The project uses a
+96 BPM reference grid for WAV files. Take Room imports retain their tempo. Playback follows seconds, with no tempo detection.
+Changes stay in the tab until you save. Reloading loses them.
+
+2   ASK IN YOUR OWN WORDS
+
+Open just the Chat folder in Codex. Choose Link Codex chat on the desk
+and grant access only to that same folder. Select a clip. Type or dictate
+your request in Codex. Talk about the musical result. For example, ask
+for a relaxed backbeat in a small room while preserving your dynamics.
+Compare the suggestion in the desk. Keep or discard it. Your agent reads
+the selected clip settings and writes a proposal. It does not hear audio.
+Disconnect when you finish. The files stay in Chat. One desk per folder.
+
+Two Macs or no folder access
+Expand Use ChatGPT or a second Mac. Enter the request and copy the brief
+into your existing chat. Paste the JSON answer back and choose Preview.
+Use your own account and check your plan. Keep the studio Mac in charge
+of the take. Only exchange the brief and reply. No audio transfer is needed.
+
+Record pads
+Open Take Room drums. Set the tempo, choose Record, wait for four clicks
+and play. Stop, then Save take. Back at the desk, choose Open Take Room
+file and select Take.json. Keep the original file for further MIDI edits.
+Use the hit menu for overlapping strikes. The desk can load up to 96 MB
+of rendered hits. Dry kicks and snares have extra sound choices.
+For the optional MK3 step, see band/README.md and band/native/README.md.
+
+3   OPTIONAL  /  DIRECTLY IN REAPER 7 WITH CODEX ON ONE MAC
+
+This experimental action has passed simulated checks only. Use the included
+demo or a disposable copy. Never try it during recording or on the only copy.
+Keep Assistant separate from private recordings. Codex can read the folder
+you give it. The action writes track numbers, levels, item counts, selected
+clip positions and results there. It does not copy audio, file paths or names
+into its normal session summary. Review the script before loading it.
+
+Open band/demo/Band.RPP in REAPER. Leave the Audio folder beside it. Stop playback.
+Select the fourth clip on the first track. In Codex, open just the Assistant
+folder as a project. Start a new chat there.
+
+In REAPER open Actions, Show action list, Main. Choose New action, Load
+ReaScript and select Studio Producer.lua inside Assistant. This adds an entry
+to the actions list. Run that action once for each change. It waits silently
+up to five minutes. Leave playback stopped and the selection unchanged.
+
+Tell Codex “Use the studio instructions. Move my selected item 35 ms later.”
+Codex reads Session.txt and writes one proposal. Review the target and values
+in REAPER. Choose No to cancel or Yes to change the project. Press Play to listen.
+Stop and use Edit / Undo to revert immediately if you prefer the original.
+Ask Codex to check the receipt for the applied value. The action never plays,
+records, saves, uploads, or changes device settings. Quit without saving
+to preserve the demo. Remove the action in the action list when done.
+
+Other examples
+  Turn track 2 down 2 dB.
+  Lower only the selected clip by 3 dB.
+
+One action per request. Use unarmed tracks without envelopes and one
+unlocked, ungrouped audio item. Maximum 64 tracks and 128 items per target
+track. A movement changes the whole item, including a MIDI item. It does
+not move individual notes within one item. Check for overlaps by ear.
+Timing is limited to 250 ms. Gain changes are limited to 6 dB per request
+and a final setting at or below 0 dB. The action cannot judge the mix.
+If a request expires or the project changes, check the session before
+running again. A browser reply code cannot operate the REAPER action.

@@ -1,0 +1,414 @@
+<REAPER_PROJECT 0.1 "7.0" 0
+  TEMPO 96 4 4
+  ITEMMIX 1
+  SELECTION 0 5
+  SELECTION2 0 5
+  <TRACK
+    NAME "Pad 01"
+    MAINSEND 1 0
+    <ITEM
+      POSITION 0
+      LENGTH 0.68
+      LOOP 0
+      MIXFLAG 1
+      FADEIN 1 0 0
+      FADEOUT 1 0 0
+      NAME "Pad 01 - Hit 1"
+      VOLPAN 1 0 1 -1
+      SOFFS 0
+      <SOURCE WAVE
+        FILE "Audio/Pad-01-Hit-00001.wav"
+      >
+    >
+    <ITEM
+      POSITION 0.46875
+      LENGTH 0.68
+      LOOP 0
+      MIXFLAG 1
+      FADEIN 1 0 0
+      FADEOUT 1 0 0
+      NAME "Pad 01 - Hit 2"
+      VOLPAN 1 0 1 -1
+      SOFFS 0
+      <SOURCE WAVE
+        FILE "Audio/Pad-01-Hit-00002.wav"
+      >
+    >
+    <ITEM
+      POSITION 1.09375
+      LENGTH 0.68
+      LOOP 0
+      MIXFLAG 1
+      FADEIN 1 0 0
+      FADEOUT 1 0 0
+      NAME "Pad 01 - Hit 3"
+      VOLPAN 1 0 1 -1
+      SOFFS 0
+      <SOURCE WAVE
+        FILE "Audio/Pad-01-Hit-00003.wav"
+      >
+    >
+    <ITEM
+      POSITION 1.5625
+      LENGTH 0.68
+      LOOP 0
+      MIXFLAG 1
+      FADEIN 1 0 0
+      FADEOUT 1 0 0
+      NAME "Pad 01 - Hit 4"
+      VOLPAN 1 0 1 -1
+      SOFFS 0
+      <SOURCE WAVE
+        FILE "Audio/Pad-01-Hit-00004.wav"
+      >
+    >
+    <ITEM
+      POSITION 2.5
+      LENGTH 0.68
+      LOOP 0
+      MIXFLAG 1
+      FADEIN 1 0 0
+      FADEOUT 1 0 0
+      NAME "Pad 01 - Hit 5"
+      VOLPAN 1 0 1 -1
+      SOFFS 0
+      <SOURCE WAVE
+        FILE "Audio/Pad-01-Hit-00005.wav"
+      >
+    >
+    <ITEM
+      POSITION 2.96875
+      LENGTH 0.68
+      LOOP 0
+      MIXFLAG 1
+      FADEIN 1 0 0
+      FADEOUT 1 0 0
+      NAME "Pad 01 - Hit 6"
+      VOLPAN 1 0 1 -1
+      SOFFS 0
+      <SOURCE WAVE
+        FILE "Audio/Pad-01-Hit-00006.wav"
+      >
+    >
+    <ITEM
+      POSITION 3.4375
+      LENGTH 0.68
+      LOOP 0
+      MIXFLAG 1
+      FADEIN 1 0 0
+      FADEOUT 1 0 0
+      NAME "Pad 01 - Hit 7"
+      VOLPAN 1 0 1 -1
+      SOFFS 0
+      <SOURCE WAVE
+        FILE "Audio/Pad-01-Hit-00007.wav"
+      >
+    >
+    <ITEM
+      POSITION 4.21875
+      LENGTH 0.68
+      LOOP 0
+      MIXFLAG 1
+      FADEIN 1 0 0
+      FADEOUT 1 0 0
+      NAME "Pad 01 - Hit 8"
+      VOLPAN 1 0 1 -1
+      SOFFS 0
+      <SOURCE WAVE
+        FILE "Audio/Pad-01-Hit-00008.wav"
+      >
+    >
+  >
+  <TRACK
+    NAME "Pad 02"
+    MAINSEND 1 0
+    <ITEM
+      POSITION 0.625
+      LENGTH 0.42
+      LOOP 0
+      MIXFLAG 1
+      FADEIN 1 0 0
+      FADEOUT 1 0 0
+      NAME "Pad 02 - Hit 9"
+      VOLPAN 1 0 1 -1
+      SOFFS 0
+      <SOURCE WAVE
+        FILE "Audio/Pad-02-Hit-00009.wav"
+      >
+    >
+    <ITEM
+      POSITION 1.875
+      LENGTH 0.42
+      LOOP 0
+      MIXFLAG 1
+      FADEIN 1 0 0
+      FADEOUT 1 0 0
+      NAME "Pad 02 - Hit 10"
+      VOLPAN 1 0 1 -1
+      SOFFS 0
+      <SOURCE WAVE
+        FILE "Audio/Pad-02-Hit-00010.wav"
+      >
+    >
+    <ITEM
+      POSITION 3.125
+      LENGTH 0.42
+      LOOP 0
+      MIXFLAG 1
+      FADEIN 1 0 0
+      FADEOUT 1 0 0
+      NAME "Pad 02 - Hit 11"
+      VOLPAN 1 0 1 -1
+      SOFFS 0
+      <SOURCE WAVE
+        FILE "Audio/Pad-02-Hit-00011.wav"
+      >
+    >
+    <ITEM
+      POSITION 4.375
+      LENGTH 0.42
+      LOOP 0
+      MIXFLAG 1
+      FADEIN 1 0 0
+      FADEOUT 1 0 0
+      NAME "Pad 02 - Hit 12"
+      VOLPAN 1 0 1 -1
+      SOFFS 0
+      <SOURCE WAVE
+        FILE "Audio/Pad-02-Hit-00012.wav"
+      >
+    >
+  >
+  <TRACK
+    NAME "Pad 03"
+    MAINSEND 1 0
+    <ITEM
+      POSITION 0
+      LENGTH 0.14
+      LOOP 0
+      MIXFLAG 1
+      FADEIN 1 0 0
+      FADEOUT 1 0 0
+      NAME "Pad 03 - Hit 13"
+      VOLPAN 1 0 1 -1
+      SOFFS 0
+      <SOURCE WAVE
+        FILE "Audio/Pad-03-Hit-00013.wav"
+      >
+    >
+    <ITEM
+      POSITION 0.3125
+      LENGTH 0.14
+      LOOP 0
+      MIXFLAG 1
+      FADEIN 1 0 0
+      FADEOUT 1 0 0
+      NAME "Pad 03 - Hit 14"
+      VOLPAN 1 0 1 -1
+      SOFFS 0
+      <SOURCE WAVE
+        FILE "Audio/Pad-03-Hit-00014.wav"
+      >
+    >
+    <ITEM
+      POSITION 0.625
+      LENGTH 0.14
+      LOOP 0
+      MIXFLAG 1
+      FADEIN 1 0 0
+      FADEOUT 1 0 0
+      NAME "Pad 03 - Hit 15"
+      VOLPAN 1 0 1 -1
+      SOFFS 0
+      <SOURCE WAVE
+        FILE "Audio/Pad-03-Hit-00015.wav"
+      >
+    >
+    <ITEM
+      POSITION 0.9375
+      LENGTH 0.14
+      LOOP 0
+      MIXFLAG 1
+      FADEIN 1 0 0
+      FADEOUT 1 0 0
+      NAME "Pad 03 - Hit 16"
+      VOLPAN 1 0 1 -1
+      SOFFS 0
+      <SOURCE WAVE
+        FILE "Audio/Pad-03-Hit-00016.wav"
+      >
+    >
+    <ITEM
+      POSITION 1.25
+      LENGTH 0.14
+      LOOP 0
+      MIXFLAG 1
+      FADEIN 1 0 0
+      FADEOUT 1 0 0
+      NAME "Pad 03 - Hit 17"
+      VOLPAN 1 0 1 -1
+      SOFFS 0
+      <SOURCE WAVE
+        FILE "Audio/Pad-03-Hit-00017.wav"
+      >
+    >
+    <ITEM
+      POSITION 1.5625
+      LENGTH 0.14
+      LOOP 0
+      MIXFLAG 1
+      FADEIN 1 0 0
+      FADEOUT 1 0 0
+      NAME "Pad 03 - Hit 18"
+      VOLPAN 1 0 1 -1
+      SOFFS 0
+      <SOURCE WAVE
+        FILE "Audio/Pad-03-Hit-00018.wav"
+      >
+    >
+    <ITEM
+      POSITION 1.875
+      LENGTH 0.14
+      LOOP 0
+      MIXFLAG 1
+      FADEIN 1 0 0
+      FADEOUT 1 0 0
+      NAME "Pad 03 - Hit 19"
+      VOLPAN 1 0 1 -1
+      SOFFS 0
+      <SOURCE WAVE
+        FILE "Audio/Pad-03-Hit-00019.wav"
+      >
+    >
+    <ITEM
+      POSITION 2.1875
+      LENGTH 0.14
+      LOOP 0
+      MIXFLAG 1
+      FADEIN 1 0 0
+      FADEOUT 1 0 0
+      NAME "Pad 03 - Hit 20"
+      VOLPAN 1 0 1 -1
+      SOFFS 0
+      <SOURCE WAVE
+        FILE "Audio/Pad-03-Hit-00020.wav"
+      >
+    >
+    <ITEM
+      POSITION 2.5
+      LENGTH 0.14
+      LOOP 0
+      MIXFLAG 1
+      FADEIN 1 0 0
+      FADEOUT 1 0 0
+      NAME "Pad 03 - Hit 21"
+      VOLPAN 1 0 1 -1
+      SOFFS 0
+      <SOURCE WAVE
+        FILE "Audio/Pad-03-Hit-00021.wav"
+      >
+    >
+    <ITEM
+      POSITION 2.8125
+      LENGTH 0.14
+      LOOP 0
+      MIXFLAG 1
+      FADEIN 1 0 0
+      FADEOUT 1 0 0
+      NAME "Pad 03 - Hit 22"
+      VOLPAN 1 0 1 -1
+      SOFFS 0
+      <SOURCE WAVE
+        FILE "Audio/Pad-03-Hit-00022.wav"
+      >
+    >
+    <ITEM
+      POSITION 3.125
+      LENGTH 0.14
+      LOOP 0
+      MIXFLAG 1
+      FADEIN 1 0 0
+      FADEOUT 1 0 0
+      NAME "Pad 03 - Hit 23"
+      VOLPAN 1 0 1 -1
+      SOFFS 0
+      <SOURCE WAVE
+        FILE "Audio/Pad-03-Hit-00023.wav"
+      >
+    >
+    <ITEM
+      POSITION 3.4375
+      LENGTH 0.14
+      LOOP 0
+      MIXFLAG 1
+      FADEIN 1 0 0
+      FADEOUT 1 0 0
+      NAME "Pad 03 - Hit 24"
+      VOLPAN 1 0 1 -1
+      SOFFS 0
+      <SOURCE WAVE
+        FILE "Audio/Pad-03-Hit-00024.wav"
+      >
+    >
+    <ITEM
+      POSITION 3.75
+      LENGTH 0.14
+      LOOP 0
+      MIXFLAG 1
+      FADEIN 1 0 0
+      FADEOUT 1 0 0
+      NAME "Pad 03 - Hit 25"
+      VOLPAN 1 0 1 -1
+      SOFFS 0
+      <SOURCE WAVE
+        FILE "Audio/Pad-03-Hit-00025.wav"
+      >
+    >
+    <ITEM
+      POSITION 4.0625
+      LENGTH 0.14
+      LOOP 0
+      MIXFLAG 1
+      FADEIN 1 0 0
+      FADEOUT 1 0 0
+      NAME "Pad 03 - Hit 26"
+      VOLPAN 1 0 1 -1
+      SOFFS 0
+      <SOURCE WAVE
+        FILE "Audio/Pad-03-Hit-00026.wav"
+      >
+    >
+    <ITEM
+      POSITION 4.375
+      LENGTH 0.14
+      LOOP 0
+      MIXFLAG 1
+      FADEIN 1 0 0
+      FADEOUT 1 0 0
+      NAME "Pad 03 - Hit 27"
+      VOLPAN 1 0 1 -1
+      SOFFS 0
+      <SOURCE WAVE
+        FILE "Audio/Pad-03-Hit-00027.wav"
+      >
+    >
+  >
+  <TRACK
+    NAME "Pad 04"
+    MAINSEND 1 0
+    <ITEM
+      POSITION 4.6875
+      LENGTH 0.68
+      LOOP 0
+      MIXFLAG 1
+      FADEIN 1 0 0
+      FADEOUT 1 0 0
+      NAME "Pad 04 - Hit 28"
+      VOLPAN 1 0 1 -1
+      SOFFS 0
+      <SOURCE WAVE
+        FILE "Audio/Pad-04-Hit-00028.wav"
+      >
+    >
+  >
+>

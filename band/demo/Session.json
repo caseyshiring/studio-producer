@@ -1,0 +1,286 @@
+{
+  "bpm": 96,
+  "beats": 8,
+  "hits": [
+    {
+      "id": "f7538811-33e7-4af4-a8b0-77735bb455fc",
+      "pad": 0,
+      "sound": 0,
+      "beat": 0,
+      "velocity": 108,
+      "volume": 1,
+      "pan": 0,
+      "fx": "dry"
+    },
+    {
+      "id": "4f7f03af-f468-46e1-82d2-d65dd7ddc83a",
+      "pad": 0,
+      "sound": 0,
+      "beat": 0.75,
+      "velocity": 49,
+      "volume": 1,
+      "pan": 0,
+      "fx": "dry"
+    },
+    {
+      "id": "348e2c84-b16a-42c2-a84a-09cc08ff592f",
+      "pad": 0,
+      "sound": 0,
+      "beat": 1.75,
+      "velocity": 86,
+      "volume": 1,
+      "pan": 0,
+      "fx": "dry"
+    },
+    {
+      "id": "d83cc54c-bbf3-466a-8767-dd2d8fdb5601",
+      "pad": 0,
+      "sound": 0,
+      "beat": 2.5,
+      "velocity": 118,
+      "volume": 1,
+      "pan": 0,
+      "fx": "dry"
+    },
+    {
+      "id": "3ad4e0a8-1ae3-411e-b8ea-3ee5e0047577",
+      "pad": 0,
+      "sound": 0,
+      "beat": 4,
+      "velocity": 101,
+      "volume": 1,
+      "pan": 0,
+      "fx": "dry"
+    },
+    {
+      "id": "e0fa9270-43f5-437e-b9e1-3f8549aa73b2",
+      "pad": 0,
+      "sound": 0,
+      "beat": 4.75,
+      "velocity": 36,
+      "volume": 1,
+      "pan": 0,
+      "fx": "dry"
+    },
+    {
+      "id": "ebdcffe1-f236-4760-8b79-53b26f7fe1be",
+      "pad": 0,
+      "sound": 0,
+      "beat": 5.5,
+      "velocity": 78,
+      "volume": 1,
+      "pan": 0,
+      "fx": "dry"
+    },
+    {
+      "id": "0ee95f17-d5dd-4fed-ae5b-db3c72ea88a6",
+      "pad": 0,
+      "sound": 0,
+      "beat": 6.75,
+      "velocity": 124,
+      "volume": 1,
+      "pan": 0,
+      "fx": "dry"
+    },
+    {
+      "id": "4d97d1d6-9b15-466b-ba5f-c6c3adbd8895",
+      "pad": 1,
+      "sound": 1,
+      "beat": 1,
+      "velocity": 105,
+      "volume": 1,
+      "pan": 0,
+      "fx": "dry"
+    },
+    {
+      "id": "88693117-91b4-44d7-8c59-6585713a43fc",
+      "pad": 1,
+      "sound": 1,
+      "beat": 3,
+      "velocity": 105,
+      "volume": 1,
+      "pan": 0,
+      "fx": "dry"
+    },
+    {
+      "id": "8427112d-44e6-4764-9adf-20efc514b520",
+      "pad": 1,
+      "sound": 1,
+      "beat": 5,
+      "velocity": 105,
+      "volume": 1,
+      "pan": 0,
+      "fx": "dry"
+    },
+    {
+      "id": "23d34b76-be8f-4b2a-84cd-8465b0648ec9",
+      "pad": 1,
+      "sound": 1,
+      "beat": 7,
+      "velocity": 105,
+      "volume": 1,
+      "pan": 0,
+      "fx": "dry"
+    },
+    {
+      "id": "243677f3-59a7-406f-a469-5ed6e3fc2acd",
+      "pad": 2,
+      "sound": 2,
+      "beat": 0,
+      "velocity": 88,
+      "volume": 1,
+      "pan": 0,
+      "fx": "dry"
+    },
+    {
+      "id": "8b9458ce-d8f7-43fc-b4be-3a6ed4725948",
+      "pad": 2,
+      "sound": 2,
+      "beat": 0.5,
+      "velocity": 62,
+      "volume": 1,
+      "pan": 0,
+      "fx": "dry"
+    },
+    {
+      "id": "240dcca5-4700-4f8b-9130-12946fd250cc",
+      "pad": 2,
+      "sound": 2,
+      "beat": 1,
+      "velocity": 88,
+      "volume": 1,
+      "pan": 0,
+      "fx": "dry"
+    },
+    {
+      "id": "ebde86c9-8c1d-4647-b4bc-2cddda258683",
+      "pad": 2,
+      "sound": 2,
+      "beat": 1.5,
+      "velocity": 62,
+      "volume": 1,
+      "pan": 0,
+      "fx": "dry"
+    },
+    {
+      "id": "ea8f18b2-6c12-4b0b-8ecc-78eade5b6d9c",
+      "pad": 2,
+      "sound": 2,
+      "beat": 2,
+      "velocity": 88,
+      "volume": 1,
+      "pan": 0,
+      "fx": "dry"
+    },
+    {
+      "id": "55ae05d6-a7ae-444a-b041-687cc51f7788",
+      "pad": 2,
+      "sound": 2,
+      "beat": 2.5,
+      "velocity": 62,
+      "volume": 1,
+      "pan": 0,
+      "fx": "dry"
+    },
+    {
+      "id": "5a7bdbd2-c4aa-4624-bab8-567187d8fd67",
+      "pad": 2,
+      "sound": 2,
+      "beat": 3,
+      "velocity": 88,
+      "volume": 1,
+      "pan": 0,
+      "fx": "dry"
+    },
+    {
+      "id": "1a2837e2-ec5f-4de4-8144-d2a3a6b3c329",
+      "pad": 2,
+      "sound": 2,
+      "beat": 3.5,
+      "velocity": 62,
+      "volume": 1,
+      "pan": 0,
+      "fx": "dry"
+    },
+    {
+      "id": "be51b461-7f89-45f2-a0e7-b49cbd794144",
+      "pad": 2,
+      "sound": 2,
+      "beat": 4,
+      "velocity": 88,
+      "volume": 1,
+      "pan": 0,
+      "fx": "dry"
+    },
+    {
+      "id": "03b1410c-97e5-4602-ae2e-04ac4b1ac2c2",
+      "pad": 2,
+      "sound": 2,
+      "beat": 4.5,
+      "velocity": 62,
+      "volume": 1,
+      "pan": 0,
+      "fx": "dry"
+    },
+    {
+      "id": "8d358ede-d01b-4fbd-833b-f07cb97d24a6",
+      "pad": 2,
+      "sound": 2,
+      "beat": 5,
+      "velocity": 88,
+      "volume": 1,
+      "pan": 0,
+      "fx": "dry"
+    },
+    {
+      "id": "5dffcee1-ed13-46c4-a418-be59f9c6a962",
+      "pad": 2,
+      "sound": 2,
+      "beat": 5.5,
+      "velocity": 62,
+      "volume": 1,
+      "pan": 0,
+      "fx": "dry"
+    },
+    {
+      "id": "5705dcde-7212-42ee-a8b8-706623e5ddd3",
+      "pad": 2,
+      "sound": 2,
+      "beat": 6,
+      "velocity": 88,
+      "volume": 1,
+      "pan": 0,
+      "fx": "dry"
+    },
+    {
+      "id": "cd2c0d39-770e-4b9c-ade1-87c885c245d3",
+      "pad": 2,
+      "sound": 2,
+      "beat": 6.5,
+      "velocity": 62,
+      "volume": 1,
+      "pan": 0,
+      "fx": "dry"
+    },
+    {
+      "id": "ec23e1ee-13e7-4935-87e7-2e844e5d4f28",
+      "pad": 2,
+      "sound": 2,
+      "beat": 7,
+      "velocity": 88,
+      "volume": 1,
+      "pan": 0,
+      "fx": "dry"
+    },
+    {
+      "id": "2b8e4e20-d21b-4382-b6b0-d2236a69acd3",
+      "pad": 3,
+      "sound": 3,
+      "beat": 7.5,
+      "velocity": 62,
+      "volume": 1,
+      "pan": 0,
+      "fx": "dry"
+    }
+  ]
+}
