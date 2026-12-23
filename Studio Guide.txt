@@ -1,4 +1,4 @@
-STUDIO PRODUCER   /   Mac preview 0.2
+STUDIO PRODUCER   /   Mac preview 0.3
 
 Start with the speakers low. Unzip and move this whole folder to Documents.
 Open Start Here.html in Chrome. No account or installation needed for the two
@@ -6,8 +6,13 @@ example edits. The browser does not send audio anywhere.
 
 1   HEAR THE DIFFERENCE
 
-Try 35 ms later, then Hear A / B. Listen to the fourth kick. A plays the
-current take, B shifts just that clip. Keep or discard. Undo reverses a keep.
+Try drum timing opens a kick and snare example. Choose Line up attacks,
+then Hear A / B. A plays the current take. B shifts the kick. Keep or
+discard the change. Undo reverses a keep. For your own WAVs choose a
+track and a steady reference under Compare timing. Use a passage with
+a consistent offset. Line up peaks compares the strongest early samples.
+The desk cannot separate a mixed recording or move individual strikes
+inside one WAV. The illustrated README explains the measurements.
 Save REAPER project exports the kept mix. A new ZIP contains Review.RPP and
 Audio. Keep them together. Exported track faders include the preview trim. Turn down
 before playing a project in REAPER.
@@ -27,7 +32,7 @@ and grant access only to that same folder. Select a clip. Type or dictate
 your request in Codex. Talk about the musical result. For example, ask
 for a relaxed backbeat in a small room while preserving your dynamics.
 Compare the suggestion in the desk. Keep or discard it. Your agent reads
-the selected clip settings and writes a proposal. It does not hear audio.
+the selection and waveform measurements and writes a proposal. It does not hear audio.
 Disconnect when you finish. The files stay in Chat. One desk per folder.
 
 Two Macs or no folder access

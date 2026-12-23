@@ -6,11 +6,12 @@
 *{box-sizing:border-box}body{margin:0;background:#101316;color:#f2f4ed;font:16px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;--green:#abefcf;--line:#364046;--muted:#b1bbc5}main{max-width:1160px;margin:auto;padding:28px 36px}header,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding-bottom:22px;border-bottom:1px solid var(--line)}b.brand{font-size:21px;letter-spacing:-.6px}.mark{display:flex;align-items:center;gap:3px;padding:7px;background:var(--green);border-radius:10px}.mark i{width:3px;height:9px;background:#11251d;border-radius:5px}.mark i:nth-child(2){height:21px}.mark i:nth-child(3){height:15px}.end{margin-left:auto}small,.sub,p{color:var(--muted)}small,.sub{font-size:14px}h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,42px);letter-spacing:-1.6px;line-height:1.1}h2{overflow-wrap:anywhere;font-size:18px;letter-spacing:-.4px}p{margin:10px 0 16px}button,input,textarea,.load{font:inherit;color:inherit;border:1px solid #465059;background:#252d34;border-radius:9px;padding:10px 15px;min-width:0}button,.load{font-weight:600;cursor:pointer;font-size:15px}button:hover:enabled,.load:hover{border-color:white}button:disabled{opacity:.46;cursor:default}button.main,.main{background:var(--green);color:#13271f;border-color:transparent}button.alt{background:none}button.active{border-color:#ffc58e;color:#ffc58e}nav{padding:28px 0 22px}.desk{display:grid;grid-template-columns:1.28fr 1fr;gap:18px;align-items:start}section{border:1px solid var(--line);border-radius:17px;background:#191f24;padding:22px;min-width:0}input,textarea{width:100%;background:#101419}textarea{resize:vertical}label{display:block}#tracks{margin:18px 0}.track{display:grid;grid-template-columns:108px 1fr;align-items:center;gap:12px;border-top:1px solid var(--line);padding:13px 0}.track:last-child{border-bottom:1px solid var(--line)}.name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lane{height:49px;background:repeating-linear-gradient(90deg,#374047 0 1px,#14181d 1px 12.5%);position:relative;border-radius:6px}.clip{position:absolute;top:0;height:100%;padding:0;border-radius:4px;border:0;min-width:5px;background:var(--t);color:#13181c;overflow:hidden}.clip canvas{width:100%;height:100%;display:block}.clip[aria-pressed=true]{box-shadow:0 0 0 2px #fff;z-index:1}.clip:hover{filter:brightness(1.15)}.kicker{font-size:13px;text-transform:uppercase;letter-spacing:1.4px;color:var(--green);font-weight:650}#status{color:var(--green);margin:14px 0 0}summary{cursor:pointer;font-weight:600}details{border-top:1px solid var(--line);padding:16px 0;margin-top:16px}details p{font-size:15px}#plan{display:block;color:#ffd4ad;margin:12px 0}a{color:var(--green)}#notice{color:#ffcfac}#brief{margin-top:10px}#prompt{margin-bottom:10px}footer{padding:8px 0}strong{color:white}.row+ .row{margin-top:12px}#result{margin-top:12px}#result button{flex:1}#feedback{overflow-wrap:anywhere}button:focus-visible,.load:focus-within{outline:3px solid white}#log{padding-left:22px;color:#c2cbd1}
 @media(max-width:840px){.desk{grid-template-columns:1fr}main{padding:18px}section{padding:16px}.track{grid-template-columns:88px 1fr}nav .end{margin-left:0}.row,nav{gap:8px}header .end{display:none}button{padding:10px 12px}}
 .suite{display:flex;gap:15px;align-items:center;flex-wrap:wrap}.suite a{text-decoration:none;font-weight:600}.suite a:hover{text-decoration:underline}.intro{margin:0 0 18px}.intro a{white-space:nowrap}.desk section{overflow-wrap:anywhere}#take{border-color:#91d6b9;color:#b5f6dc}#title{font-size:clamp(28px,3.5vw,40px)}
+#reference{max-width:100%;background:#101419;border:1px solid #53616a;border-radius:7px;color:white;font:inherit;padding:6px}#timingPlot{width:100%;border-radius:10px;margin-top:10px}#measurements{white-space:pre-line;font-variant-numeric:tabular-nums}#timing summary{color:var(--green)}#timing .row{gap:8px}#timing button{font-size:14px;padding:9px}#example{color:#b5f6dc}#pairInfo{margin-bottom:12px}
 </style>
 <main>
-<header><span class="mark"><i></i><i></i><i></i><i></i></span><b class="brand">Studio Producer</b><div class="suite end"><a href="band/Take Room.html" target="_blank" rel="noopener">Take Room drums</a><a href="Soundcheck/soundcheck.html" target="_blank" rel="noopener">Pad lab</a><a href="Studio Guide.txt" target="_blank" rel="noopener">Studio guide</a></div></header>
-<nav><h1 id="title">The soundcheck</h1><div class="end row"><button id="demo" class="alt">Reset demo</button><button id="take">Open Take Room file</button><input hidden type="file" id="takeFile" accept=".json"><button id="load">Open WAV tracks</button><input hidden type="file" id="files" accept=".wav" multiple></div></nav>
-<p class="intro" id="tip">Press <strong>Play take</strong> to hear the band demo. To make your own beat, open <a href="band/Take Room.html" target="_blank" rel="noopener">Take Room drums</a>, choose <strong>Save take</strong>, then open the JSON file here.</p>
+<header><span class="mark"><i></i><i></i><i></i><i></i></span><b class="brand">Studio Producer</b><div class="suite end"><a href="band/Take Room.html" target="_blank" rel="noopener">Take Room drums</a><a href="Soundcheck/soundcheck.html" target="_blank" rel="noopener">Pad lab</a><a href="Read Me.html" target="_blank" rel="noopener">Studio guide</a></div></header>
+<nav><h1 id="title">The soundcheck</h1><div class="end row"><button id="example">Try drum timing</button><button id="demo" class="alt">Reset demo</button><button id="take">Open Take Room file</button><input hidden type="file" id="takeFile" accept=".json"><button id="load">Open WAV tracks</button><input hidden type="file" id="files" accept=".wav" multiple></div></nav>
+<p class="intro" id="tip">Choose <strong>Try drum timing</strong> to line up a kick and snare, or <strong>Play take</strong> to hear the band demo. To make your own beat, open <a href="band/Take Room.html" target="_blank" rel="noopener">Take Room drums</a>, choose <strong>Save take</strong>, then open the JSON file here.</p>
 <div class="desk">
 <section><div class="row"><h2 id="count">Session</h2><small id="length" class="end"></small></div><div id="tracks"></div>
 <div class="row"><button id="play">▶ Play take</button><button id="stop" class="alt">Stop</button><button id="undo" class="alt end">Undo</button></div>
@@ -18,11 +19,18 @@
 <p class="sub" id="stats"></p>
 <div class="row"><button id="export">Save REAPER project</button></div>
 <div class="sub" id="feedback" role="status"></div>
-<ol id="log"></ol>
+<details id="timing"><summary>Compare timing</summary>
+<p class="sub" id="scope"></p>
+<div class="row"><label for="reference">Hold steady</label><select id="reference"></select></div>
+<p id="matchText" role="status"></p>
+<div class="row"><button id="alignAttack" class="main">Line up attacks</button><button id="alignPeak">Line up peaks</button></div>
+<div id="pairInfo"><canvas id="timingPlot" width="970" height="380" role="img" aria-label="First matched pair. Lines mark attacks, dots mark peaks."></canvas>
+<div class="sub">First pair · Line marks the start, dot marks the peak. An arrow shows the suggested attack move when available.</div>
+<details><summary>See measurements</summary><p class="sub" id="measurements"></p></details></div>
+</details><ol id="log"></ol>
 </section>
 <section><div class="kicker">Producer desk</div><h2 id="focus"></h2>
 <select id="pick" aria-label="Choose hit on pad" hidden style="margin-top:12px;max-width:100%;background:#252d34;color:white;border-radius:7px;padding:8px;font:inherit"></select><p id="hint">Hear the same performance with one change. Keep it only if it feels better.</p>
-<div class="row"><button class="main" id="late">Try 35 ms later</button><button id="soft">Try 3 dB softer</button></div>
 <div id="tonePanel" hidden>
 <button id="flatter" style="margin-top:12px">Make this kick flatter</button>
 <div id="clarify" hidden>
@@ -33,13 +41,15 @@
 <button id="lessEcho" style="margin-top:12px" hidden>Less of that echo</button>
 <output id="plan"></output>
 <div class="row" id="result"><button id="compare">Hear A / B</button><button id="keep">Keep</button><button id="cancel" class="alt">Discard</button></div>
+<details><summary>Fixed timing and volume shortcuts</summary><div style="height:12px"></div><div class="row"><button id="late">Try 35 ms later</button><button id="soft">Try 3 dB softer</button></div>
+</details>
 <details open><summary>Producer chat</summary>
 <p>Open the included <strong>Chat</strong> folder in Codex. Link that same folder here, then type or dictate in Codex. You choose which changes to keep.</p>
 <button id="link">Link Codex chat</button>
-<p id="linkState" class="sub" role="status">Shares the selected clip’s numbers and kit settings. No audio or file names. Choose only the Chat folder.</p>
+<p id="linkState" class="sub" role="status">Shares clip settings and timing measurements from both tracks. No audio or file names. Choose only the Chat folder.</p>
 <details><summary>Use ChatGPT or a second Mac</summary>
-<p>Type or dictate below. Copy the brief to your chat, discuss the sound and paste its JSON proposal here. The agent gets your request and clip settings. The sound buttons also work offline.</p>
-<label for="prompt" class="sub">Request</label><textarea rows="2" id="prompt" maxlength="800">Tuck this hit 35 milliseconds later. Keep the punch.</textarea>
+<p>Type or dictate below. Copy the brief to your chat, discuss the sound and paste its JSON proposal here. The agent gets your request, clip settings and timing measurements. The sound buttons also work offline.</p>
+<label for="prompt" class="sub">Request</label><textarea rows="2" id="prompt" maxlength="800">Can you soften this kick without losing the low end?</textarea>
 <button id="copy">Copy AI brief</button>
 <textarea id="brief" hidden readonly rows="6" aria-label="Brief to copy"></textarea>
 <div class="row" style="margin-top:12px"><input placeholder="Paste proposal" aria-label="AI proposal" id="code" style="flex:1"><button id="preview">Preview</button></div>
@@ -51,7 +61,7 @@
 <p>Echo &nbsp; · &nbsp; Full and quieter in the mix, then isolated</p><audio controls preload="none" src="Listen/Echo comparison.wav"></audio></details>
 <details><summary>In the studio with REAPER and Codex</summary>
 <p>Use the downloaded Studio Producer folder on the studio Mac. Open <strong>band / demo / Band.RPP</strong> in REAPER 7. Stop playback. Select just the fourth clip on the first track. Open the <strong>Assistant</strong> subfolder in Codex.</p>
-<p>In REAPER choose <strong>Actions / Show action list</strong>. In Main, choose <strong>New action / Load ReaScript</strong> and select <strong>Studio Producer.lua</strong> inside Assistant. Run the action once per request. Leave REAPER stopped. Ask Codex “Move the selected item 35 ms later.” Review the exact change in REAPER. Play to check it. Use Undo to restore it.</p>
+<p>In REAPER choose <strong>Actions / Show action list</strong>. In Main, choose <strong>New action / Load ReaScript</strong> and select <strong>Studio Producer.lua</strong> inside Assistant. Run the action once per request. Leave REAPER stopped. Ask Codex “Ease the selected item back a little.” Review the exact change in REAPER. Play to check it. Use Undo to restore it.</p>
 <p>This experimental action shares numbers and selection with Codex through local text files. The AI can see what you provide and the numerical summary. It does not hear audio. No automatic recording or saving. Use a disposable copy. See the included guide for limits.</p>
 </details>
 <details><summary>Using your own tracks or a second Mac</summary>
@@ -424,11 +434,11 @@ function loadDemo(){
  install(channels,true);
 }
 function install(ch,demo,bpm=96){
- tempo=bpm;
+ tempo=bpm;reference=-1;$('timing').open=false;
  $('tip').hidden=!demo;
  importId++;tracks=ch;before=[];selected=[0,demo?3:0];loading=false;
  $('title').textContent=demo?'The soundcheck':'Studio takes';$('log').replaceChildren();
- $('prompt').value=demo?'Tuck this hit 35 milliseconds later. Keep the punch.':'Bring this clip down 3 dB without moving it.';
+ $('prompt').value=demo?'Can you soften this kick without losing the low end?':'Can you tighten this against the reference without changing the sound?';
  draw();
 }
 function draw(){
@@ -445,13 +455,13 @@ function draw(){
    b.className='clip';b.style.setProperty('--t',colors[i%colors.length]);
    b.title=name+' · Clip '+(j+1)+' at '+fmt(c.at)+' s';b.setAttribute('aria-label',b.title);
    b.setAttribute('aria-pressed',String(selected[0]===i&&selected[1]===j));
-   b.style.left=(100*c.at/span)+'%';
-   const w=Math.min(c.audio.duration,(clips[j+1]?.at??span)-c.at);
+   b.style.left=(100*Math.max(0,c.at)/span)+'%';
+   const w=Math.min(c.audio.duration,(clips[j+1]?.at??span)-c.at)+Math.min(0,c.at);
    b.style.width='max(5px, calc('+(100*w/span)+'% - 2px))';
    b.onclick=()=>{if(!loading){selected=[i,j];draw()}};
    can.width=300;can.height=64;
    const g=can.getContext('2d');g.fillStyle='#172428';
-   c.wave.forEach((v,k)=>{const h=1+27*v/Math.max(.00001,c.peak)*10**(c.gain/20);g.fillRect(2*k,32-h,1,2*h)});
+   c.wave.forEach((v,k)=>{if(c.at<0)k=150*(k*c.audio.duration/150+c.at)/(c.audio.duration+c.at);const h=1+27*v/Math.max(.00001,c.peak)*10**(c.gain/20);g.fillRect(2*k,32-h,1,2*h)});
    b.append(can);lane.append(b);
   });
  });
@@ -468,9 +478,9 @@ function draw(){
   $('steady').textContent=shapeNames[choice.first];
   $('gentle').textContent=shapeNames[choice.second];
  }
- updateRequest();
+ timing();updateRequest();
  $('focus').textContent='Track '+(selected[0]+1)+' · '+tracks[selected[0]].name+' · Clip '+(selected[1]+1);
- $('stats').textContent='Start '+fmt(c.at)+' s   /   Gain '+c.gain+' dB   /   Source peak '+db(c.peak)+' dBFS';
+ $('stats').textContent=(c.at<0?'Silent lead skipped '+fmt(-c.at):'Start '+fmt(c.at))+' s   /   Gain '+c.gain+' dB   /   Source peak '+db(c.peak)+' dBFS';
  if(c.velocity)$('stats').textContent+=' / Strike '+c.velocity+' / '+shapeNames[c.shape]+(Number.isFinite(c.wet)?' '+c.wet+'%':'');
  $('status').textContent='Ready. Try a change or play the whole take.';
 }
@@ -480,7 +490,7 @@ function change(op,d){
  const c=nowClip(),i=selected[1],clips=tracks[selected[0]].clips;
  if(!Number.isInteger(d)||!d||!['MOVE','ITEM'].includes(op))return refuse('Use a whole, nonzero change.');
  const move=op==='MOVE',next=move?fmt(c.at+d/1000):c.gain+d;
- if(move&&(Math.abs(d)>250||next<0||next<=(clips[i-1]?.at??-1)||next>=(clips[i+1]?.at??Infinity)))return refuse('Keep the clip after zero or at zero, in order and within 250 ms.');
+ if(move&&(Math.abs(d)>250||!positionOK(c,next)))return refuse('Keep the clip after zero or at zero, in order and within 250 ms.');
  if(!move&&(Math.abs(d)>6||next>0||next< -60))return refuse('Use a change within 6 dB, ending between −60 and 0 dB.');
  const text=move?fmt(c.at)+' s to '+next+' s. Gain unchanged.':c.gain+' dB to '+next+' dB. Timing unchanged.';
  pending={clip:c,patch:{[move?'at':'gain']:next},text};$('plan').textContent=text;
@@ -562,7 +572,7 @@ async function play(ab){
    const src=ctx.createBufferSource(),gain=ctx.createGain();
    const p=ab&&c===pending.clip?(pass?proposed:reference??c):c;
    src.buffer=p.audio;gain.gain.value=10**(p.gain/20);src.connect(gain).connect(master);voices.push(src);
-   src.start(base+gap*pass+p.at);
+   src.start(base+gap*pass+Math.max(0,p.at),Math.max(0,-p.at));
   }
   $(ab?'compare':'play').classList.add('active');
   function update(){
@@ -640,7 +650,7 @@ $('export').onclick=()=>{
   clips.forEach((c,j)=>{
    const path='Audio/Track-'+(i+1)+'-Clip-'+(j+1)+'.wav';
    files.push([path,c.bytes]);
-   lines.push('    <ITEM','      POSITION '+c.at,'      LENGTH '+c.audio.duration,'      LOOP 0','      MIXFLAG 1','      FADEIN 1 0 0','      FADEOUT 1 0 0','      VOLPAN '+10**(c.gain/20)+' 0 1 -1','      <SOURCE WAVE','        FILE "'+path+'"','      >','    >');
+   lines.push('    <ITEM','      POSITION '+Math.max(0,c.at),'      LENGTH '+(c.audio.duration+Math.min(0,c.at)),...(c.at<0?['      SOFFS '+(-c.at)]:[]),'      LOOP 0','      MIXFLAG 1','      FADEIN 1 0 0','      FADEOUT 1 0 0','      VOLPAN '+10**(c.gain/20)+' 0 1 -1','      <SOURCE WAVE','        FILE "'+path+'"','      >','    >');
   });
   lines.push('  >');
  });
@@ -665,7 +675,7 @@ $('files').onchange=async()=>{
    const audio=await new OfflineAudioContext(2,1,rate).decodeAudioData(bytes.buffer.slice(0));
    if(audio.duration>60||!audio.length||audio.numberOfChannels>2)throw Error();
    if(ticket!==importId)return;
-   ch.push({name:f.name.replace(/\.wav$/i,'').slice(0,80),clips:[prepare(audio,bytes,0)]});
+   ch.push({name:f.name.replace(/\.wav$/i,'').slice(0,80),clips:[{...prepare(audio,bytes,0),stem:true}]});
   }
   if(ticket===importId)install(ch,false);
  }catch{if(ticket===importId){loading=false;draw();refuse('Choose 1–6 standard PCM WAV files, 16 or 24 bit, 22.05–96 kHz, up to 60 seconds each and 48 MB total.')}}
@@ -706,17 +716,225 @@ $('takeFile').onchange=async()=>{
   if(ticket===importId){loading=false;draw();refuse(message);$('status').textContent=message}
  }
 };
+// Analyze original samples per channel so out-of-phase stereo hits do not cancel.
+const DrumAnalysis=(()=>{
+ const round=x=>Math.round(x*1000)/1000;
+ const median=a=>{const b=[...a].sort((x,y)=>x-y);return (b[(b.length-1)>>1]+b[b.length>>1])/2};
+ const cache=new WeakMap();
+ function inspect(audio){
+  if(cache.has(audio))return cache.get(audio);
+  const rate=audio.sampleRate,channels=Array.from({length:audio.numberOfChannels},(_,i)=>audio.getChannelData(i));
+  const n=Math.ceil(audio.length*1000/rate),env=new Float64Array(n),low=new Float64Array(n),high=new Float64Array(n);
+  const a=1-Math.exp(-2*Math.PI*150/rate),b=1-Math.exp(-2*Math.PI*2200/rate);
+  let first=audio.length;
+  for(const ch of channels){
+   let bass=0,body=0;
+   for(let i=0;i<ch.length;i++){
+    const x=ch[i],j=Math.floor(i*1000/rate);
+    if(x!==0&&i<first)first=i;
+    bass+=a*(x-bass);body+=b*(x-body);
+    env[j]+=x*x;low[j]+=bass*bass;high[j]+=(x-body)**2;
+   }
+  }
+  let max=0;
+  for(let i=0;i<n;i++){env[i]=Math.sqrt(env[i]*1000/(channels.length*rate));max=Math.max(max,env[i])}
+  const noise=env.slice().sort()[Math.floor(n*.2)]||0;
+  const hits=[],gate=Math.max(.0001,max*.075,noise*5);
+  // A fast rise needs a quiet lead-in. Do not retrigger on the waveform's own cycles.
+  let quiet=20;
+  for(let i=0;i<n;i++){
+   if(env[i]<gate*.55){quiet++;continue}
+   if(env[i]<gate)continue;
+   const ready=quiet>=12;quiet=0;
+   if(!ready||i-(hits.at(-1)?.gate??-1000)<64)continue;
+   let top=i;
+   for(let k=i;k<Math.min(i+40,n);k++)if(env[k]>env[top])top=k;
+   if(env[top]<gate*1.4)continue;
+   let start=i;
+   while(start>0&&i-start<10&&env[start-1]>Math.max(noise*3,env[top]*.025))start--;
+   let onset=-1,peak=0,pk=0;
+   const floor=Math.max(noise*5,env[top]*.055);
+   for(let k=Math.floor(start*rate/1000);k<Math.min(audio.length,Math.ceil((i+40)*rate/1000));k++){
+    for(const ch of channels){
+     const v=Math.abs(ch[k]);
+     if(v>floor&&onset<0)onset=k;
+     if(v>peak){peak=v;pk=k}
+    }
+   }
+   if(onset<0)continue;
+   hits.push({gate:i,top,onset,pk,peak});
+  }
+  for(let i=0;i<hits.length;i++){
+   const h=hits[i],end=hits[i+1]?.gate??n;
+   let bass=0,crack=0,total=0,below=0,tail=null;
+   for(let j=h.gate;j<end;j++){
+    if(j<h.gate+80){bass+=low[j];crack+=high[j];total+=env[j]**2*channels.length*rate/1000}
+    below=env[j]<env[h.top]*.1?below+1:0;
+    if(below===12&&j-11>h.top&&tail===null)tail=j-11;
+   }
+   const rel=x=>Math.round(10*Math.log10(Math.max(x/total,1e-9)));
+   Object.assign(h,{onsetMs:round(h.onset*1000/rate),peakMs:round(h.pk*1000/rate),peakDb:round(20*Math.log10(h.peak)),
+    riseMs:round((h.pk-h.onset)*1000/rate),decay20Ms:tail===null?null:round(tail-h.top),
+    lowDb:rel(bass),brightDb:rel(crack),slow:h.top-h.gate>26||h.peak>=.9999});
+  }
+  const result={hits,env,first,max,rate};cache.set(audio,result);return result;
+ }
+ function events(clips){
+  return clips.flatMap((clip,k)=>inspect(clip.audio).hits.map(h=>({
+   clip:k+1,attack:round(clip.at*1000+h.onsetMs),peak:round(clip.at*1000+h.peakMs),h,source:clip
+  }))).sort((a,b)=>a.attack-b.attack);
+ }
+ function measure(clip,refs,scope){
+  const src=events([clip]),target=events(refs),pairs=[];
+  const reasons={empty:'No clear strike on one or both tracks.',missing:'Some strikes have no nearby match. Moving this clip could disturb the groove.',
+   ambiguous:'More than one strike could match. Choose a more isolated take.',soft:'A slow or clipped attack makes this match uncertain.',
+   drift:'The timing varies across these hits. A single move would pull some of them apart.',
+   boundary:'Moving earlier would cut audio or cross another hit. Try moving the other track later.',
+   close:'These hits already line up within a millisecond.'};
+  let issue=!src.length||!target.length?'empty':null;
+  const used=new Set();
+  for(const s of src){
+   const near=target.filter(r=>Math.abs(s.attack-r.attack)<=65);
+   if(near.length!==1||used.has(near[0])){issue=issue||(near.length?'ambiguous':'missing');continue}
+   const r=near[0];used.add(r);
+   if(s.h.slow||r.h.slow)issue=issue||'soft';
+   pairs.push({s,r});
+  }
+  function plan(key){
+   const offsets=pairs.map(({s,r})=>r[key]-s[key]);
+   const delta=offsets.length?round(median(offsets)):null;
+   const spread=offsets.length?round(Math.max(...offsets)-Math.min(...offsets)):null;
+   let reason=issue;
+   if(!reason&&(spread>4||offsets.some(x=>Math.abs(x-delta)>Math.abs(x)+.1)))reason='drift';
+   if(!reason&&Math.abs(delta)<=1)reason='close';
+   const at=clip.at+delta/1000;
+   if(!reason&&(!scope(at)||Math.abs(delta)>85))reason='boundary';
+   return {shiftMs:delta,spreadMs:spread,available:!reason,reason:reason?reasons[reason]:null};
+  }
+  return {src,target,pairs,attack:plan('attack'),peak:plan('peak')};
+ }
+ return {inspect,measure,round};
+})();
+if(typeof module!=='undefined')module.exports=DrumAnalysis;
+
+let reference=-1,match=null;
+function positionOK(c,at){
+ const list=tracks[selected[0]].clips,i=selected[1];
+ if(at<0){
+  if(!c.stem||-at*c.audio.sampleRate>DrumAnalysis.inspect(c.audio).first)return false;
+ }
+ return at>(list[i-1]?.at??-Infinity)&&at<(list[i+1]?.at??Infinity);
+}
+function describeHit(e){
+ if(!e)return null;
+ const {riseMs,decay20Ms,peakDb,lowDb,brightDb}=e.h;
+ return {trackClip:e.clip,attackSec:fmt(e.attack/1000),peakSec:fmt(e.peak/1000),riseMs,decay20Ms,peakDb,lowDb,brightDb};
+}
+function insight(){
+ if(!tracks?.length||loading)return;
+ const c=nowClip(),hits=DrumAnalysis.inspect(c.audio).hits;
+ const first=hits[0];
+ const own={scope:c.stem?'entire WAV':'selected clip',strikeCount:hits.length,
+  firstStrike:first?describeHit({attack:c.at*1000+first.onsetMs,peak:c.at*1000+first.peakMs,h:first,clip:selected[1]+1}):null};
+ if(!match)return own;
+ return {...own,fixedTrack:reference+1,referenceStrikeCount:match.target.length,pairCount:match.pairs.length,
+  examples:match.pairs.slice(0,4).map(({s,r})=>({moving:describeHit({...s,clip:selected[1]+1}),fixed:describeHit(r)})),
+  attack:match.attack,peak:match.peak};
+}
+function plotPair(pair,shift){
+ const canvas=$('timingPlot');canvas.hidden=!pair;if(!pair)return;
+ const W=canvas.width,H=canvas.height,g=canvas.getContext('2d'),center=pair.r.attack;
+ g.clearRect(0,0,W,H);g.fillStyle='#10161a';g.fillRect(0,0,W,H);
+ const span=300,scale=W/span,x=ms=>(ms-center+95)*scale;
+ g.font='bold 24px -apple-system, sans-serif';
+ for(const [i,e] of [pair.s,pair.r].entries()){
+  const col=i?'#ffbf88':'#9df0cc',y=i?271:122;
+  const {env,max}=DrumAnalysis.inspect(e.source.audio);
+  const off=e.source.at*1000;
+  g.fillStyle=col;g.fillText(i?'Reference':'Selected',20,y-68);
+  g.fillStyle=col+'80';
+  for(let ms=Math.max(0,Math.floor(center-96-off));ms<Math.min(env.length,center+205-off);ms++){
+   const a=env[ms]*53/max;
+   g.fillRect(x(ms+off),y-a,scale+.15,2*a);
+  }
+  g.fillStyle=col;
+  g.fillRect(x(e.attack)-2,y-54,4,108);
+  g.beginPath();g.arc(x(e.peak),y,7,0,Math.PI*2);g.fill();
+  if(!i&&shift){
+   const left=x(e.attack),right=x(e.attack+shift),sign=Math.sign(shift);
+   g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.moveTo(left,45);g.lineTo(right,45);
+   g.lineTo(right-9*sign,37);g.moveTo(right,45);g.lineTo(right-9*sign,53);g.stroke();
+  }
+ }
+ g.font='21px -apple-system,sans-serif';g.fillStyle='#aebdc6';
+ for(const ms of [-50,0,50,100,150]){
+  g.fillText(ms===0?'0':String(ms)+' ms',x(center+ms)-9,357);
+ }
+}
+function timing(){
+ const c=nowClip(),list=$('reference');
+ const choices=tracks.map((t,i)=>i).filter(i=>i!==selected[0]);
+ if(!choices.includes(reference))reference=choices.find(i=>/snare/i.test(tracks[i].name))??choices[0]??-1;
+ list.replaceChildren(...choices.map(i=>new Option((i+1)+' · '+tracks[i].name,i)));
+ list.value=reference;
+ $('timing').hidden=reference<0;
+ match=reference<0?null:DrumAnalysis.measure(c,tracks[reference].clips,at=>positionOK(c,at));
+ if(!match)return;
+ const {attack,peak,pairs}=match;
+ const count=pairs.length,lead=attack.shiftMs>0?'early':'late';
+ const what=c.stem?'whole WAV':'hit';
+ $('matchText').textContent=attack.available?
+  (count===1?'One pair':count+' pairs')+' · '+(count===1?'The selected '+what+' is ':'The selected track is typically ')+lead+'. Try moving it '+(lead==='early'?'later':'earlier')+'.':attack.reason;
+ if(attack.available&&!peak.available&&peak.reason!==attack.reason)$('matchText').textContent+=' Peaks · '+peak.reason;
+ $('alignAttack').disabled=!attack.available;
+ $('alignPeak').disabled=!peak.available;
+ $('alignPeak').title=peak.reason||'Compare the strongest early samples';
+ $('scope').textContent=c.stem?'Moves this entire WAV. The reference stays put.':'Moves only the selected clip. The reference stays put.';
+ plotPair(pairs[0],attack.available?attack.shiftMs:0);
+ $('pairInfo').hidden=!pairs.length;
+ if(count){
+  const shape=e=>e.h.riseMs.toFixed(1)+' ms to peak · '+(e.h.decay20Ms===null?'decay unresolved':e.h.decay20Ms+' ms to fade 20 dB');
+  const delta=p=>p.shiftMs===null?'unavailable':Math.abs(p.shiftMs).toFixed(2)+' ms '+(p.shiftMs<0?'earlier':'later');
+  $('measurements').textContent='First match, selected · '+shape(pairs[0].s)+'\nReference · '+shape(pairs[0].r)+'\nAttack correction · '+delta(attack)+'\nPeak correction · '+delta(peak)+(peak.reason?' ('+peak.reason+')':'');
+ }
+ if(c.stem||tracks.some(t=>t.example))$('timing').open=true;
+}
+$('reference').onchange=()=>{reference=Number($('reference').value);draw()};
+for(const key of ['attack','peak'])$('align'+key[0].toUpperCase()+key.slice(1)).onclick=()=>{
+ if(loading)return;
+ try{agentPlan({session,edit:{align:key},message:key==='attack'?'Listen for one clear strike instead of two edges.':'Compare the loudest early samples. The initial strikes may now land apart.'})}catch(e){refuse(e.message)}
+};
+$('example').onclick=()=>{
+ if(before.length&&!confirm('Replace the current edits with a timing example?'))return;
+ const demo=['Kick','Snare'].map((name,sound)=>{
+  const data=[new Float32Array(44100*3),new Float32Array(44100*3)];
+  for(const [j,time] of [.24,1.09,1.94].entries()){
+   const d=Kit.render({sound,velocity:[107,92,105][j]});
+   data.forEach((arr,i)=>arr.set(d[i],Math.round(44100*(time+(sound ? .024 : 0)))));
+  }
+  const a=new AudioBuffer({sampleRate:44100,numberOfChannels:2,length:data[0].length});
+  data.forEach((v,i)=>a.copyToChannel(v,i));
+  return {name,example:true,clips:[{...prepare(a,Kit.wav(data),0),stem:true}]};
+ });
+ install(demo,false);$('title').textContent='Kick and snare';
+};
+
 // The agent chooses musical intent. The desk owns state, parameter limits and playback.
 let bridge=null,watch=null,lastShared='',writing=Promise.resolve(),audition=null;
 function controls(){
  const c=nowClip(),i=selected[1],list=tracks[selected[0]].clips;
- const limits={moveMs:'relative integer -250 to 250, stay within neighbors and at or after zero',gainDb:'relative -6 to 6, ending between -60 and 0 dB'};
+ const limits={moveMs:'relative integer -250 to 250, stay within neighbors, never cut audio',gainDb:'relative -6 to 6, ending between -60 and 0 dB'};
  if(c.sound===0)limits.tone=['original','steady','soft'];
  if(c.sound===1){
   limits.tone=['dry','room','echo'];
   limits.returnPercent='absolute 0 to 100, only with room or echo';
  }
- const state={session,track:selected[0]+1,clip:i+1,tempoGrid:tempo,atSec:c.at,lengthSec:c.audio.duration,
+ const timing=insight();
+ if(match){
+  const modes=['attack','peak'].filter(k=>match[k].available);
+  if(modes.length)limits.align=modes;
+ }
+ const state={timing,session,track:selected[0]+1,clip:i+1,tempoGrid:tempo,atSec:c.at,lengthSec:c.audio.duration,
   gainDb:c.gain,sourcePeakDb:db(c.peak),sourceRmsDb:db(c.rms),previousSec:list[i-1]?.at,nextSec:list[i+1]?.at,
   kitSound:c.instrument||[ 'Kick','Snare' ][c.sound],strike:c.velocity,tone:c.shape==='quietEcho'?'echo':c.shape,
   returnPercent:c.wet??(c.shape==='quietEcho'?50:['room','echo'].includes(c.shape)?100:undefined),
@@ -763,11 +981,19 @@ function agentPlan(reply){
    summary.push(shapeNames[tone]+(['room','echo'].includes(tone)?' at '+wet+'%':''));
   }
  }
+ if('align' in e){
+  if('moveMs' in e||'tone' in e||'returnPercent' in e||!s.controls.align?.includes(e.align))
+   throw Error('Use one available timing match with the current sound.');
+  const delta=match[e.align].shiftMs;
+  patch.at=Math.round((c.at+delta/1000)*1e9)/1e9;
+  if(!positionOK(c,patch.at))throw Error('No safe move for this selection.');
+  summary.push((e.align==='attack'?'Line up attacks':'Line up peaks')+' · '+(delta>0?'later':'earlier')+' · '+(c.stem?'whole WAV':'one clip'));
+ }
  if('moveMs' in e){
   if(!Number.isInteger(e.moveMs)||Math.abs(e.moveMs)>250)throw Error('Move must be within 250 ms.');
   if(e.moveMs){
    const at=c.at+e.moveMs/1000;
-   if(at<0||at<=(s.previousSec??-1)||at>=(s.nextSec??Infinity))throw Error('That would move the hit out of order.');
+   if(!positionOK(c,at))throw Error('That would move the hit out of order.');
    patch.at=at;summary.push(Math.abs(e.moveMs)+' ms '+(e.moveMs>0?'later':'earlier'));
   }
  }
@@ -784,7 +1010,7 @@ function agentPlan(reply){
  $('status').textContent='Press Hear A / B to compare. The take is unchanged.';
 }
 function brief(){
- return 'Act as my producer. Discuss the musical goal. You have numbers only, no audio. For a requested edit, propose the smallest useful combination of available controls. Ask if ambiguous. For unsupported tasks explain the limit. Return just JSON with session copied exactly, message (short listening advice), and edit (object with only changed controls, using the names and units below). Base the proposal on the kept clip, not on an audition. The player will compare before keeping. Selection: '+JSON.stringify(controls())+'\nMusician: '+$('prompt').value.slice(0,800);
+ return 'Act as my producer. Discuss the musical goal. Use measured timing when asked to tighten a pair. You have numbers only, no audio. Check the reference and whole WAV scope. Use edit.align with attack for the starts or peak for early maxima when available. Do not guess a delay when a match is uncertain. Low and bright dB are approximate filtered levels relative to the hit. For a requested edit, propose the smallest useful combination of available controls. Ask if ambiguous. For unsupported tasks explain the limit. Return just JSON with session copied exactly, message (short listening advice), and edit (object with only changed controls, using the names and units below). Base the proposal on the kept clip, not on an audition. The player will compare before keeping. Selection: '+JSON.stringify(controls())+'\nMusician: '+$('prompt').value.slice(0,800);
 }
 function unLink(text){
  bridge=null;clearInterval(watch);watch=null;lastShared='';

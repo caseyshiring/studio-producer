@@ -14,6 +14,6 @@ lib+="\nconst fxs=['dry','room','drive','echo','lofi'];\n"+parser
 hits=json.loads((band/'demo/Session.json').read_text())['hits']
 for hit in hits:del hit['id']
 js=(root/'producer/desk.js').read_text().replace('/*DEMO*/[]',json.dumps(hits))
-js=js.replace('/*CHAT*/',(root/'producer/chat.js').read_text())
+js=js.replace('/*CHAT*/','\n'.join((root/'producer'/f).read_text() for f in ('analysis.js','timing.js','chat.js')))
 page=(root/'producer/page.html').read_text().replace('/*LIBRARY*/',lib).replace('/*ENGINE*/',js)
 (root/'Start Here.html').write_text(page)

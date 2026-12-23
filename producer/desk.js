@@ -55,11 +55,11 @@ function loadDemo(){
  install(channels,true);
 }
 function install(ch,demo,bpm=96){
- tempo=bpm;
+ tempo=bpm;reference=-1;$('timing').open=false;
  $('tip').hidden=!demo;
  importId++;tracks=ch;before=[];selected=[0,demo?3:0];loading=false;
  $('title').textContent=demo?'The soundcheck':'Studio takes';$('log').replaceChildren();
- $('prompt').value=demo?'Tuck this hit 35 milliseconds later. Keep the punch.':'Bring this clip down 3 dB without moving it.';
+ $('prompt').value=demo?'Can you soften this kick without losing the low end?':'Can you tighten this against the reference without changing the sound?';
  draw();
 }
 function draw(){
@@ -76,13 +76,13 @@ function draw(){
    b.className='clip';b.style.setProperty('--t',colors[i%colors.length]);
    b.title=name+' · Clip '+(j+1)+' at '+fmt(c.at)+' s';b.setAttribute('aria-label',b.title);
    b.setAttribute('aria-pressed',String(selected[0]===i&&selected[1]===j));
-   b.style.left=(100*c.at/span)+'%';
-   const w=Math.min(c.audio.duration,(clips[j+1]?.at??span)-c.at);
+   b.style.left=(100*Math.max(0,c.at)/span)+'%';
+   const w=Math.min(c.audio.duration,(clips[j+1]?.at??span)-c.at)+Math.min(0,c.at);
    b.style.width='max(5px, calc('+(100*w/span)+'% - 2px))';
    b.onclick=()=>{if(!loading){selected=[i,j];draw()}};
    can.width=300;can.height=64;
    const g=can.getContext('2d');g.fillStyle='#172428';
-   c.wave.forEach((v,k)=>{const h=1+27*v/Math.max(.00001,c.peak)*10**(c.gain/20);g.fillRect(2*k,32-h,1,2*h)});
+   c.wave.forEach((v,k)=>{if(c.at<0)k=150*(k*c.audio.duration/150+c.at)/(c.audio.duration+c.at);const h=1+27*v/Math.max(.00001,c.peak)*10**(c.gain/20);g.fillRect(2*k,32-h,1,2*h)});
    b.append(can);lane.append(b);
   });
  });
@@ -99,9 +99,9 @@ function draw(){
   $('steady').textContent=shapeNames[choice.first];
   $('gentle').textContent=shapeNames[choice.second];
  }
- updateRequest();
+ timing();updateRequest();
  $('focus').textContent='Track '+(selected[0]+1)+' · '+tracks[selected[0]].name+' · Clip '+(selected[1]+1);
- $('stats').textContent='Start '+fmt(c.at)+' s   /   Gain '+c.gain+' dB   /   Source peak '+db(c.peak)+' dBFS';
+ $('stats').textContent=(c.at<0?'Silent lead skipped '+fmt(-c.at):'Start '+fmt(c.at))+' s   /   Gain '+c.gain+' dB   /   Source peak '+db(c.peak)+' dBFS';
  if(c.velocity)$('stats').textContent+=' / Strike '+c.velocity+' / '+shapeNames[c.shape]+(Number.isFinite(c.wet)?' '+c.wet+'%':'');
  $('status').textContent='Ready. Try a change or play the whole take.';
 }
@@ -111,7 +111,7 @@ function change(op,d){
  const c=nowClip(),i=selected[1],clips=tracks[selected[0]].clips;
  if(!Number.isInteger(d)||!d||!['MOVE','ITEM'].includes(op))return refuse('Use a whole, nonzero change.');
  const move=op==='MOVE',next=move?fmt(c.at+d/1000):c.gain+d;
- if(move&&(Math.abs(d)>250||next<0||next<=(clips[i-1]?.at??-1)||next>=(clips[i+1]?.at??Infinity)))return refuse('Keep the clip after zero or at zero, in order and within 250 ms.');
+ if(move&&(Math.abs(d)>250||!positionOK(c,next)))return refuse('Keep the clip after zero or at zero, in order and within 250 ms.');
  if(!move&&(Math.abs(d)>6||next>0||next< -60))return refuse('Use a change within 6 dB, ending between −60 and 0 dB.');
  const text=move?fmt(c.at)+' s to '+next+' s. Gain unchanged.':c.gain+' dB to '+next+' dB. Timing unchanged.';
  pending={clip:c,patch:{[move?'at':'gain']:next},text};$('plan').textContent=text;
@@ -193,7 +193,7 @@ async function play(ab){
    const src=ctx.createBufferSource(),gain=ctx.createGain();
    const p=ab&&c===pending.clip?(pass?proposed:reference??c):c;
    src.buffer=p.audio;gain.gain.value=10**(p.gain/20);src.connect(gain).connect(master);voices.push(src);
-   src.start(base+gap*pass+p.at);
+   src.start(base+gap*pass+Math.max(0,p.at),Math.max(0,-p.at));
   }
   $(ab?'compare':'play').classList.add('active');
   function update(){
@@ -271,7 +271,7 @@ $('export').onclick=()=>{
   clips.forEach((c,j)=>{
    const path='Audio/Track-'+(i+1)+'-Clip-'+(j+1)+'.wav';
    files.push([path,c.bytes]);
-   lines.push('    <ITEM','      POSITION '+c.at,'      LENGTH '+c.audio.duration,'      LOOP 0','      MIXFLAG 1','      FADEIN 1 0 0','      FADEOUT 1 0 0','      VOLPAN '+10**(c.gain/20)+' 0 1 -1','      <SOURCE WAVE','        FILE "'+path+'"','      >','    >');
+   lines.push('    <ITEM','      POSITION '+Math.max(0,c.at),'      LENGTH '+(c.audio.duration+Math.min(0,c.at)),...(c.at<0?['      SOFFS '+(-c.at)]:[]),'      LOOP 0','      MIXFLAG 1','      FADEIN 1 0 0','      FADEOUT 1 0 0','      VOLPAN '+10**(c.gain/20)+' 0 1 -1','      <SOURCE WAVE','        FILE "'+path+'"','      >','    >');
   });
   lines.push('  >');
  });
@@ -296,7 +296,7 @@ $('files').onchange=async()=>{
    const audio=await new OfflineAudioContext(2,1,rate).decodeAudioData(bytes.buffer.slice(0));
    if(audio.duration>60||!audio.length||audio.numberOfChannels>2)throw Error();
    if(ticket!==importId)return;
-   ch.push({name:f.name.replace(/\.wav$/i,'').slice(0,80),clips:[prepare(audio,bytes,0)]});
+   ch.push({name:f.name.replace(/\.wav$/i,'').slice(0,80),clips:[{...prepare(audio,bytes,0),stem:true}]});
   }
   if(ticket===importId)install(ch,false);
  }catch{if(ticket===importId){loading=false;draw();refuse('Choose 1–6 standard PCM WAV files, 16 or 24 bit, 22.05–96 kHz, up to 60 seconds each and 48 MB total.')}}

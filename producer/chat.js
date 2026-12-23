@@ -2,13 +2,18 @@
 let bridge=null,watch=null,lastShared='',writing=Promise.resolve(),audition=null;
 function controls(){
  const c=nowClip(),i=selected[1],list=tracks[selected[0]].clips;
- const limits={moveMs:'relative integer -250 to 250, stay within neighbors and at or after zero',gainDb:'relative -6 to 6, ending between -60 and 0 dB'};
+ const limits={moveMs:'relative integer -250 to 250, stay within neighbors, never cut audio',gainDb:'relative -6 to 6, ending between -60 and 0 dB'};
  if(c.sound===0)limits.tone=['original','steady','soft'];
  if(c.sound===1){
   limits.tone=['dry','room','echo'];
   limits.returnPercent='absolute 0 to 100, only with room or echo';
  }
- const state={session,track:selected[0]+1,clip:i+1,tempoGrid:tempo,atSec:c.at,lengthSec:c.audio.duration,
+ const timing=insight();
+ if(match){
+  const modes=['attack','peak'].filter(k=>match[k].available);
+  if(modes.length)limits.align=modes;
+ }
+ const state={timing,session,track:selected[0]+1,clip:i+1,tempoGrid:tempo,atSec:c.at,lengthSec:c.audio.duration,
   gainDb:c.gain,sourcePeakDb:db(c.peak),sourceRmsDb:db(c.rms),previousSec:list[i-1]?.at,nextSec:list[i+1]?.at,
   kitSound:c.instrument||[ 'Kick','Snare' ][c.sound],strike:c.velocity,tone:c.shape==='quietEcho'?'echo':c.shape,
   returnPercent:c.wet??(c.shape==='quietEcho'?50:['room','echo'].includes(c.shape)?100:undefined),
@@ -55,11 +60,19 @@ function agentPlan(reply){
    summary.push(shapeNames[tone]+(['room','echo'].includes(tone)?' at '+wet+'%':''));
   }
  }
+ if('align' in e){
+  if('moveMs' in e||'tone' in e||'returnPercent' in e||!s.controls.align?.includes(e.align))
+   throw Error('Use one available timing match with the current sound.');
+  const delta=match[e.align].shiftMs;
+  patch.at=Math.round((c.at+delta/1000)*1e9)/1e9;
+  if(!positionOK(c,patch.at))throw Error('No safe move for this selection.');
+  summary.push((e.align==='attack'?'Line up attacks':'Line up peaks')+' · '+(delta>0?'later':'earlier')+' · '+(c.stem?'whole WAV':'one clip'));
+ }
  if('moveMs' in e){
   if(!Number.isInteger(e.moveMs)||Math.abs(e.moveMs)>250)throw Error('Move must be within 250 ms.');
   if(e.moveMs){
    const at=c.at+e.moveMs/1000;
-   if(at<0||at<=(s.previousSec??-1)||at>=(s.nextSec??Infinity))throw Error('That would move the hit out of order.');
+   if(!positionOK(c,at))throw Error('That would move the hit out of order.');
    patch.at=at;summary.push(Math.abs(e.moveMs)+' ms '+(e.moveMs>0?'later':'earlier'));
   }
  }
@@ -76,7 +89,7 @@ function agentPlan(reply){
  $('status').textContent='Press Hear A / B to compare. The take is unchanged.';
 }
 function brief(){
- return 'Act as my producer. Discuss the musical goal. You have numbers only, no audio. For a requested edit, propose the smallest useful combination of available controls. Ask if ambiguous. For unsupported tasks explain the limit. Return just JSON with session copied exactly, message (short listening advice), and edit (object with only changed controls, using the names and units below). Base the proposal on the kept clip, not on an audition. The player will compare before keeping. Selection: '+JSON.stringify(controls())+'\nMusician: '+$('prompt').value.slice(0,800);
+ return 'Act as my producer. Discuss the musical goal. Use measured timing when asked to tighten a pair. You have numbers only, no audio. Check the reference and whole WAV scope. Use edit.align with attack for the starts or peak for early maxima when available. Do not guess a delay when a match is uncertain. Low and bright dB are approximate filtered levels relative to the hit. For a requested edit, propose the smallest useful combination of available controls. Ask if ambiguous. For unsupported tasks explain the limit. Return just JSON with session copied exactly, message (short listening advice), and edit (object with only changed controls, using the names and units below). Base the proposal on the kept clip, not on an audition. The player will compare before keeping. Selection: '+JSON.stringify(controls())+'\nMusician: '+$('prompt').value.slice(0,800);
 }
 function unLink(text){
  bridge=null;clearInterval(watch);watch=null;lastShared='';
